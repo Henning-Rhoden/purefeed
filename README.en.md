@@ -10,6 +10,13 @@ PureFeed gives X a calmer reading experience: a focused magazine-style column, c
 
 ---
 
+## Demo
+
+<img src="docs/demo-zen.gif" alt="Recording: Zen is switched on and the feed becomes a calm reading column" width="760">
+
+Real recording of the extension on a demo page: Zen is off, then one click, and
+the feed becomes a calm column. Switch it with the button in the lower right.
+
 ## Version 1.1.7
 
 - **Zen is off by default:** After installation X stays unchanged. The Zen button at the bottom right turns the reading view on.

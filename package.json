@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "playwright:install": "npx playwright install chromium",
     "screenshots:store": "node scripts/store-screenshots.js",
+    "demo:gif": "node scripts/build-demo-gif.js",
     "privacy:sync": "node scripts/sync-privacy.js",
     "screenshots:docs": "node scripts/docs-screenshot.js",
     "icons": "python3 scripts/make-icons.py",

@@ -15,6 +15,13 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 ---
 
+## Demo
+
+<img src="docs/demo-zen.gif" alt="Aufnahme: Zen wird eingeschaltet, der Feed wird zur ruhigen Lesespalte" width="760">
+
+Echte Aufnahme der Erweiterung auf einer Demo-Seite: Zen ist aus, dann ein Klick,
+und der Feed wird zur ruhigen Spalte. Umschalten mit dem Knopf unten rechts.
+
 ## Ein ruhigerer Feed – auf deine Art
 
 | Lesen                                                                         | Gestalten                                                                 | Ablenkungen reduzieren                                                        |
