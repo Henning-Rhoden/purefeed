@@ -15,7 +15,7 @@ PureFeed gives X a calmer reading experience: a focused magazine-style column, c
 Bug fixes and small improvements. The full list is in [`CHANGELOG.md`](CHANGELOG.md).
 
 - The hidden navigation no longer swallows clicks. Only a 16 px edge on the left reveals it.
-- The reply count stays visible while the other counts are hidden.
+- Counts stay visible by default, and the reply count always stays visible.
 - The Markdown export escapes only what is needed. Words such as “well-known” stay readable.
 - The parser no longer re-reads unchanged posts on every scan.
 - Sorting, word counting and speech chunks live in one shared file (`worker-core.js`).
@@ -77,7 +77,9 @@ The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIV
 - Narration and the article view appear only on post threads (`/name/status/…`), not in the normal feed. They count the posts loaded in that thread.
 - The interface is German and English. Other browser languages see the German interface.
 - The lowest contrast value is 70 %. Lower values hurt readability, so the range is limited on purpose.
-- The reply count stays visible while the other counts are hidden.
+- Counts are visible by default. The “Metrics” option hides likes, reposts and views; the reply count stays visible.
+- Action bars always stay visible. On your own posts only the avatar and the repeated author line are hidden.
+- When X already translated a post, PureFeed shows only X's own “Show original” row.
 - The Following tab is selected at most once per page lifetime, so a later manual choice is not repeatedly overridden.
 - Reading time is an estimate and may be inaccurate for different languages and text formats.
 - Scans pause in background tabs and resume when the tab returns. This reduces load but does not replace a live X test.

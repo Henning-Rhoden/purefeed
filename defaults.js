@@ -8,7 +8,7 @@ const DEFAULTS = {
   width: 680,
   contrast: 92,
   dim: true,
-  nometrics: true,
+  nometrics: false,
   following: true,
   thread: true,
   translate: true,

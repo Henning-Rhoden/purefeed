@@ -3,7 +3,9 @@
 ## 1.0.1
 
 - Die unsichtbare Navigationsleiste in Zen nimmt keine Klicks mehr an. Eine 16 px breite Kante am linken Rand blendet sie ein; auf Touch-Geräten bleibt sie sichtbar.
-- Die Zahl der Antworten bleibt sichtbar, auch wenn die übrigen Zahlen ausgeblendet sind.
+- Zahlen sind standardmäßig sichtbar. Die Option „Zahlen“ ist aus und blendet bei Bedarf Likes, Reposts und Aufrufe aus; die Zahl der Antworten bleibt dabei sichtbar.
+- Die Aktionsleiste eigener Beiträge wird nie mehr ausgeblendet. Auf Statusseiten verschwanden bisher Leiste und Grok-Zeile. Ausgeblendet werden nur noch Avatare und doppelte Autorenzeilen.
+- Hat X einen Beitrag bereits mit Grok übersetzt, bietet PureFeed keine eigene Übersetzung an. Die X-Zeile „Original zeigen“ bleibt sichtbar und bedienbar.
 - Der Markdown-Export escaped nur noch, was nötig ist. Wörter wie „well-known“ oder „C++“ bleiben lesbar, Listen- und Überschriftenzeichen am Zeilenanfang bleiben escaped.
 - Der Parser cached normalisierte Beiträge pro Artikel und wird über den MutationObserver gezielt invalidiert. Unveränderte Beiträge werden nicht mehr bei jedem Scan neu gelesen.
 - Sortieren, Wortzählen und Sprach-Chunks liegen in `worker-core.js`; Worker und Haupt-Thread teilen eine Implementierung. Die private `_sync`-API heißt jetzt `pfWorker.sync`.

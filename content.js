@@ -155,7 +155,7 @@ function scan() {
     const id = post.id;
 
     if (s.translate) {
-      for (let i = 0; i < els.length; i++) offerTranslation(els[i], elTexts[i]);
+      for (let i = 0; i < els.length; i++) offerTranslation(els[i], elTexts[i], post.translated);
     } else if (a.querySelector('.pf-tr')) {
       a.querySelectorAll('.pf-tr').forEach((n) => n.remove());
     }

@@ -69,7 +69,7 @@ test('new X layout is centered and uses the reading typography', async () => {
 test('new X posts are filtered, ads are hidden and counts are suppressed', async () => {
   const { context, popup } = await setup();
   try {
-    await popup.evaluate(() => chrome.storage.sync.set({ keywords: 'coffee' }));
+    await popup.evaluate(() => chrome.storage.sync.set({ keywords: 'coffee', nometrics: true }));
     const { page, errors } = await mock(context, 'https://x.com/home');
     await expect(page.locator('[data-pf-mock="1"]')).toHaveClass(/pf-hidden/);
     await expect(page.locator('[data-pf-mock="2"]')).toHaveClass(/pf-hidden/);
@@ -134,6 +134,7 @@ test('new X thread posts get compact styling and the reader shows both posts', a
     await expect(page.locator('[data-pf-mock="1"]')).toHaveAttribute('data-pf-own', '');
     await expect(page.locator('[data-pf-mock="2"]')).toHaveAttribute('data-pf-own', '');
     await expect(page.locator('[data-pf-mock="2"]')).toHaveAttribute('data-pf-next', '');
+    // Own thread posts hide the avatar, but the action bar stays visible.
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -146,7 +147,7 @@ test('new X thread posts get compact styling and the reader shows both posts', a
           };
         })
       )
-      .toEqual({ avatar: 'none', group: 'none' });
+      .toEqual({ avatar: 'none', group: 'block' });
     await page.locator('#pf-host #pf-open').click();
     const reader = page.locator('#pf-host #pf-reader');
     await expect(reader).toBeVisible();
@@ -154,6 +155,56 @@ test('new X thread posts get compact styling and the reader shows both posts', a
     await expect(reader).toContainText('Second coffee post');
     await page.locator('#pf-host [data-pf-action="close-reader"]').click();
     await expect(reader).not.toBeVisible();
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('numbers are visible by default and hide only when the option is on', async () => {
+  const { context, popup } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    const counts = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[data-pf-mock="1"] .x-animated-count-visual')].map(
+          (el) => getComputedStyle(el).display
+        )
+      );
+    await expect.poll(counts).toEqual(['inline', 'inline', 'inline']);
+    await popup.evaluate(() => chrome.storage.sync.set({ nometrics: true }));
+    await expect.poll(counts).toEqual(['inline', 'none', 'none']);
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a Grok-translated post keeps its action bar and X translation toggle', async () => {
+  const { context, popup } = await setup();
+  try {
+    await popup.evaluate(() => chrome.storage.sync.set({ translate: true, auto: false, nometrics: false }));
+    const { page, errors } = await mock(context, 'https://x.com/alice/status/1001');
+    await page.evaluate(() => {
+      document
+        .querySelector('main ul')
+        .insertAdjacentHTML(
+          'beforeend',
+          '<li><div role="article"><article id="pf-translated">' +
+            '<div data-post-avatar="true"><img alt="@alice" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>' +
+            '<div data-anchor-to-hovered-child><a href="/alice"><span>Alice</span></a><a href="/alice/status/1001"><span>1h</span></a></div>' +
+            '<div role="group" aria-label="Übersetzung"><button type="button">Original zeigen</button></div>' +
+            '<div lang="de" dir="auto" class="whitespace-pre-wrap">Übersetzter Text</div>' +
+            '<div role="group" aria-label="3 Antworten, 2 Reposts, 5 Gefällt mir">' +
+            '<button type="button"><span class="x-animated-count-visual">3</span></button>' +
+            '<button type="button"><span class="x-animated-count-visual">2</span></button>' +
+            '</div></article></div></li>'
+        );
+    });
+    const post = page.locator('#pf-translated');
+    await expect(post.locator('button', { hasText: 'Original zeigen' })).toBeVisible();
+    await expect(post.locator('[role="group"]').last()).toBeVisible();
+    await expect(post.locator('.pf-tr')).toHaveCount(0);
     expect(errors).toEqual([]);
   } finally {
     await context.close();

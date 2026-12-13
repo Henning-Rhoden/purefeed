@@ -19,13 +19,23 @@ function clearTranslators() {
   for (const key of Object.keys(translators)) delete translators[key];
 }
 
-/** Offer a translation box below one post text element. */
-function offerTranslation(el, providedText) {
+/**
+ * Offer a translation box below one post text element.
+ * Skips posts that X already translated with Grok: X's own toggle must stay the only control.
+ */
+function offerTranslation(el, providedText, xTranslated) {
   const code = el?.lang?.split('-')[0];
   const from = { in: 'id', iw: 'he' }[code] ?? code;
   const text = providedText ?? el.innerText;
   const to = targetLanguage();
   const old = translationEntries.get(el);
+  if (xTranslated) {
+    if (old) {
+      old.box.remove();
+      translationEntries.delete(el);
+    }
+    return;
+  }
   if (old && old.text === text && old.from === from && old.to === to && old.box.isConnected) return;
   if (old) old.box.remove();
   if (!from || /^(und|zxx|art|q..)$/.test(from) || from === to || !text.trim()) return;

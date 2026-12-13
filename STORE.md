@@ -11,7 +11,9 @@ Die Extension benötigt Seitenzugriff auf `https://x.com/*` und `https://twitter
 Fehlerbehebungen und kleinere Verbesserungen. Die ruhige Magazinspalte, der Zen-Button, die Artikelansicht, das Vorlesen, die Übersetzung, die Filter und die Ausnahmen bleiben unverändert.
 
 - Die unsichtbare Navigation nimmt keine Klicks mehr an; eine 16 px breite Kante blendet sie ein.
-- Die Zahl der Antworten bleibt sichtbar, auch bei ausgeblendeten Zahlen.
+- Zahlen sind standardmäßig sichtbar; die Zahl der Antworten bleibt auch bei ausgeblendeten Zahlen sichtbar.
+- Aktionsleisten bleiben immer sichtbar, auch bei eigenen Beiträgen. Bisher verschwand dort die Grok-Zeile.
+- Hat X einen Beitrag schon übersetzt, bietet PureFeed keine zweite Übersetzung an.
 - Der Markdown-Export escaped nur, was nötig ist.
 - Sortieren, Wortzählen und Sprach-Chunks liegen in einer gemeinsamen Datei.
 - Kontrast-Minimum 70 %.

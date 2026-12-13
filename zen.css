@@ -134,8 +134,9 @@ html.pf.pf-reveal article.pf-hidden {
   padding-left: 12px;
 }
 
-/* Thread als Artikel: eigene Beiträge ohne Avatar und Aktionsleiste */
-html.pf article[data-pf-own] :is([data-testid='Tweet-User-Avatar'], [role='group']) {
+/* Thread als Artikel: eigene Beiträge ohne Avatar.
+   Aktionsleisten bleiben sichtbar; die Grok-Zeile sitzt ebenfalls in solchen Gruppen. */
+html.pf article[data-pf-own] [data-testid='Tweet-User-Avatar'] {
   display: none !important;
 }
 html.pf article[data-pf-own] {

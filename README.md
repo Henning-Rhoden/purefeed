@@ -77,7 +77,9 @@ Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und
 - Vorlesen und Artikelansicht erscheinen nur in Beitrags-Threads (`/name/status/…`), nicht im normalen Feed. Dort zählen sie die geladenen Beiträge dieses Threads.
 - Die Oberfläche gibt es auf Deutsch und Englisch. Andere Browsersprachen sehen die deutsche Oberfläche.
 - Der niedrigste Kontrastwert ist 70 %. Darunter leidet die Lesbarkeit; der Wert ist bewusst begrenzt.
-- Bei ausgeblendeten Zahlen bleibt die Zahl der Antworten sichtbar.
+- Zahlen sind standardmäßig sichtbar. Die Option „Zahlen“ blendet Likes, Reposts und Aufrufe aus; die Zahl der Antworten bleibt sichtbar.
+- Aktionsleisten bleiben immer sichtbar. Bei eigenen Beiträgen verschwinden nur Avatar und doppelte Autorenzeile.
+- Hat X einen Beitrag bereits übersetzt, zeigt PureFeed nur noch X' eigene Zeile „Original zeigen“.
 - Der Start im „Folge ich“-Feed wird pro Seitenlebensdauer einmal versucht; eine spätere bewusste Auswahl wird nicht bei jedem Scan überschrieben.
 - Lesezeit ist eine grobe Wortzählung und kann für unterschiedliche Sprachen und Textformen ungenau sein.
 - Scans pausieren in Hintergrund-Tabs und laufen beim Zurückkehren weiter. Das senkt die Last, ersetzt aber keinen Live-Test auf X.

@@ -116,6 +116,21 @@ const PF_PARSER = (() => {
     generation++;
   }
 
+  /** Labels of X's own translation toggle (“Original zeigen” / “Show original”). */
+  const X_TRANSLATION_LABEL = /^(Original zeigen|Original anzeigen|Original ansehen|Show original|View original)$/i;
+
+  /**
+   * X translates a post with Grok and adds a toggle back to the original text.
+   * When that toggle exists, PureFeed must not offer its own translation.
+   */
+  function hasXTranslation(node) {
+    for (const el of node.querySelectorAll('button, [role="button"]')) {
+      const label = (el.getAttribute('aria-label') || el.textContent || '').trim();
+      if (X_TRANSLATION_LABEL.test(label)) return true;
+    }
+    return false;
+  }
+
   /**
    * Normalize a raw DOM node into a PostDescriptor
    */
@@ -152,6 +167,7 @@ const PF_PARSER = (() => {
       handle,
       textEls,
       texts,
+      translated: hasXTranslation(node),
       ad: undefined,
       gen: generation
     };
