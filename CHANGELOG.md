@@ -1,6 +1,9 @@
 # Änderungen
 
-## 1.1.2
+## 1.1.3
+
+- Sepia ist deutlich kräftiger (`#e9d7b6` statt `#f1e7d3`). Der Unterschied zu Weiß ist jetzt auf jedem Bildschirm zu sehen.
+- Der Kontrastregler reicht von 40 % bis 100 % statt von 70 % bis 100 %. Niedrige Werte machen den Text klar heller.
 
 - Zen ist standardmäßig aus. Nach der Installation bleibt X unverändert; der Zen-Knopf unten rechts schaltet die Leseansicht ein.
 - Weiß, Sepia und Nacht färben die ganze Seite einfarbig. X setzt eigene Farben auf `html`, auf den Seitenkopf und auf die Zellen; diese werden jetzt überschrieben. Nach dem Neuladen bleibt das gewählte Thema vollständig erhalten.

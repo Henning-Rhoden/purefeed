@@ -1,10 +1,11 @@
-# Was ist neu? – 1.1.2
+# Was ist neu? – 1.1.3
 
 Fehlerbehebungen und ein neuer Standard.
 
 - **Zen ist standardmäßig aus:** Nach der Installation bleibt X unverändert. Der Zen-Knopf unten rechts schaltet die Leseansicht ein.
 - **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten.
 - **Kontrast:** Der Regler wirkt jetzt in jedem Thema.
+- **Sepia und Kontrast deutlicher:** Sepia ist kräftiger, der Kontrastregler reicht jetzt von 40 % bis 100 %.
 - **Robuster:** Die Farben werden direkt gesetzt, damit kein anderes Stylesheet sie überschreibt. Fehlgeschlagenes Speichern wird einmal wiederholt.
 - **Reposts und Anzeigen:** Die Beschriftungen werden auch erkannt, wenn X sie in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
 

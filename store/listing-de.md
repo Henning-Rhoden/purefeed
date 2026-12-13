@@ -72,7 +72,7 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.1.2: Zen ist standardmäßig aus. Weiß, Sepia und Nacht färben die ganze Seite einfarbig,
+Version 1.1.3: Zen ist standardmäßig aus. Weiß, Sepia und Nacht färben die ganze Seite einfarbig,
 und der Kontrast wirkt in jedem Thema. Reposts und Anzeigen werden zuverlässiger erkannt.
 Enthalten sind weiterhin Sicherung, Artikelansicht im Feed sowie die Schalter für Reposts
 und Vorschläge.

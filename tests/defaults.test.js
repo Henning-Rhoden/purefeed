@@ -42,7 +42,7 @@ test('defaults shape', () => {
   assert.ok(['serif', 'sans', 'mono'].includes(d.font));
   assert.ok(d.size >= 15 && d.size <= 24);
   assert.ok(d.width >= 560 && d.width <= 860);
-  assert.ok(d.contrast >= 65 && d.contrast <= 100);
+  assert.ok(d.contrast >= 40 && d.contrast <= 100);
   for (const k of ['dim', 'nometrics', 'reposts', 'suggest', 'following', 'thread', 'translate', 'auto', 'ads']) {
     assert.strictEqual(typeof d[k], 'boolean', k);
   }
@@ -337,7 +337,7 @@ test('settings import keeps only valid values', () => {
   );
   assert.strictEqual(values.theme, 'night');
   assert.strictEqual(values.size, 24);
-  assert.strictEqual(values.contrast, 70);
+  assert.strictEqual(values.contrast, 40);
   assert.strictEqual(values.keywords.length, 2000);
   assert.deepStrictEqual([...rejected].sort(), ['dim', 'evil', 'targetLang']);
   assert.strictEqual(values.evil, undefined);

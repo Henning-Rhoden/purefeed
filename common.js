@@ -9,7 +9,7 @@ const FONTS = {
 /** Farben der drei Lese-Themen; content.js setzt sie direkt als Variablen. */
 const THEMES = {
   paper: { bg: '#fbfbf8', ink: '#14181c', link: '#1f5f8b' },
-  sepia: { bg: '#f1e7d3', ink: '#35281a', link: '#8a4b12' },
+  sepia: { bg: '#e9d7b6', ink: '#3b2c19', link: '#8a4b12' },
   night: { bg: '#161a20', ink: '#dfe3e8', link: '#8fbcdf' }
 };
 
