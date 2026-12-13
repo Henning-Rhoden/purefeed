@@ -60,6 +60,8 @@ Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 3. **Entpackte Erweiterung laden** auswählen und den entpackten Ordner öffnen.
 4. X neu laden und PureFeed über das Erweiterungssymbol öffnen.
 
+Das aktuelle ZIP liegt unter [Releases](https://github.com/rhodenhenning-commits/purefeed/releases).
+
 **Shortcut:** Standardmäßig schaltet `Alt` + `Z` den Zen-Modus im aktiven X-Tab um. Die Belegung kann unter `chrome://extensions/shortcuts` geändert werden. Das Popup zeigt den Standard, nicht zwingend deine persönliche Belegung.
 
 ## Datenschutz

@@ -60,6 +60,8 @@ More views are available in the [`docs/`](docs/) folder.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Reload X and open PureFeed using its extension icon.
 
+The current ZIP is on the [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) page.
+
 **Shortcut:** By default, `Alt` + `Z` toggles Zen mode while an X tab is active. You can change it at `chrome://extensions/shortcuts`. The popup shows the default shortcut, not necessarily your customized binding.
 
 ## Privacy
