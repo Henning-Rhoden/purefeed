@@ -1,6 +1,8 @@
 # Änderungen
 
-## 1.1.6
+## 1.1.7
+
+- Die Linien in „Weiß“ sind kräftiger: 45 % statt 30 % Deckkraft. Sie sind damit auch auf einem hellen Bildschirm klar zu sehen.
 
 - In „Weiß“ waren Trennlinien und Knöpfe zu schwach: Die Linie hatte nur 16 % Deckkraft, die Knopf-Fläche war fast weiß auf fast weiß. Jetzt 30 % Deckkraft und eine leicht graue Knopf-Fläche (`#f2f2ec`).
 

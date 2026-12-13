@@ -1,4 +1,4 @@
-# Was ist neu? – 1.1.6
+# Was ist neu? – 1.1.7
 
 Fehlerbehebungen und ein neuer Standard.
 

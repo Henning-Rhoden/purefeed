@@ -6,7 +6,7 @@ html.pf[data-pf-theme='paper'] {
   --pf-bg: #fbfbf8;
   --pf-ink: #14181c;
   --pf-link: #1f5f8b;
-  --pf-line: rgba(20, 24, 28, 0.3);
+  --pf-line: rgba(20, 24, 28, 0.45);
   --pf-surface: #f2f2ec;
 }
 html.pf[data-pf-theme='sepia'] {
