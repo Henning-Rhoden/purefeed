@@ -47,9 +47,9 @@ These screenshots show the actual extension loaded in Chromium with its German i
 | :--------------------------------------------------------------------------: | :------------------------------------------------------------: |
 | ![PureFeed: X feed with Zen mode switched on, dark mode](docs/zen-night.png) | ![PureFeed reading settings in dark mode](docs/lesen-dark.png) |
 
-|                  Filters · dark                   |                              About PureFeed · light                               |
-| :-----------------------------------------------: | :-------------------------------------------------------------------------------: |
-| ![PureFeed filter settings](docs/filter-dark.png) | ![PureFeed About dialog with author, license, and features](docs/about-light.png) |
+|                  Filters · dark                   |                              About PureFeed · dark                               |
+| :-----------------------------------------------: | :------------------------------------------------------------------------------: |
+| ![PureFeed filter settings](docs/filter-dark.png) | ![PureFeed About dialog with author, license, and features](docs/about-dark.png) |
 
 More views are available in the [`docs/`](docs/) folder.
 

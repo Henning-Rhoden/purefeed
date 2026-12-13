@@ -47,9 +47,9 @@ Die folgenden Aufnahmen zeigen die tatsächlich geladene Erweiterung mit deutsch
 | :-----------------------------------------------------------------------------------------: | :-------------------------------------------------------------------: |
 | ![PureFeed: Feed auf X mit eingeschaltetem Zen-Modus im dunklen Design](docs/zen-night.png) | ![PureFeed: Leseeinstellungen im dunklen Design](docs/lesen-dark.png) |
 
-|                    Filter · dunkel                     |                               Über PureFeed · hell                               |
-| :----------------------------------------------------: | :------------------------------------------------------------------------------: |
-| ![PureFeed: Filtereinstellungen](docs/filter-dark.png) | ![PureFeed: About-Dialog mit Autor, Lizenz und Funktionen](docs/about-light.png) |
+|                    Filter · dunkel                     |                             Über PureFeed · dunkel                              |
+| :----------------------------------------------------: | :-----------------------------------------------------------------------------: |
+| ![PureFeed: Filtereinstellungen](docs/filter-dark.png) | ![PureFeed: About-Dialog mit Autor, Lizenz und Funktionen](docs/about-dark.png) |
 
 Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 
