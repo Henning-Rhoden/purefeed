@@ -171,7 +171,22 @@ html.pf header.x-page-header-surface,
 html.pf header.x-page-header-surface::before {
   background: var(--pf-bg) !important;
 }
-html.pf main div:not([role='menu'], [role='menu'] *, [role='dialog'], [role='dialog'] *, [role='tooltip']) {
+html.pf
+  main
+  :is(div, article, section):not(
+    [role='menu'],
+    [role='menu'] *,
+    [role='dialog'],
+    [role='dialog'] *,
+    [role='tooltip'],
+    [role='tooltip'] *
+  ) {
+  background-color: transparent !important;
+}
+/* Auch die Hülle außerhalb von main bleibt durchsichtig, damit der Themen-
+   grund überall durchscheint. Menüs und Dialoge behalten ihre Fläche. */
+html.pf #react-root > div:not(:has([role='menu'], [role='dialog'])),
+html.pf #react-root > div > div:not(:has([role='menu'], [role='dialog'])) {
   background-color: transparent !important;
 }
 html.pf main :is(div, span, p, time):not(button *, [role='button'] *) {

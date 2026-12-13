@@ -6,6 +6,13 @@ const FONTS = {
   mono: 'ui-monospace, "Cascadia Code", Consolas, monospace'
 };
 
+/** Farben der drei Lese-Themen; content.js setzt sie direkt als Variablen. */
+const THEMES = {
+  paper: { bg: '#fbfbf8', ink: '#14181c', link: '#1f5f8b' },
+  sepia: { bg: '#f1e7d3', ink: '#35281a', link: '#8a4b12' },
+  night: { bg: '#161a20', ink: '#dfe3e8', link: '#8fbcdf' }
+};
+
 const t = (key, substitutions) => {
   try {
     return chrome.i18n.getMessage(key, substitutions) || key;
@@ -29,4 +36,4 @@ const escapeMarkdown = (value) =>
     .replace(/^(\s*)(\d+)([.)])(?=\s)/gm, (line, space, number, punct) => space + number + '\\' + punct)
     .replace(/^(\s*)([#>+-])(?=\s)/gm, (line, space, marker) => space + '\\' + marker);
 
-if (typeof self !== 'undefined') self.PF_COMMON = { FONTS, t, make, escapeMarkdown };
+if (typeof self !== 'undefined') self.PF_COMMON = { FONTS, THEMES, t, make, escapeMarkdown };

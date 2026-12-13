@@ -65,6 +65,7 @@ const browserGlobals = {
 const sharedGlobals = {
   DEFAULTS: 'writable',
   FONTS: 'readonly',
+  THEMES: 'readonly',
   t: 'readonly',
   make: 'readonly',
   escapeMarkdown: 'readonly',

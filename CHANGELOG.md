@@ -1,11 +1,14 @@
 # Änderungen
 
-## 1.1.1
+## 1.1.2
 
 - Zen ist standardmäßig aus. Nach der Installation bleibt X unverändert; der Zen-Knopf unten rechts schaltet die Leseansicht ein.
 - Weiß, Sepia und Nacht färben die ganze Seite einfarbig. X setzt eigene Farben auf `html`, auf den Seitenkopf und auf die Zellen; diese werden jetzt überschrieben. Nach dem Neuladen bleibt das gewählte Thema vollständig erhalten.
 - Der Kontrast wirkt in jedem Thema. X' eigene Textfarbe überstimmte bisher den berechneten Wert.
 - Reposts und Anzeigen werden auch erkannt, wenn X die Beschriftung in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
+- Die Themenfarben setzt der Inhaltsskript jetzt direkt am Wurzelelement. Sie gelten damit auch dann, wenn ein anderes Stylesheet oder eine zweite installierte Kopie dazwischenfunkt.
+- Auch `article`, `section` und die Hülle außerhalb von `main` sind durchsichtig; Menüs und Dialoge behalten ihre Fläche.
+- Die Einstellungen versuchen ein fehlgeschlagenes Speichern nach 1,2 Sekunden erneut. Das deckt die Schreibpausen von `chrome.storage.sync` ab.
 - Neue Browser-Tests für Farben, Standardwerte und Marker.
 
 ## 1.1.0

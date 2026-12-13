@@ -25,6 +25,13 @@ function apply() {
   root.classList.toggle('pf-hide-reposts', s.reposts);
   root.classList.toggle('pf-hide-suggest', s.suggest);
   root.dataset.pfTheme = s.theme;
+  // Farben direkt am Wurzelelement setzen: so gewinnt das gewählte Thema auch
+  // gegen fremde Stylesheets, und der Kontrast wirkt in jedem Thema.
+  const palette = THEMES[s.theme] || THEMES.night;
+  root.style.setProperty('--pf-bg', palette.bg);
+  root.style.setProperty('--pf-ink', palette.ink);
+  root.style.setProperty('--pf-link', palette.link);
+  root.style.setProperty('--pf-mix', `color-mix(in srgb, ${palette.ink} ${s.contrast}%, ${palette.bg})`);
   root.style.setProperty('--pf-font', FONTS[s.font]);
   root.style.setProperty('--pf-size', s.size + 'px');
   root.style.setProperty('--pf-width', s.width + 'px');

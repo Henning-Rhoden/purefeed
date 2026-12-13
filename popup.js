@@ -11,7 +11,19 @@ const reportError = (error) => {
   console.error(error);
   $('storage-error').hidden = false;
 };
-const persist = (values) => chrome.storage.sync.set(values).catch(reportError);
+const persist = async (values) => {
+  try {
+    await chrome.storage.sync.set(values);
+  } catch {
+    // Ein zweiter Versuch deckt kurze Schreibpausen von chrome.storage.sync ab.
+    await new Promise((done) => setTimeout(done, 1200));
+    try {
+      await chrome.storage.sync.set(values);
+    } catch (error) {
+      reportError(error);
+    }
+  }
+};
 
 function render(s) {
   for (const [key, value] of Object.entries(s)) {
