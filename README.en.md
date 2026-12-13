@@ -43,9 +43,9 @@ Zen is off by default; the button at the bottom right turns it on. Then the nigh
 
 These screenshots show the actual extension loaded in Chromium with its German interface. The English interface is also included.
 
-|                           Appearance · light                           |                         Reading · dark                         |
-| :--------------------------------------------------------------------: | :------------------------------------------------------------: |
-| ![PureFeed appearance settings in light mode](docs/aussehen-light.png) | ![PureFeed reading settings in dark mode](docs/lesen-dark.png) |
+|                            X with Zen mode · dark                            |                         Reading · dark                         |
+| :--------------------------------------------------------------------------: | :------------------------------------------------------------: |
+| ![PureFeed: X feed with Zen mode switched on, dark mode](docs/zen-night.png) | ![PureFeed reading settings in dark mode](docs/lesen-dark.png) |
 
 |                  Filters · dark                   |                              About PureFeed · light                               |
 | :-----------------------------------------------: | :-------------------------------------------------------------------------------: |

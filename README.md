@@ -43,9 +43,9 @@ Die Korrekturen aus 1.0.1 stehen im [`CHANGELOG.md`](CHANGELOG.md).
 
 Die folgenden Aufnahmen zeigen die tatsächlich geladene Erweiterung mit deutscher Benutzeroberfläche in Chromium.
 
-|                                     Aussehen · hell                                      |                            Lesen · dunkel                             |
-| :--------------------------------------------------------------------------------------: | :-------------------------------------------------------------------: |
-| ![PureFeed: Einstellungen für die Leseansicht im hellen Design](docs/aussehen-light.png) | ![PureFeed: Leseeinstellungen im dunklen Design](docs/lesen-dark.png) |
+|                                  X mit Zen-Modus · dunkel                                   |                            Lesen · dunkel                             |
+| :-----------------------------------------------------------------------------------------: | :-------------------------------------------------------------------: |
+| ![PureFeed: Feed auf X mit eingeschaltetem Zen-Modus im dunklen Design](docs/zen-night.png) | ![PureFeed: Leseeinstellungen im dunklen Design](docs/lesen-dark.png) |
 
 |                    Filter · dunkel                     |                               Über PureFeed · hell                               |
 | :----------------------------------------------------: | :------------------------------------------------------------------------------: |
