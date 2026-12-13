@@ -68,6 +68,6 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.1.3: Zen is off by default. White, sepia and night colour the whole page evenly, and
+Version 1.1.4: Zen is off by default. White, sepia and night colour the whole page evenly, and
 contrast works in every theme. Reposts and ads are detected more reliably. Backup, article view in
 the feed and the repost and suggestion switches are still included.

@@ -11,7 +11,7 @@ const PF_SETTINGS = (() => {
   const RANGES = {
     size: [15, 24],
     width: [560, 860],
-    contrast: [40, 100]
+    contrast: [20, 100]
   };
   const CHOICES = {
     theme: ['paper', 'sepia', 'night'],

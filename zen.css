@@ -8,8 +8,8 @@ html.pf[data-pf-theme='paper'] {
   --pf-link: #1f5f8b;
 }
 html.pf[data-pf-theme='sepia'] {
-  --pf-bg: #e9d7b6;
-  --pf-ink: #3b2c19;
+  --pf-bg: #dfd3bc;
+  --pf-ink: #7a5332;
   --pf-link: #8a4b12;
 }
 html.pf[data-pf-theme='night'] {

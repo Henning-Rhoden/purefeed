@@ -1,6 +1,9 @@
 # Änderungen
 
-## 1.1.3
+## 1.1.4
+
+- Sepia nutzt jetzt `#dfd3bc` als Fläche und `#7a5332` als Textfarbe.
+- Der Kontrastregler reicht von 20 % bis 100 %. Bei 20 % ist der Text sehr hell, bei 100 % voll in der Textfarbe.
 
 - Sepia ist deutlich kräftiger (`#e9d7b6` statt `#f1e7d3`). Der Unterschied zu Weiß ist jetzt auf jedem Bildschirm zu sehen.
 - Der Kontrastregler reicht von 40 % bis 100 % statt von 70 % bis 100 %. Niedrige Werte machen den Text klar heller.
