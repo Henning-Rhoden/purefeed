@@ -61,7 +61,7 @@ English (German is also available)
 ## Screenshots
 
 1. `screenshots/01-lesen.png` – magazine column with Zen button in dark mode
-2. `screenshots/02-aussehen.png` – reading appearance settings in dark mode
+2. `screenshots/02-x-mit-zen.png` – x.com with Zen mode switched on, dark mode
 3. `screenshots/03-lesen.png` – reading settings in dark mode
 4. `screenshots/04-filter.png` – filters and exceptions in dark mode
 5. `screenshots/05-artikel.png` – article view in dark mode

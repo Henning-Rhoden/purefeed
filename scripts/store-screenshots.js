@@ -53,16 +53,6 @@ fs.mkdirSync(raw, { recursive: true });
     await options.waitForTimeout(500);
 
     await options.emulateMedia({ colorScheme: 'dark' });
-    await options.locator('#t1').check();
-    await options.waitForTimeout(250);
-    await options.screenshot({
-      path: path.join(raw, 'aussehen.png'),
-      fullPage: false,
-      scale: 'device',
-      animations: 'disabled'
-    });
-
-    await options.emulateMedia({ colorScheme: 'dark' });
     await options.locator('#t2').check();
     await options.waitForTimeout(250);
     await options.screenshot({
@@ -94,6 +84,12 @@ fs.mkdirSync(raw, { recursive: true });
     await feed.waitForTimeout(2500);
     await feed.screenshot({
       path: path.join(output, '01-lesen.png'),
+      fullPage: false,
+      scale: 'css',
+      animations: 'disabled'
+    });
+    await feed.screenshot({
+      path: path.join(raw, 'feed.png'),
       fullPage: false,
       scale: 'css',
       animations: 'disabled'
@@ -162,9 +158,63 @@ fs.mkdirSync(raw, { recursive: true });
       await page.close();
     };
 
-    await compose('aussehen.png', '02-aussehen.png', true);
     await compose('lesen.png', '03-lesen.png', true);
     await compose('filter.png', '04-filter.png', true);
+
+    // 02: der Feed mit eingeschaltetem Zen-Modus im Browserfenster.
+    const browser = `<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body { width: 1280px; height: 800px; margin: 0; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(900px 620px at 18% 12%, #2a5b50 0%, transparent 60%),
+      radial-gradient(700px 500px at 92% 92%, #163c35 0%, transparent 66%),
+      linear-gradient(135deg, #0d2521 0%, #12342d 52%, #0b1f1c 100%);
+    display: grid; place-items: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .window {
+    width: 1160px; border-radius: 14px; overflow: hidden;
+    border: 1px solid #ffffff2b; box-shadow: 0 30px 80px #0007;
+    background: #161a20;
+  }
+  .bar {
+    height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+    background: #20262c; border-bottom: 1px solid #ffffff14; color: #c9d1d9;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #ffffff2e; }
+  .url {
+    flex: 1; margin: 0 14px 0 10px; height: 28px; border-radius: 999px;
+    background: #11161b; display: flex; align-items: center; padding: 0 14px;
+    font-size: 13px; color: #9aa7b3;
+  }
+  .bar img { width: 22px; height: 22px; border-radius: 6px; }
+  .shot img { display: block; width: 1160px; height: auto; }
+  .tag {
+    position: absolute; left: 60px; bottom: 34px; display: flex; align-items: center; gap: 10px;
+    background: #0b1210cc; border: 1px solid #ffffff26; border-radius: 999px;
+    padding: 10px 18px; color: #fff; font-size: 15px; font-weight: 600;
+  }
+  .on { width: 9px; height: 9px; border-radius: 50%; background: #35c26a; }
+</style></head><body>
+  <div class="window">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="url">x.com/home</div><img src="data:image/png;base64,${icon}" alt=""></div>
+    <div class="shot"><img src="data:image/png;base64,${b64('feed.png')}" alt=""></div>
+  </div>
+  <div class="tag"><span class="on"></span>Zen-Modus an · Nacht</div>
+</body></html>`;
+
+    const composeBrowser = async (out) => {
+      const page = await context.newPage();
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.setContent(browser, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(output, out), scale: 'css', animations: 'disabled' });
+      await page.close();
+    };
+    await composeBrowser('02-x-mit-zen.png');
 
     fs.rmSync(raw, { recursive: true, force: true });
     for (const file of fs.readdirSync(output).filter((f) => f.endsWith('.png'))) {

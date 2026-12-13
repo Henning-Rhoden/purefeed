@@ -65,7 +65,7 @@ Deutsch (zusätzlich Englisch)
 ## Screenshots
 
 1. `screenshots/01-lesen.png` – Magazinspalte mit Zen-Button im dunklen Design
-2. `screenshots/02-aussehen.png` – Einstellungen für die Leseansicht im dunklen Design
+2. `screenshots/02-x-mit-zen.png` – x.com mit eingeschaltetem Zen-Modus im dunklen Design
 3. `screenshots/03-lesen.png` – Leseeinstellungen im dunklen Design
 4. `screenshots/04-filter.png` – Filter und Ausnahmen im dunklen Design
 5. `screenshots/05-artikel.png` – Artikelansicht im dunklen Design

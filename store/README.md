@@ -11,7 +11,7 @@ liegt nach `npm run pack` unter `dist/`.
 - `privacy-answers.md` – Antworten für den Datenschutz-Tab
 - `release-notes.md` – Text für „Was ist neu?“
 - `checklist.md` – Prüfliste vor dem Einreichen
-- `screenshots/` – fünf Bilder in 1280×800 im Nacht-Design
+- `screenshots/` – fünf Bilder in 1280×800, alle im Nacht-Design (Nr. 02 zeigt x.com mit Zen-Modus)
 
 ## Adressen
 

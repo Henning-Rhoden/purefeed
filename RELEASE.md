@@ -19,7 +19,7 @@
 
 - `dist/purefeed-1.1.7-extension.zip` – Store- und GitHub-ZIP
 - `dist/SHA256SUMS` – Prüfsumme
-- `store/screenshots/01-lesen.png` bis `05-artikel.png` – 1280×800, Nacht-Design
+- `store/screenshots/01-lesen.png`, `02-x-mit-zen.png`, `03-lesen.png`, `04-filter.png`, `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
 - `store/permissions.md` – Berechtigungsbegründung
 - `store/privacy-answers.md` – Datenschutz-Antworten
