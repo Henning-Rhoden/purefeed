@@ -178,7 +178,7 @@ const PF_PARSER = (() => {
   }
 
   const AD_LABEL = /^(Ad|Anzeige|Promoted|Gesponsert|Sponsored)$/i;
-  const REPOST_LABEL = /\b(reposted|retweeted|hat erneut gepostet|erneut gepostet)\b/i;
+  const REPOST_LABEL = /\b(reposted|retweeted|hat repostet|hat retweetet|hat erneut gepostet|erneut gepostet)\b/i;
   const SUGGEST_LABEL =
     /\b(suggested for you|recommended for you|because you follow|für dich empfohlen|empfohlen für dich|vorgeschlagen für dich)\b/i;
 
@@ -189,7 +189,8 @@ const PF_PARSER = (() => {
   function labelInfo(node) {
     let ad = false;
     let social = '';
-    for (const n of node.querySelectorAll('span')) {
+    // X setzt die Marker auch in Links und Absätze, nicht nur in Spans.
+    for (const n of node.querySelectorAll('span, a, p')) {
       const t = (n.textContent || '').trim();
       if (!t || t.length > 60) continue;
       if (n.closest('[data-testid="tweetText"], div[lang], div[dir][class*="whitespace-pre-wrap"]')) continue;

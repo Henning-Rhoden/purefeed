@@ -4,13 +4,19 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.1.0** · Chrome extension · English & German · GPLv3
+**Version 1.1.1** · Chrome extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Version 1.1.0
+## Version 1.1.1
+
+- **Zen is off by default:** After installation X stays unchanged. The Zen button at the bottom right turns the reading view on.
+- **Colours reach the whole page:** White, sepia and night colour the page evenly, including the page header and the cells. A theme change survives a reload, and contrast works in every theme.
+- **Reposts and ads:** The short labels are now found when X puts them in links or paragraphs. The German label “hat repostet” is added.
+
+From 1.1.0:
 
 - **Export and import settings:** In “Filter → Backup” PureFeed saves all settings as a JSON file and loads them again. Unknown values are ignored and numbers are clamped to the valid range.
 - **Article and narration in the feed:** Both buttons now appear in the normal feed too. They read the loaded posts in display order.
@@ -31,7 +37,7 @@ The 1.0.1 fixes are in [`CHANGELOG.md`](CHANGELOG.md).
 | Read loaded threads as articles, with reading time and progress.     | Adjust font, size, column width, paper color, and contrast.         | Hide metrics, labeled ads, and posts containing selected words. |
 | Listen to posts or optionally translate them into a chosen language. | Choose light, sepia, or night reading themes. Night is the default. | Enable focus dimming and start in the Following feed.           |
 
-The night theme is active by default, and focus dimming is off. The interface follows your browser's light or dark color scheme. Many features are enabled initially and can be adjusted individually in the popup. Open settings views stay in sync without overwriting an actively edited field.
+Zen is off by default; the button at the bottom right turns it on. Then the night theme is active and focus dimming is off. The interface follows your browser's light or dark color scheme. Many features are enabled initially and can be adjusted individually in the popup. Open settings views stay in sync without overwriting an actively edited field.
 
 ## A closer look
 

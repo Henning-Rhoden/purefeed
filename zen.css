@@ -17,6 +17,7 @@ html.pf[data-pf-theme='night'] {
   --pf-ink: #dfe3e8;
   --pf-link: #8fbcdf;
 }
+html.pf,
 html.pf body,
 html.pf #react-root {
   background: var(--pf-bg) !important;
@@ -162,6 +163,22 @@ html.pf main {
 }
 html.pf main * {
   border-color: transparent !important;
+}
+/* X setzt eigene Hintergründe auf Zellen und Seitenkopf und eigene Farben auf
+   Text. Ohne diese Regeln bleibt beim Themenwechsel ein Rest der alten Farbe
+   stehen, und Nacht zeigt hellen Text auf dunklem Grund nicht. */
+html.pf header.x-page-header-surface,
+html.pf header.x-page-header-surface::before {
+  background: var(--pf-bg) !important;
+}
+html.pf main div:not([role='menu'], [role='menu'] *, [role='dialog'], [role='dialog'] *, [role='tooltip']) {
+  background-color: transparent !important;
+}
+html.pf main :is(div, span, p, time):not(button *, [role='button'] *) {
+  color: var(--pf-mix) !important;
+}
+html.pf main :is(a, a span) {
+  color: var(--pf-link) !important;
 }
 html.pf article :is(div[lang][dir], div[dir][class*='whitespace-pre-wrap']) {
   font-family: var(--pf-font) !important;

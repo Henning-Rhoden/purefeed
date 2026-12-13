@@ -46,7 +46,7 @@ test('popup and options share the 420 px width and stay centered', async ({ page
 
 test('popup renders controls and defaults', async ({ page }) => {
   await page.goto(fileUrl('popup.html'));
-  await expect(page.locator('#on')).toBeChecked();
+  await expect(page.locator('#on')).not.toBeChecked();
   await expect(page.locator('input[name="theme"][value="night"]')).toBeChecked();
   await expect(page.locator('#dim')).not.toBeChecked();
   await expect(page.locator('#reposts')).toBeChecked();

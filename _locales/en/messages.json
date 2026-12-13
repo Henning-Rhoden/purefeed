@@ -242,7 +242,7 @@
     "message": "Default:"
   },
   "aboutRelease": {
-    "message": "Version 1.1.0: back up settings, article and narration in the feed, hide reposts and suggestions."
+    "message": "Version 1.1.1: Zen is off by default, every theme repaints the page, reposts and ads are detected."
   },
   "previewLabel": {
     "message": "READING PREVIEW"

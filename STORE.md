@@ -1,13 +1,16 @@
 # Chrome Web Store – Veröffentlichungshinweise
 
-PureFeed 1.1.0 bietet eine ruhige Leseansicht für X mit Typografie, Filtern und Ausnahmen, Artikelansicht für bereits geladene Thread-Beiträge, Markdown-Export sowie optionaler Übersetzung in eine wählbare Zielsprache. PureFeed ist unabhängig von X.
+PureFeed 1.1.1 bietet eine ruhige Leseansicht für X mit Typografie, Filtern und Ausnahmen, Artikelansicht für bereits geladene Thread-Beiträge, Markdown-Export sowie optionaler Übersetzung in eine wählbare Zielsprache. PureFeed ist unabhängig von X.
 
 ## Zugriff und Datenschutz
 
 Die Extension benötigt Seitenzugriff auf `https://x.com/*` und `https://twitter.com/*`, um Inhalte lokal zu lesen und die Darstellung zu verändern; die benannte Berechtigung ist `storage`. Einstellungen einschließlich Wortfilter und Ausnahmen können über `chrome.storage.sync` mit einem Google-Konto synchronisiert werden. Kein eigener PureFeed-Server und keine eigene Analytik. Übersetzung und Vorlesen verwenden Browser-/Stimmendienste; einige Stimmen können Text an den Anbieter senden. Die vollständige Erklärung steht in `docs/privacy.html` und `PRIVACY.md`; sie wird über GitHub Pages veröffentlicht.
 
-## Version 1.1.0
+## Version 1.1.1
 
+- Zen ist standardmäßig aus; der Knopf unten rechts schaltet die Leseansicht ein.
+- Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen; der Kontrast wirkt in jedem Thema.
+- Reposts und Anzeigen werden auch erkannt, wenn X die Beschriftung in Links oder Absätze setzt; „hat repostet“ ist ergänzt.
 - Einstellungen als JSON-Datei sichern und wieder laden.
 - Artikelansicht und Vorlesen auch im normalen Feed, in Anzeigereihenfolge der geladenen Beiträge.
 - Reposts und Vorschläge lassen sich ausblenden.

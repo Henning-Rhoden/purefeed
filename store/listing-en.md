@@ -68,6 +68,6 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.1.0: export and import settings, article view and narration in the feed, and switches for
-reposts and suggestions. Plus the 1.0.1 fixes: steadier navigation, action bars that stay visible and
-a visible reply count.
+Version 1.1.1: Zen is off by default. White, sepia and night colour the whole page evenly, and
+contrast works in every theme. Reposts and ads are detected more reliably. Backup, article view in
+the feed and the repost and suggestion switches are still included.

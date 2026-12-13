@@ -1,26 +1,18 @@
-# Was ist neu? – 1.1.0
+# Was ist neu? – 1.1.1
 
-Drei neue Funktionen und die Korrekturen aus 1.0.1.
+Fehlerbehebungen und ein neuer Standard.
 
-- **Sicherung:** Unter „Filter → Sicherung“ alle Einstellungen als JSON-Datei speichern und wieder laden. Unbekannte Werte werden ignoriert, Zahlen auf den gültigen Bereich begrenzt.
-- **Artikel und Vorlesen im Feed:** Beide Schaltflächen erscheinen jetzt auch im normalen Feed. Gelesen wird in Anzeigereihenfolge.
-- **Reposts und Vorschläge:** Zwei neue Schalter blenden erneut geteilte Beiträge und Empfehlungen aus.
-
-Aus 1.0.1:
-
-- Die unsichtbare Navigation nimmt keine Klicks mehr an. Eine schmale Kante am linken Rand blendet sie ein.
-- Zahlen sind standardmäßig sichtbar. Die Zahl der Antworten bleibt immer sichtbar.
-- Aktionsleisten bleiben sichtbar, auch bei eigenen Beiträgen.
-- Hat X einen Beitrag schon mit Grok übersetzt, bietet PureFeed keine zweite Übersetzung an.
-- Nacht-Design und Fokus-Dimming aus sind die neuen Standards.
-- Der Markdown-Export escaped nur, was nötig ist.
-- Unveränderte Beiträge werden nicht mehr bei jedem Scan neu gelesen.
+- **Zen ist standardmäßig aus:** Nach der Installation bleibt X unverändert. Der Zen-Knopf unten rechts schaltet die Leseansicht ein.
+- **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten.
+- **Kontrast:** Der Regler wirkt jetzt in jedem Thema.
+- **Reposts und Anzeigen:** Die Beschriftungen werden auch erkannt, wenn X sie in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
 
 ## Grenzen
 
-- Thread- und Anzeigenerkennung sind heuristisch.
-- Artikel, Lesezeit und Vorlesen nutzen nur bereits geladene Beiträge.
-- Die Sicherungsdatei enthält alle Einstellungen im Klartext.
-- Reposts und Vorschläge werden an ihrer Beschriftung erkannt; nur Deutsch und Englisch.
-- Übersetzung hängt von Chrome und dem Sprachpaar ab.
-- Änderungen an X können Funktionen beeinträchtigen.
+Reposts, Vorschläge und Anzeigen erkennt PureFeed an kurzen Beschriftungen. Das ist eine Heuristik und keine Garantie. Vorschläge von X konnten nicht mit echten Daten geprüft werden.
+
+## Enthalten aus 1.1.0
+
+- Einstellungen als JSON-Datei sichern und wieder laden.
+- Artikelansicht und Vorlesen im normalen Feed.
+- Schalter für Reposts und Vorschläge.

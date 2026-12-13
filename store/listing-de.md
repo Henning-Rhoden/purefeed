@@ -72,6 +72,7 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.1.0: Einstellungen sichern und laden, Artikelansicht und Vorlesen auch im Feed sowie
-Schalter für Reposts und Vorschläge. Dazu die Korrekturen aus 1.0.1: stabilere Navigation,
-immer sichtbare Aktionsleisten und eine sichtbare Antwort-Zahl.
+Version 1.1.1: Zen ist standardmäßig aus. Weiß, Sepia und Nacht färben die ganze Seite einfarbig,
+und der Kontrast wirkt in jedem Thema. Reposts und Anzeigen werden zuverlässiger erkannt.
+Enthalten sind weiterhin Sicherung, Artikelansicht im Feed sowie die Schalter für Reposts
+und Vorschläge.

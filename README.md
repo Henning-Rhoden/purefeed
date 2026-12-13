@@ -4,7 +4,7 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.1.0** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.1.1** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
 
 [English documentation](README.en.md) · [Installation](#installation) · [Datenschutz](#datenschutz) · [Lizenz](#lizenz)
 
@@ -17,9 +17,15 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 | Geladene Threads als Artikel lesen, mit Lesezeit und Fortschritt.             | Schrift, Größe, Spaltenbreite, Papierfarbe und Kontrast einstellen.       | Kennzahlen, markierte Werbung und Beiträge mit bestimmten Wörtern ausblenden. |
 | Beiträge auf Wunsch vorlesen lassen oder in eine wählbare Sprache übersetzen. | Zwischen heller, Sepia- und Nacht-Leseansicht wählen. Standard ist Nacht. | Fokus-Dimming und Start im „Folge ich“-Feed aktivieren.                       |
 
-Standardmäßig ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
+Zen ist standardmäßig aus; der Knopf unten rechts schaltet es ein. Danach ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
-## Version 1.1.0
+## Version 1.1.1
+
+- **Zen ist standardmäßig aus:** Nach der Installation bleibt X zunächst unverändert. Der Zen-Knopf unten rechts schaltet die Leseansicht ein.
+- **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten, und der Kontrast wirkt in jedem Thema.
+- **Reposts und Anzeigen:** Die kurzen Beschriftungen werden jetzt auch erkannt, wenn X sie in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
+
+Aus 1.1.0:
 
 - **Einstellungen sichern und laden:** Unter „Filter → Sicherung“ speichert PureFeed alle Einstellungen als JSON-Datei und lädt sie wieder. Unbekannte Werte werden ignoriert, Zahlen auf den gültigen Bereich begrenzt.
 - **Artikel und Vorlesen im Feed:** Beide Schaltflächen erscheinen jetzt auch im normalen Feed. Gelesen wird in Anzeigereihenfolge; es zählen nur die bereits geladenen Beiträge.

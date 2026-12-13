@@ -242,7 +242,7 @@
     "message": "Standard:"
   },
   "aboutRelease": {
-    "message": "Version 1.1.0: Einstellungen sichern, Artikel und Vorlesen im Feed, Reposts und Vorschläge ausblenden."
+    "message": "Version 1.1.1: Zen ist standardmäßig aus, alle Farben greifen, Reposts und Anzeigen werden erkannt."
   },
   "previewLabel": {
     "message": "LESEVORSCHAU"

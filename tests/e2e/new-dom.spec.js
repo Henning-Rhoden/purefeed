@@ -376,3 +376,51 @@ test('new X following tab is selected after the extension retries', async () => 
     await context.close();
   }
 });
+
+test('theme repaints the page surface and the text of the new layout', async () => {
+  const { context, popup } = await setup();
+  try {
+    await popup.evaluate(() => chrome.storage.sync.set({ theme: 'paper', contrast: 92 }));
+    const page = await context.newPage();
+    const html = `<!doctype html><html><head><style>
+      html, body { background: #000; color: #fff; }
+      header.x-page-header-surface { display: block; height: 56px; background: #000; }
+      header.x-page-header-surface::before { content: ''; position: absolute; inset: 0; background: #000; }
+      main { width: 600px; }
+    </style></head><body>
+      <header class="x-page-header-surface"></header>
+      <main><article><div dir="auto" lang="de">Hallo Welt</div></article></main>
+    </body></html>`;
+    await page.route('https://x.com/**', (route) => route.fulfill({ contentType: 'text/html', body: html }));
+    await page.goto('https://x.com/home');
+    await expect(page.locator('#pf-host')).toHaveCount(1);
+    const surface = () =>
+      page.evaluate(() => ({
+        html: getComputedStyle(document.documentElement).backgroundColor,
+        body: getComputedStyle(document.body).backgroundColor,
+        header: getComputedStyle(document.querySelector('header')).backgroundColor,
+        headerEdge: getComputedStyle(document.querySelector('header'), '::before').backgroundColor,
+        text: getComputedStyle(document.querySelector('article div[lang]')).color
+      }));
+    await expect.poll(surface).toMatchObject({
+      html: 'rgb(251, 251, 248)',
+      body: 'rgb(251, 251, 248)',
+      header: 'rgb(251, 251, 248)',
+      headerEdge: 'rgb(251, 251, 248)'
+    });
+    expect((await surface()).text).not.toBe('rgb(255, 255, 255)');
+    await popup.evaluate(() => chrome.storage.sync.set({ theme: 'night' }));
+    await expect.poll(surface).toMatchObject({
+      html: 'rgb(22, 26, 32)',
+      body: 'rgb(22, 26, 32)',
+      header: 'rgb(22, 26, 32)'
+    });
+    const night = (await surface()).text
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map(Number);
+    expect(night[0]).toBeGreaterThan(0.5);
+  } finally {
+    await context.close();
+  }
+});

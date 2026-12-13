@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.1.1
+
+- Zen ist standardmäßig aus. Nach der Installation bleibt X unverändert; der Zen-Knopf unten rechts schaltet die Leseansicht ein.
+- Weiß, Sepia und Nacht färben die ganze Seite einfarbig. X setzt eigene Farben auf `html`, auf den Seitenkopf und auf die Zellen; diese werden jetzt überschrieben. Nach dem Neuladen bleibt das gewählte Thema vollständig erhalten.
+- Der Kontrast wirkt in jedem Thema. X' eigene Textfarbe überstimmte bisher den berechneten Wert.
+- Reposts und Anzeigen werden auch erkannt, wenn X die Beschriftung in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
+- Neue Browser-Tests für Farben, Standardwerte und Marker.
+
 ## 1.1.0
 
 - Einstellungen unter „Filter → Sicherung“ als JSON-Datei sichern und wieder laden. Importierte Dateien werden geprüft: nur bekannte Schlüssel, passende Typen, begrenzte Zahlen (Schriftgröße 15–24, Breite 560–860, Kontrast 70–100) und gekürzte Texte. Ungültige Werte werden gemeldet und übersprungen.

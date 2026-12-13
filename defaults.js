@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
 /* exported DEFAULTS */
 const DEFAULTS = {
-  on: true,
+  on: false,
   theme: 'night',
   font: 'serif',
   size: 19,

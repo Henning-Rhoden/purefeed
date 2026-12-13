@@ -22,7 +22,7 @@ test('real unpacked extension initializes, filters, persists and survives column
     const popupErrors = [];
     popup.on('pageerror', (e) => popupErrors.push(String(e)));
     await popup.goto(`chrome-extension://${extId}/popup.html`);
-    await expect(popup.locator('#on')).toBeChecked();
+    await expect(popup.locator('#on')).not.toBeChecked();
     await popup.locator('#open').click();
     await expect(popup.locator('#about')).toBeVisible();
     await expect(popup.locator('#about')).toContainText('Henning Rhoden (Henne)');
@@ -31,7 +31,7 @@ test('real unpacked extension initializes, filters, persists and survives column
     await popup.locator('#about form button').click();
     await expect(popup.locator('#about')).not.toBeVisible();
     await popup.evaluate(async () =>
-      chrome.storage.sync.set({ keywords: 'coffee', translate: false, following: false })
+      chrome.storage.sync.set({ on: true, keywords: 'coffee', translate: false, following: false })
     );
 
     const page = await context.newPage();
