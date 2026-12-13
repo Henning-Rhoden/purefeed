@@ -19,7 +19,7 @@
 
 ## Release
 
-Der aktuelle Release ist **1.1.7** mit Tag `v1.1.7`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Datenschutzseite unter `docs/privacy.html`. Das Store-ZIP wird mit `npm run pack` gebaut und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
+Der aktuelle Release ist **1.1.7** mit Tag `v1.1.7`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Datenschutzseite unter `docs/privacy.html`; `npm run privacy:sync` kopiert sie in das Repository `purefeed-privacy` und pusht sie (veröffentlicht unter https://rhodenhenning-commits.github.io/purefeed-privacy/). Das Store-ZIP wird mit `npm run pack` gebaut und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
 
 ## Tests und Build
 
