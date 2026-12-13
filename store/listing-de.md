@@ -58,9 +58,9 @@ Deutsch (zusätzlich Englisch)
 
 ## Links
 
-- Homepage: `https://github.com/YOUR_GITHUB_USERNAME/purefeed`
-- Support: `https://github.com/YOUR_GITHUB_USERNAME/purefeed/issues`
-- Datenschutz: `https://YOUR_GITHUB_USERNAME.github.io/purefeed/privacy.html`
+- Homepage: `https://github.com/rhodenhenning-commits/purefeed`
+- Support: `https://github.com/rhodenhenning-commits/purefeed/issues`
+- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed/privacy.html`
 
 ## Screenshots
 

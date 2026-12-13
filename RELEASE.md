@@ -27,19 +27,15 @@
 - `PRIVACY.md` – Datenschutz im Repository
 - `store/checklist.md` – kurze Prüfliste
 
-## 1. Platzhalter ersetzen
+## 1. Adressen
 
-Vor dem Veröffentlichen `YOUR_GITHUB_USERNAME` ersetzen in:
+Der GitHub-Name `rhodenhenning-commits` steht in den Listing-Dateien, in
+`privacy-answers.md` und in der Prüfliste. Das Repository ist öffentlich.
 
-- `store/listing-de.md`
-- `store/listing-en.md`
-- `store/privacy-answers.md`
-- `store/checklist.md`
-
-Danach die Datenschutz-URL prüfen:
+Die Datenschutz-URL prüfen:
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/purefeed/privacy.html
+https://rhodenhenning-commits.github.io/purefeed/privacy.html
 ```
 
 ## 2. Lokal prüfen
@@ -91,7 +87,7 @@ Lokal liegt ein Git-Repository mit Commit vor. Der Tag `v1.1.0` wird vor dem Pus
 Auf GitHub ein leeres Repository anlegen, dann:
 
 ```bash
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/purefeed.git
+git remote add origin https://github.com/rhodenhenning-commits/purefeed.git
 git push -u origin main
 git push origin v1.1.0
 ```
@@ -119,7 +115,7 @@ Im Repository: **Settings → Pages**
 Nach dem Deployment öffnen:
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/purefeed/privacy.html
+https://rhodenhenning-commits.github.io/purefeed/privacy.html
 ```
 
 Die Seite muss ohne Login erreichbar sein. Diese URL in die Store-Texte und in `store/privacy-answers.md` eintragen.

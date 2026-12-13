@@ -2,9 +2,9 @@
 
 ## Vor dem Einreichen
 
-- [ ] `YOUR_GITHUB_USERNAME` überall ersetzt.
-- [ ] GitHub-Repository öffentlich und `main` gepusht.
-- [ ] GitHub Pages aktiviert: `main` / `/docs`.
+- [x] `rhodenhenning-commits` überall ersetzt.
+- [x] GitHub-Repository öffentlich und `main` gepusht.
+- [x] GitHub Pages aktiviert: `main` / `/docs`.
 - [ ] Datenschutz-URL im Browser geöffnet und geprüft.
 - [ ] Version im Manifest ist `1.1.7`.
 - [ ] `npm run format:check`, `npm run lint` und `npm run test:all` grün.

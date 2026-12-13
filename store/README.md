@@ -13,16 +13,16 @@ liegt nach `npm run pack` unter `dist/`.
 - `checklist.md` – Prüfliste vor dem Einreichen
 - `screenshots/` – fünf Bilder in 1280×800 im Nacht-Design
 
-## Vor dem Einreichen ersetzen
+## Adressen
 
-- `YOUR_GITHUB_USERNAME` in den Listing-Dateien und in der Prüfliste.
-- Die Datenschutz-URL, sobald GitHub Pages aktiv ist:
-  `https://YOUR_GITHUB_USERNAME.github.io/purefeed/privacy.html`
-- Die Support- und Homepage-URLs, sobald das Repository öffentlich ist.
+- Repository: `https://github.com/rhodenhenning-commits/purefeed`
+- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed/privacy.html`
+
+Alle Adressen stehen in den Listing-Dateien, in `privacy-answers.md` und in der Prüfliste.
 
 ## Feste Angaben
 
-- Version: **1.0.0**
+- Version: **1.1.7**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch und Englisch**
 - Sichtbarkeit: **Öffentlich**
