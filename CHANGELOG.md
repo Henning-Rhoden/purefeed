@@ -4,26 +4,39 @@
 
 - Die Linien in „Weiß“ sind kräftiger: 45 % statt 30 % Deckkraft. Sie sind damit auch auf einem hellen Bildschirm klar zu sehen.
 
+## 1.1.6
+
 - In „Weiß“ waren Trennlinien und Knöpfe zu schwach: Die Linie hatte nur 16 % Deckkraft, die Knopf-Fläche war fast weiß auf fast weiß. Jetzt 30 % Deckkraft und eine leicht graue Knopf-Fläche (`#f2f2ec`).
+
+## 1.1.5
 
 - Sepia ist dunkler (`#cdb99a`). Der Unterschied zu Weiß ist jetzt deutlich; Text bleibt `#7a5332`.
 - Beiträge haben wieder eine Trennlinie. Die Lesespalte hat einen Rand links und rechts, die Kopfzeile eine Linie darunter. Die Farbe kommt aus dem Thema.
 - Die Knöpfe („Vorlesen“, „Als Artikel lesen“, „Zen“) haben eine feste Fläche, einen Rand und einen Schatten. Vorher war ihre Fläche durchscheinend und wirkte auf Weiß und Sepia verwaschen.
 - Überschriften folgen der Textfarbe des Themas.
 
+## 1.1.4
+
 - Sepia nutzt jetzt `#dfd3bc` als Fläche und `#7a5332` als Textfarbe.
 - Der Kontrastregler reicht von 20 % bis 100 %. Bei 20 % ist der Text sehr hell, bei 100 % voll in der Textfarbe.
 
+## 1.1.3
+
 - Sepia ist deutlich kräftiger (`#e9d7b6` statt `#f1e7d3`). Der Unterschied zu Weiß ist jetzt auf jedem Bildschirm zu sehen.
 - Der Kontrastregler reicht von 40 % bis 100 % statt von 70 % bis 100 %. Niedrige Werte machen den Text klar heller.
+
+## 1.1.2
+
+- Die Themenfarben setzt der Inhaltsskript jetzt direkt am Wurzelelement. Sie gelten damit auch dann, wenn ein anderes Stylesheet oder eine zweite installierte Kopie dazwischenfunkt.
+- Auch `article`, `section` und die Hülle außerhalb von `main` sind durchsichtig; Menüs und Dialoge behalten ihre Fläche.
+- Die Einstellungen versuchen ein fehlgeschlagenes Speichern nach 1,2 Sekunden erneut. Das deckt die Schreibpausen von `chrome.storage.sync` ab.
+
+## 1.1.1
 
 - Zen ist standardmäßig aus. Nach der Installation bleibt X unverändert; der Zen-Knopf unten rechts schaltet die Leseansicht ein.
 - Weiß, Sepia und Nacht färben die ganze Seite einfarbig. X setzt eigene Farben auf `html`, auf den Seitenkopf und auf die Zellen; diese werden jetzt überschrieben. Nach dem Neuladen bleibt das gewählte Thema vollständig erhalten.
 - Der Kontrast wirkt in jedem Thema. X' eigene Textfarbe überstimmte bisher den berechneten Wert.
 - Reposts und Anzeigen werden auch erkannt, wenn X die Beschriftung in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
-- Die Themenfarben setzt der Inhaltsskript jetzt direkt am Wurzelelement. Sie gelten damit auch dann, wenn ein anderes Stylesheet oder eine zweite installierte Kopie dazwischenfunkt.
-- Auch `article`, `section` und die Hülle außerhalb von `main` sind durchsichtig; Menüs und Dialoge behalten ihre Fläche.
-- Die Einstellungen versuchen ein fehlgeschlagenes Speichern nach 1,2 Sekunden erneut. Das deckt die Schreibpausen von `chrome.storage.sync` ab.
 - Neue Browser-Tests für Farben, Standardwerte und Marker.
 
 ## 1.1.0
