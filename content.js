@@ -31,6 +31,8 @@ function apply() {
   root.style.setProperty('--pf-bg', palette.bg);
   root.style.setProperty('--pf-ink', palette.ink);
   root.style.setProperty('--pf-link', palette.link);
+  root.style.setProperty('--pf-surface', palette.surface);
+  root.style.setProperty('--pf-line', palette.line);
   root.style.setProperty('--pf-mix', `color-mix(in srgb, ${palette.ink} ${s.contrast}%, ${palette.bg})`);
   root.style.setProperty('--pf-font', FONTS[s.font]);
   root.style.setProperty('--pf-size', s.size + 'px');

@@ -4,13 +4,13 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.1.4** · Chrome extension · English & German · GPLv3
+**Version 1.1.5** · Chrome extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Version 1.1.4
+## Version 1.1.5
 
 - **Zen is off by default:** After installation X stays unchanged. The Zen button at the bottom right turns the reading view on.
 - **Colours reach the whole page:** White, sepia and night colour the page evenly, including the page header and the cells. A theme change survives a reload, and contrast works in every theme.

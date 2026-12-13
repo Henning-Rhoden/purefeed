@@ -216,7 +216,7 @@ test('shadow CSS has a single source in ui.js', () => {
   assert.ok(m[1].includes(':host'), 'host rule present');
   assert.ok(m[1].includes('#pf-reader'), 'reader styles present');
   assert.ok(m[1].includes('border-radius: 999px'), 'pill buttons');
-  assert.ok(m[1].includes('backdrop-filter'), 'glass buttons');
+  assert.ok(m[1].includes('var(--pf-surface'), 'solid button surface');
   assert.ok(m[1].includes('#b91c1c'), 'Zen red when off');
   assert.ok(m[1].includes('#166534'), 'Zen green when on');
   assert.ok(!fs.existsSync(path.join(root, 'shadow-ui.css')), 'duplicate shadow-ui.css removed');

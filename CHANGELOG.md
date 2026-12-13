@@ -1,6 +1,11 @@
 # Änderungen
 
-## 1.1.4
+## 1.1.5
+
+- Sepia ist dunkler (`#cdb99a`). Der Unterschied zu Weiß ist jetzt deutlich; Text bleibt `#7a5332`.
+- Beiträge haben wieder eine Trennlinie. Die Lesespalte hat einen Rand links und rechts, die Kopfzeile eine Linie darunter. Die Farbe kommt aus dem Thema.
+- Die Knöpfe („Vorlesen“, „Als Artikel lesen“, „Zen“) haben eine feste Fläche, einen Rand und einen Schatten. Vorher war ihre Fläche durchscheinend und wirkte auf Weiß und Sepia verwaschen.
+- Überschriften folgen der Textfarbe des Themas.
 
 - Sepia nutzt jetzt `#dfd3bc` als Fläche und `#7a5332` als Textfarbe.
 - Der Kontrastregler reicht von 20 % bis 100 %. Bei 20 % ist der Text sehr hell, bei 100 % voll in der Textfarbe.

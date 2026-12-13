@@ -6,16 +6,22 @@ html.pf[data-pf-theme='paper'] {
   --pf-bg: #fbfbf8;
   --pf-ink: #14181c;
   --pf-link: #1f5f8b;
+  --pf-line: rgba(20, 24, 28, 0.16);
+  --pf-surface: #ffffff;
 }
 html.pf[data-pf-theme='sepia'] {
-  --pf-bg: #dfd3bc;
+  --pf-bg: #cdb99a;
   --pf-ink: #7a5332;
-  --pf-link: #8a4b12;
+  --pf-link: #6b3a0a;
+  --pf-line: rgba(74, 48, 24, 0.3);
+  --pf-surface: #dcccb0;
 }
 html.pf[data-pf-theme='night'] {
   --pf-bg: #161a20;
   --pf-ink: #dfe3e8;
   --pf-link: #8fbcdf;
+  --pf-line: rgba(223, 227, 232, 0.22);
+  --pf-surface: #222831;
 }
 html.pf,
 html.pf body,
@@ -189,7 +195,21 @@ html.pf #react-root > div:not(:has([role='menu'], [role='dialog'])),
 html.pf #react-root > div > div:not(:has([role='menu'], [role='dialog'])) {
   background-color: transparent !important;
 }
-html.pf main :is(div, span, p, time):not(button *, [role='button'] *) {
+/* Rahmen: Trennlinie unter jedem Beitrag, Rand der Spalte und Linie unter der
+   Kopfzeile, jeweils in der Farbe des Themas. */
+html.pf article {
+  border-bottom: 1px solid var(--pf-line) !important;
+}
+html.pf main,
+html.pf [data-testid='primaryColumn'] {
+  border-left: 1px solid var(--pf-line) !important;
+  border-right: 1px solid var(--pf-line) !important;
+}
+html.pf header.x-page-header-surface,
+html.pf [role='tablist'] {
+  border-bottom: 1px solid var(--pf-line) !important;
+}
+html.pf main :is(div, span, p, time, h1, h2, h3, h4):not(button *, [role='button'] *) {
   color: var(--pf-mix) !important;
 }
 html.pf main :is(a, a span) {

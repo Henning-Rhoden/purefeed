@@ -24,39 +24,37 @@ const PF_SHADOW_CSS = `:host {
 }
 #pf-read, #pf-open, #pf-count, #pf-zen {
   position: fixed; z-index: 1; padding: 10px 18px;
-  border: 1px solid color-mix(in srgb, var(--pf-ink, #14181c) 14%, transparent);
+  border: 1px solid var(--pf-line, rgba(20, 24, 28, .16));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--pf-bg, #fbfbf8) 78%, transparent);
+  background: var(--pf-surface, #ffffff);
   color: var(--pf-ink, #14181c);
   font: 600 13px/1.2 system-ui, sans-serif; letter-spacing: .01em;
   cursor: pointer; pointer-events: auto;
-  box-shadow: 0 6px 24px #0000001f, inset 0 1px 0 #ffffff80;
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
-  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 4px 14px #00000026;
   transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
 #pf-read { right: 20px; bottom: 240px; }
 #pf-open { right: 20px; bottom: 192px; }
 #pf-zen {
   right: 20px; bottom: 144px; z-index: 2;
-  background: color-mix(in srgb, #b91c1c 92%, transparent);
-  border-color: color-mix(in srgb, #7f1d1d 65%, transparent);
+  background: #b91c1c;
+  border-color: #7f1d1d;
   color: #fff; box-shadow: 0 6px 24px #7f1d1d33, inset 0 1px 0 #ffffff40;
 }
 #pf-read:hover, #pf-open:hover, #pf-count:hover {
   transform: translateY(-1px);
-  background: color-mix(in srgb, var(--pf-bg, #fbfbf8) 90%, transparent);
-  box-shadow: 0 9px 28px #00000026, inset 0 1px 0 #ffffffa6;
+  background: color-mix(in srgb, var(--pf-ink, #14181c) 8%, var(--pf-surface, #ffffff));
+  box-shadow: 0 8px 20px #00000033;
 }
 #pf-zen:hover {
   transform: translateY(-1px);
-  background: color-mix(in srgb, #b91c1c 97%, transparent);
+  background: #a51818;
   box-shadow: 0 9px 28px #7f1d1d40, inset 0 1px 0 #ffffff59;
 }
 #pf-read:active, #pf-open:active, #pf-count:active, #pf-zen:active { transform: translateY(0); }
 #pf-zen[aria-pressed='true'] {
-  background: color-mix(in srgb, #166534 92%, transparent);
-  border-color: color-mix(in srgb, #14532d 65%, transparent);
+  background: #166534;
+  border-color: #14532d;
   color: #fff; box-shadow: 0 6px 24px #14532d33, inset 0 1px 0 #ffffff40;
 }
 #pf-zen[aria-pressed='true']:hover {

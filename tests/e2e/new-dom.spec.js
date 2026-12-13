@@ -286,10 +286,12 @@ test('Zen button stays visible and toggles Zen mode', async () => {
     const style = await page.evaluate(() => {
       const el = document.querySelector('#pf-host').shadowRoot.querySelector('#pf-zen');
       const s = getComputedStyle(el);
-      return { radius: s.borderRadius, blur: s.backdropFilter };
+      return { radius: s.borderRadius, border: s.borderTopWidth, bg: s.backgroundColor };
     });
     expect(style.radius).toBe('999px');
-    expect(style.blur).toContain('blur');
+    // Feste Knöpfe mit eigener Fläche statt durchscheinender Fläche.
+    expect(style.border).toBe('1px');
+    expect(style.bg).not.toBe('rgba(0, 0, 0, 0)');
     await expect(page.locator('#pf-host #pf-count')).toBeHidden();
     await expect(page.locator('html')).not.toHaveClass(/(^|\s)pf(\s|$)/);
 
