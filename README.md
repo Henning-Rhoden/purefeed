@@ -12,12 +12,12 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 ## Ein ruhigerer Feed – auf deine Art
 
-| Lesen                                                                         | Gestalten                                                           | Ablenkungen reduzieren                                                        |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Geladene Threads als Artikel lesen, mit Lesezeit und Fortschritt.             | Schrift, Größe, Spaltenbreite, Papierfarbe und Kontrast einstellen. | Kennzahlen, markierte Werbung und Beiträge mit bestimmten Wörtern ausblenden. |
-| Beiträge auf Wunsch vorlesen lassen oder in eine wählbare Sprache übersetzen. | Zwischen heller, Sepia- und Nacht-Leseansicht wählen.               | Fokus-Dimming und Start im „Folge ich“-Feed aktivieren.                       |
+| Lesen                                                                         | Gestalten                                                                 | Ablenkungen reduzieren                                                        |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Geladene Threads als Artikel lesen, mit Lesezeit und Fortschritt.             | Schrift, Größe, Spaltenbreite, Papierfarbe und Kontrast einstellen.       | Kennzahlen, markierte Werbung und Beiträge mit bestimmten Wörtern ausblenden. |
+| Beiträge auf Wunsch vorlesen lassen oder in eine wählbare Sprache übersetzen. | Zwischen heller, Sepia- und Nacht-Leseansicht wählen. Standard ist Nacht. | Fokus-Dimming und Start im „Folge ich“-Feed aktivieren.                       |
 
-Die Oberfläche folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
+Standardmäßig ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
 ## Version 1.0.1
 

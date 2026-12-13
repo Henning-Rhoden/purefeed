@@ -28,7 +28,8 @@ function test(name, fn) {
 test('defaults shape', () => {
   const d = loadDefaults();
   assert.strictEqual(typeof d.on, 'boolean');
-  assert.ok(['paper', 'sepia', 'night'].includes(d.theme));
+  assert.strictEqual(d.theme, 'night');
+  assert.strictEqual(d.dim, false);
   assert.ok(['serif', 'sans', 'mono'].includes(d.font));
   assert.ok(d.size >= 15 && d.size <= 24);
   assert.ok(d.width >= 560 && d.width <= 860);

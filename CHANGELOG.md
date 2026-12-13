@@ -10,6 +10,7 @@
 - Der Parser cached normalisierte Beiträge pro Artikel und wird über den MutationObserver gezielt invalidiert. Unveränderte Beiträge werden nicht mehr bei jedem Scan neu gelesen.
 - Sortieren, Wortzählen und Sprach-Chunks liegen in `worker-core.js`; Worker und Haupt-Thread teilen eine Implementierung. Die private `_sync`-API heißt jetzt `pfWorker.sync`.
 - Kontrast-Minimum von 65 % auf 70 % angehoben.
+- Neue Standards: Nacht-Design ist voreingestellt, Fokus-Dimming ist aus. Gespeicherte Einstellungen bleiben unverändert.
 - Popup und Optionsseite nutzen dieselbe Zeilenzahl für den Wortfilter.
 - CI und Release führen zusätzlich `format:check` und `lint` aus.
 - Toter Code in `ui.js` entfernt; neue Tests für Escaper, Navigationskante und Antwort-Zahl.

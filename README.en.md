@@ -29,12 +29,12 @@ Bug fixes and small improvements. The full list is in [`CHANGELOG.md`](CHANGELOG
 
 ## A calmer feed, made yours
 
-| Read                                                                 | Personalize                                                 | Find your focus                                                 |
-| -------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------- |
-| Read loaded threads as articles, with reading time and progress.     | Adjust font, size, column width, paper color, and contrast. | Hide metrics, labeled ads, and posts containing selected words. |
-| Listen to posts or optionally translate them into a chosen language. | Choose light, sepia, or night reading themes.               | Enable focus dimming and start in the Following feed.           |
+| Read                                                                 | Personalize                                                         | Find your focus                                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Read loaded threads as articles, with reading time and progress.     | Adjust font, size, column width, paper color, and contrast.         | Hide metrics, labeled ads, and posts containing selected words. |
+| Listen to posts or optionally translate them into a chosen language. | Choose light, sepia, or night reading themes. Night is the default. | Enable focus dimming and start in the Following feed.           |
 
-The interface follows your browser's light or dark color scheme. Many features are enabled initially and can be adjusted individually in the popup. Open settings views stay in sync without overwriting an actively edited field.
+The night theme is active by default, and focus dimming is off. The interface follows your browser's light or dark color scheme. Many features are enabled initially and can be adjusted individually in the popup. Open settings views stay in sync without overwriting an actively edited field.
 
 ## A closer look
 

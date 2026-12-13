@@ -10,6 +10,7 @@ Fehlerbehebungen und kleinere Verbesserungen.
 - Unveränderte Beiträge werden nicht mehr bei jedem Scan neu gelesen. Das senkt die Last auf langen Timelines.
 - Sortieren, Wortzählen und Sprach-Chunks liegen in einer gemeinsamen Datei. Weniger doppelter Code, gleiches Verhalten.
 - Kontrast-Minimum 70 %. Popup und Optionsseite nutzen dieselbe Zeilenzahl für den Wortfilter.
+- Neue Standards: Nacht-Design und Fokus-Dimming aus. Gespeicherte Einstellungen bleiben erhalten.
 
 ## Grenzen
 

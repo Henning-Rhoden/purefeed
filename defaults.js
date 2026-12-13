@@ -2,12 +2,12 @@
 /* exported DEFAULTS */
 const DEFAULTS = {
   on: true,
-  theme: 'paper',
+  theme: 'night',
   font: 'serif',
   size: 19,
   width: 680,
   contrast: 92,
-  dim: true,
+  dim: false,
   nometrics: false,
   following: true,
   thread: true,
