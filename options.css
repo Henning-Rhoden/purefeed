@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
+body.options {
+  width: min(420px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+}
+body.options main {
+  min-height: 406px;
+}

@@ -1,0 +1,118 @@
+# Änderungen
+
+## 1.0.0
+
+Erster öffentlicher Release.
+
+- Ruhige Magazinspalte für X mit Typografie, Breite, Papierfarbe und Kontrast.
+- Zen-Button (grün bei aktiv, rot bei aus), Alt+Z und Popup-Schalter.
+- Artikelansicht für geladene Threads, Lesezeit, Fortschritt und Markdown-Export.
+- Vorlesen und optionale Übersetzung in eine wählbare Zielsprache.
+- Wort-, Werbe- und Zahlenfilter mit Ausnahmen für Konten und Begriffe.
+- Popup und Optionsseite sind 420 px breit und zentriert.
+- Store-Paket, Datenschutzerklärung und Release-Anleitung liegen bei.
+
+## 0.15.4
+
+- Popup und Optionsseite sind beide 420 px breit.
+- Beide Inhalte bleiben mit 20 px Rand zentriert; die Optionsseite steht im Browserfenster mittig.
+- Neuer UI-Test prüft Breite und Zentrierung; Screenshots auf 420 px umgestellt.
+
+## 0.15.3
+
+- Zen ist grün bei aktivem Zen und rot bei aus.
+- Form, Glas-Effekt und Position bleiben gleich; `aria-pressed` und die Beschriftung nennen den Zustand weiterhin.
+- Neuer E2E-Test prüft die Farben; Doku und Screenshots aktualisiert.
+
+## 0.15.2
+
+- „Vorlesen“ und „Als Artikel lesen“ sitzen jetzt über X' Chat- und Grok-Buttons.
+- „Zen“ bleibt darunter; der Abstand zwischen allen drei Buttons ist gleich.
+- Neue E2E-Prüfung für die Positionen; Doku und Screenshots aktualisiert.
+
+## 0.15.1
+
+- Die Bedienelemente auf der Seite nutzen jetzt Glas-Pillen: runde Form, feine Linie, weicher Schatten und leichter Weichzeichner.
+- Zen zeigt den aktiven Zustand in der Akzentfarbe; die Buttons im Artikel nutzen dieselbe Pillenform.
+- Positionen, Größenordnung und Verhalten bleiben unverändert.
+- Neuer E2E-Test prüft Radius und Weichzeichner.
+
+## 0.15.0
+
+- Sichtbarer „Zen“-Button unten rechts. Er bleibt auch bei ausgeschaltetem Zen sichtbar und schaltet den Modus ein und aus.
+- Der Button zeigt den Zustand über `aria-pressed`, hat den Tooltip „Alt+Z“ und nutzt denselben Speicher wie Popup und Shortcut.
+- Bei Zen aus werden nur die übrigen PureFeed-Elemente ausgeblendet; der Button bleibt erreichbar.
+- Neue E2E-Tests für den Button und für Anzeigen ohne Status-Link; Doku und Screenshots aktualisiert.
+
+## 0.14.1
+
+- Anpassung an die aktuelle X-Oberfläche ohne `data-testid`-Attribute: zentrierte Lesespalte, neue Text-, Avatar- und Metrik-Selektoren.
+- Automatisch von X übersetzte Beiträge ohne `lang`-Attribut werden erkannt.
+- Thread-Nachbarn werden über die neue `li`-Struktur verbunden; Avatare und Aktionsleisten eigener Beiträge werden ausgeblendet.
+- „Folge ich“-Start wiederholt den Klick, bis die Auswahl hält.
+- Neuer Mock-Test (`new-dom.spec.js`) und erweiterte Parser-Tests für die aktuelle Struktur.
+- Live mit angemeldetem X geprüft; Übersetzung bleibt von Chromes Sprachpaketen abhängig.
+
+## 0.14.0
+
+- Inhaltsteil in Module geteilt: `common.js`, `worker-bridge.js`, `translation.js`, `filters.js`, `ui.js` und `reader.js`.
+- Scans pausieren in Hintergrund-Tabs und laufen beim Zurückkehren weiter; jeder Beitrag wird pro Scan nur einmal gelesen.
+- Wortzählen ohne Regex pro Zeichen beschleunigt; Übersetzer-Cache wird bei Seitenwechsel geleert.
+- Sprachausgabe nutzt nur gültige Sprachcodes und fällt sonst auf die Browsersprache zurück.
+- Filter-Helfer zentralisiert, Status-Links abgesichert und mit Unit-Tests abgedeckt.
+- Doppelte Shadow-CSS-Quelle entfernt; `ui.js` ist die einzige Quelle.
+- ESLint, Prettier, Node-Engines und neue Skripte (`lint`, `format`, `format:check`) ergänzt.
+- Doku, About-Dialog und Versionsangaben aktualisiert.
+
+## 0.13.2
+
+- Absolute X-/Twitter-Status-Links für die Thread-Erkennung normalisiert.
+- Gefilterte Anzeigen aus Artikelansicht und Export ausgeschlossen.
+- Vorlesen in der Artikelansicht an deren Momentaufnahme gebunden.
+- Fehler beim Laden der Einstellungen mit Hinweis und sicherem Nichtstart abgefangen.
+- Regressionstests, Dokumentation und deutsche Screenshots aktualisiert.
+
+## 0.13.1
+
+- Anklickbares X-Profil @Henne_Real im About-Dialog ergänzt; Screenshots aktualisiert.
+
+## 0.13.0
+
+- Übersetzungs-Zielsprache auswählen; Sprachpaar-Caching und Schutz vor veralteten Ergebnissen.
+- Angezeigte Artikelansicht als lokale Markdown-Datei speichern.
+- Wortfilter-Ausnahmen für Konten und Begriffe, unabhängig vom Anzeigenfilter.
+- Deutsche Screenshots, Dokumentation und Regressionstests aktualisiert.
+
+## 0.12.0
+
+- Relevante Text- und Attributänderungen lösen einen zusammengefassten Scan aus; Thread-Nachbarschaft wird neu bewertet.
+- Geöffnete Einstellungsseiten synchronisieren sich; aktive lokale Eingaben bleiben erhalten.
+- Artikelansicht funktioniert für Bildbeiträge und übernimmt verfügbare Alternativtexte; ein Hinweis erläutert die Grenzen der Thread-Erkennung.
+- Vorleseaufträge werden bei Stoppen, Navigation und Deaktivierung invalidiert; Übersetzungen prüfen, ob ihr Quelltext noch aktuell ist.
+- Dynamische ARIA-Beschriftungen, Unicode-Leerzeichen bei der Wortzählung und Entfernen veralteter Thread-Stile verbessert.
+- Regressionstests, expliziter Chrome-Mock für UI-Tests, Build-Referenzprüfung und Test der gepackten Erweiterung in CI ergänzt.
+- Deutsche Screenshots ohne Übergangsanimationen neu erstellt. Kein Live-X-Test oder vollständiges Accessibility-Audit erfolgt.
+
+## 0.11.1
+
+- Kompaktere Oberfläche mit Navigationssymbolen, angepasstem Logo und verbesserter Fußzeile.
+- Wortfilter für Screenreader passend zur Oberflächensprache beschriftet.
+- Screenshots in deutscher Chromium-Oberfläche neu aufgenommen und visuell geprüft.
+
+## 0.11.0
+
+- Popup und Optionsseite mit neuem Hell-/Dunkeldesign und überarbeitetem About-Dialog.
+- Neue zweisprachige READMEs und aktuelle Chromium-Screenshots der geladenen Erweiterung.
+- Autor, Lizenz und Funktionsliste im About-Dialog; GPLv3-Volltext bleibt erhalten.
+
+## 0.10.1
+
+- Start in Chromes isolierter Content-Script-Welt repariert: Shadow-DOM-Host statt Custom-Element-Registry.
+- Konfigurierbarer Chrome-Command via Service Worker statt fest codiertem Tastatur-Handler.
+- Beobachtung robuster bei ausgetauschter X-Hauptspalte und Rückkehr aus dem Back-Forward-Cache.
+- Veraltete asynchrone Wortzählung bei Seitenwechsel/kleinen Threads invalidiert; geänderte Bild- und Sprachdaten aktualisiert.
+- Weniger starkes Dimming, einfachere Touch-Navigation, Bildbeschreibung in der Artikelansicht und Meldungen für Speicherfehler.
+- Parser-Auswahl und defekte Parser-/UI-Tests korrigiert. Neuer Integrationstest lädt die echte Extension in Chromium gegen Mock-X.
+- Worker-Wortzählung auf JavaScript vereinfacht; nicht reproduzierbares WASM-Binary ohne Quellcode entfernt. Keine Performance-Verbesserung behauptet.
+- Lockfile, aktuelle Playwright-Testabhängigkeiten, getesteter CI-/Release-Ablauf mit Tag-Prüfung und allowlist-basiertes ZIP.
+- Datenschutz, Installation, About und verbleibende Grenzen aktualisiert. Keine Live-X-Kompatibilität garantiert.

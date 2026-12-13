@@ -1,0 +1,228 @@
+/* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
+// Tests the real extension against the current X structure (no data-testid attributes).
+const path = require('path');
+const fs = require('fs');
+const { test, expect, chromium } = require('@playwright/test');
+const root = process.env.PF_EXTENSION_DIR || path.join(__dirname, '../..');
+const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/mock-x-new.html'), 'utf8');
+
+async function setup() {
+  const context = await chromium.launchPersistentContext('', {
+    channel: 'chromium',
+    headless: true,
+    args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--no-sandbox']
+  });
+  let [worker] = context.serviceWorkers();
+  if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 15000 });
+  const ext = worker.url().split('/')[2];
+  const popup = await context.newPage();
+  await popup.goto(`chrome-extension://${ext}/popup.html`);
+  await popup.evaluate(() =>
+    chrome.storage.sync.set({ on: true, translate: false, following: false, keywords: '', ads: true })
+  );
+  return { context, popup, ext };
+}
+
+async function mock(context, url) {
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('https://x.com/**', (route) => route.fulfill({ contentType: 'text/html', body: fixture }));
+  await page.goto(url);
+  await expect(page.locator('#pf-host')).toHaveCount(1);
+  return { page, errors };
+}
+
+test('new X layout is centered and uses the reading typography', async () => {
+  const { context } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    await expect(page.locator('html')).toHaveClass(/(^|\s)pf(\s|$)/);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const left = document.querySelector('nav[aria-label="Primär"]')?.closest('div[class~="hidden"]');
+          const aside = document.querySelector('aside');
+          const main = document.querySelector('main');
+          const text = document.querySelector('article div[lang][dir]');
+          return {
+            left: left ? getComputedStyle(left).display : 'none',
+            aside: aside ? getComputedStyle(aside).display : 'none',
+            width: main ? getComputedStyle(main).width : '',
+            font: text ? getComputedStyle(text).fontFamily : '',
+            size: text ? getComputedStyle(text).fontSize : ''
+          };
+        })
+      )
+      .toMatchObject({ left: 'none', aside: 'none', width: '680px', size: '19px' });
+    expect(
+      await page.evaluate(
+        () => getComputedStyle(document.querySelector('article div[dir][class*="whitespace-pre-wrap"]')).fontFamily
+      )
+    ).toContain('Charter');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('new X posts are filtered, ads are hidden and counts are suppressed', async () => {
+  const { context, popup } = await setup();
+  try {
+    await popup.evaluate(() => chrome.storage.sync.set({ keywords: 'coffee' }));
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    await expect(page.locator('[data-pf-mock="1"]')).toHaveClass(/pf-hidden/);
+    await expect(page.locator('[data-pf-mock="2"]')).toHaveClass(/pf-hidden/);
+    await expect(page.locator('[data-pf-mock="3"]')).toHaveClass(/pf-hidden/);
+    await expect(page.locator('[data-pf-mock="4"]')).toHaveClass(/pf-ad/);
+    await expect(page.locator('[data-pf-mock="4"]')).not.toBeVisible();
+    await expect(page.locator('[data-pf-mock="5"]')).not.toHaveClass(/pf-hidden/);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const count = document.querySelector('[data-pf-mock="1"] .x-animated-count-visual');
+          return count ? getComputedStyle(count).display : 'missing';
+        })
+      )
+      .toBe('none');
+    await expect(page.locator('#pf-host').locator('#pf-count')).toContainText('3');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('new X thread posts get compact styling and the reader shows both posts', async () => {
+  const { context } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/alice/status/1001');
+    await expect(page.locator('[data-pf-mock="1"]')).toHaveAttribute('data-pf-own', '');
+    await expect(page.locator('[data-pf-mock="2"]')).toHaveAttribute('data-pf-own', '');
+    await expect(page.locator('[data-pf-mock="2"]')).toHaveAttribute('data-pf-next', '');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const own = document.querySelector('[data-pf-mock="1"]');
+          const avatar = own?.querySelector('[data-post-avatar]');
+          const group = own?.querySelector('[role="group"]');
+          return {
+            avatar: avatar ? getComputedStyle(avatar).display : 'missing',
+            group: group ? getComputedStyle(group).display : 'missing'
+          };
+        })
+      )
+      .toEqual({ avatar: 'none', group: 'none' });
+    await page.locator('#pf-host #pf-open').click();
+    const reader = page.locator('#pf-host #pf-reader');
+    await expect(reader).toBeVisible();
+    await expect(reader).toContainText('Hello coffee');
+    await expect(reader).toContainText('Second coffee post');
+    await page.locator('#pf-host [data-pf-action="close-reader"]').click();
+    await expect(reader).not.toBeVisible();
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('Zen button stays visible and toggles Zen mode', async () => {
+  const { context, popup } = await setup();
+  try {
+    await popup.evaluate(() => chrome.storage.sync.set({ on: false }));
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    const zen = page.locator('#pf-host #pf-zen');
+    await expect(zen).toBeVisible();
+    await expect(zen).toHaveAttribute('aria-pressed', 'false');
+    const style = await page.evaluate(() => {
+      const el = document.querySelector('#pf-host').shadowRoot.querySelector('#pf-zen');
+      const s = getComputedStyle(el);
+      return { radius: s.borderRadius, blur: s.backdropFilter };
+    });
+    expect(style.radius).toBe('999px');
+    expect(style.blur).toContain('blur');
+    await expect(page.locator('#pf-host #pf-count')).toBeHidden();
+    await expect(page.locator('html')).not.toHaveClass(/(^|\s)pf(\s|$)/);
+
+    const bg = () =>
+      page.evaluate(() => {
+        const s = getComputedStyle(document.querySelector('#pf-host').shadowRoot.querySelector('#pf-zen'));
+        return { background: s.backgroundColor, color: s.color };
+      });
+    const offColor = await bg();
+    expect(offColor.color).toBe('rgb(255, 255, 255)');
+
+    await zen.click();
+    await expect(zen).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveClass(/(^|\s)pf(\s|$)/);
+    const onColor = await bg();
+    expect(onColor.color).toBe('rgb(255, 255, 255)');
+    expect(onColor.background).not.toBe(offColor.background);
+    await expect.poll(() => popup.evaluate(() => chrome.storage.sync.get('on').then((v) => v.on))).toBe(true);
+
+    await zen.click();
+    await expect(zen).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).not.toHaveClass(/(^|\s)pf(\s|$)/);
+    await expect.poll(() => popup.evaluate(() => chrome.storage.sync.get('on').then((v) => v.on))).toBe(false);
+    await expect(zen).toBeVisible();
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('page controls sit above the X chat and Grok buttons', async () => {
+  const { context } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/alice/status/1001');
+    await page.evaluate(() => {
+      for (const [id, bottom] of [
+        ['x-chat', 20],
+        ['x-grok', 84]
+      ]) {
+        const b = document.createElement('button');
+        b.id = id;
+        b.style.cssText = `position:fixed;right:20px;bottom:${bottom}px;width:52px;height:52px;z-index:0`;
+        document.body.append(b);
+      }
+    });
+    const boxes = await page.evaluate(() => {
+      const root = document.querySelector('#pf-host').shadowRoot;
+      const box = (selector) => {
+        const r = (selector.startsWith('#pf') ? root : document).querySelector(selector).getBoundingClientRect();
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom) };
+      };
+      return {
+        read: box('#pf-read'),
+        open: box('#pf-open'),
+        zen: box('#pf-zen'),
+        chat: box('#x-chat'),
+        grok: box('#x-grok')
+      };
+    });
+    expect(boxes.read.bottom).toBeLessThanOrEqual(boxes.grok.top);
+    expect(boxes.open.bottom).toBeLessThanOrEqual(boxes.grok.top);
+    expect(boxes.read.bottom).toBeLessThanOrEqual(boxes.open.top);
+    expect(boxes.open.bottom).toBeLessThanOrEqual(boxes.zen.top);
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('new X following tab is selected after the extension retries', async () => {
+  const { context, popup } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    await popup.evaluate(() => chrome.storage.sync.set({ following: true }));
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document.querySelector('[role="tab"][data-pinned-timeline="following"]')?.getAttribute('aria-selected')
+        )
+      )
+      .toBe('true');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});

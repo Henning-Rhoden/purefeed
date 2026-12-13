@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
+/* exported DEFAULTS */
+const DEFAULTS = {
+  on: true,
+  theme: 'paper',
+  font: 'serif',
+  size: 19,
+  width: 680,
+  contrast: 92,
+  dim: true,
+  nometrics: true,
+  following: true,
+  thread: true,
+  translate: true,
+  auto: true,
+  ads: true,
+  keywords: '',
+  exceptions: '',
+  targetLang: 'de'
+};

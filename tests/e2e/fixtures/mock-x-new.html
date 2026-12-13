@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mock X – new DOM</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #000;
+        color: #e7e9ea;
+      }
+      main {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      aside {
+        display: block;
+      }
+      article {
+        border-bottom: 1px solid #333;
+        padding: 12px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="group/app-frame">
+      <div class="grid grow justify-center">
+        <div class="hidden sm:block">
+          <div class="sticky">
+            <a href="/home" aria-label="Startseite">X</a>
+            <nav aria-label="Primär"><a href="/home">Startseite</a></nav>
+          </div>
+        </div>
+        <div class="col-start-2 min-w-0 grid">
+          <main>
+            <header data-page-header><h1>Home</h1></header>
+            <div role="tablist">
+              <button type="button" role="tab" data-pinned-timeline="for-you" aria-selected="true">Für dich</button>
+              <button type="button" role="tab" data-pinned-timeline="following" aria-selected="false">Folge ich</button>
+            </div>
+            <ul>
+              <li>
+                <div role="article">
+                  <article data-pf-mock="1" role="none">
+                    <div data-post-avatar="true">
+                      <img
+                        alt="@alice"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      />
+                    </div>
+                    <div data-anchor-to-hovered-child>
+                      <a href="/alice"><span>Alice</span></a>
+                      <a href="/alice/status/1001"><span>1h</span></a>
+                    </div>
+                    <div lang="en" dir="auto" class="whitespace-pre-wrap">Hello coffee</div>
+                    <div role="group" aria-label="3 Antworten, 2 Reposts, 5 Gefällt mir">
+                      <button type="button" aria-label="3 Antworten. Antworten">
+                        <span class="x-animated-count-visual">3</span>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </li>
+              <li>
+                <div role="article">
+                  <article data-pf-mock="2" role="none">
+                    <div data-post-avatar="true">
+                      <img
+                        alt="@alice"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      />
+                    </div>
+                    <div data-anchor-to-hovered-child>
+                      <a href="/alice"><span>Alice</span></a>
+                      <a href="/alice/status/1002"><span>1h</span></a>
+                    </div>
+                    <div lang="en" dir="auto" class="whitespace-pre-wrap">Second coffee post</div>
+                    <div role="group" aria-label="1 Antwort, 0 Reposts, 2 Gefällt mir">
+                      <button type="button" aria-label="1 Antwort. Antworten">
+                        <span class="x-animated-count-visual">1</span>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </li>
+              <li>
+                <div role="article">
+                  <article data-pf-mock="3" role="none">
+                    <div data-post-avatar="true">
+                      <img
+                        alt="@bob"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      />
+                    </div>
+                    <div data-anchor-to-hovered-child>
+                      <a href="/bob"><span>Bob</span></a>
+                      <a href="/bob/status/1003"><span>2h</span></a>
+                    </div>
+                    <div lang="en" dir="auto" class="whitespace-pre-wrap">coffee health</div>
+                    <div role="group" aria-label="0 Antworten, 0 Reposts, 1 Gefällt mir">
+                      <button type="button" aria-label="0 Antworten. Antworten">
+                        <span class="x-animated-count-visual">0</span>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </li>
+              <li>
+                <div role="article">
+                  <article data-pf-mock="4" role="none">
+                    <div data-post-avatar="true">
+                      <img
+                        alt="@carol"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      />
+                    </div>
+                    <div data-anchor-to-hovered-child>
+                      <a href="/carol"><span>Carol</span></a>
+                      <a href="/carol/status/1004"><span>3h</span></a>
+                      <a href="/ads"><span>Anzeige</span></a>
+                    </div>
+                    <div lang="de" dir="auto" class="whitespace-pre-wrap">Winterstiefel</div>
+                    <div role="group" aria-label="0 Antworten, 0 Reposts, 0 Gefällt mir">
+                      <button type="button" aria-label="0 Antworten. Antworten">
+                        <span class="x-animated-count-visual">0</span>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </li>
+              <li>
+                <div role="article">
+                  <article data-pf-mock="5" role="none">
+                    <div data-post-avatar="true">
+                      <img
+                        alt="@dave"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      />
+                    </div>
+                    <div data-anchor-to-hovered-child>
+                      <a href="/dave"><span>Dave</span></a>
+                      <a href="/dave/status/1005"><span>4h</span></a>
+                    </div>
+                    <div><img alt="A tree" src="https://pbs.twimg.com/media/mock.jpg" /></div>
+                    <div role="group" aria-label="0 Antworten, 0 Reposts, 0 Gefällt mir">
+                      <button type="button" aria-label="0 Antworten. Antworten">
+                        <span class="x-animated-count-visual">0</span>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </li>
+            </ul>
+          </main>
+          <aside><div>Right sidebar</div></aside>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('[role="tab"]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[role="tab"]').forEach((other) => {
+            other.setAttribute('aria-selected', other === tab ? 'true' : 'false');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

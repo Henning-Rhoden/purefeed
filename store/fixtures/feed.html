@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PureFeed Store-Feed</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1ede4;
+        color: #14181c;
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 680px) 300px;
+        gap: 28px;
+        width: min(1280px, 100%);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .left {
+        padding-top: 28px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font:
+          700 22px/1 Georgia,
+          serif;
+        letter-spacing: -0.03em;
+      }
+      .logo span {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: #176c65;
+        color: #fff;
+        font-size: 22px;
+      }
+      nav {
+        display: grid;
+        gap: 4px;
+        margin-top: 28px;
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #172522;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a.active {
+        background: #e4efe9;
+      }
+      nav svg {
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      main {
+        padding-top: 10px;
+      }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid #e2ded4;
+      }
+      .tabs button {
+        flex: 1;
+        padding: 17px 8px;
+        border: 0;
+        background: transparent;
+        color: #65736e;
+        font:
+          600 14px system-ui,
+          sans-serif;
+        cursor: default;
+      }
+      .tabs button[aria-selected='true'] {
+        color: #14181c;
+        box-shadow: inset 0 -2px #176c65;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        border-bottom: 1px solid #e2ded4;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px 2px;
+      }
+      .avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: block;
+      }
+      .author {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .author strong {
+        font-weight: 700;
+      }
+      .author a {
+        color: #65736e;
+        text-decoration: none;
+      }
+      .author time {
+        color: #65736e;
+      }
+      .badge {
+        width: 15px;
+        height: 15px;
+        color: #176c65;
+      }
+      .text {
+        margin-top: 3px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .text p {
+        margin: 0 0 10px;
+      }
+      .photo {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        margin-top: 10px;
+        border-radius: 14px;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        max-width: 460px;
+        margin-top: 12px;
+        color: #65736e;
+      }
+      .actions span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+      }
+      .actions svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+      }
+      aside {
+        padding-top: 28px;
+      }
+      .side-card {
+        background: #e8e3d9;
+        border-radius: 16px;
+        padding: 18px;
+        color: #45534e;
+      }
+      .side-card h2 {
+        margin: 0 0 8px;
+        font:
+          700 17px/1.2 Georgia,
+          serif;
+        color: #172522;
+      }
+      .side-card p {
+        margin: 0;
+        font-size: 13px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #161a20;
+          color: #dfe3e8;
+        }
+        .tabs,
+        li {
+          border-color: #2a333d;
+        }
+        .tabs button {
+          color: #9aa7b3;
+        }
+        .tabs button[aria-selected='true'] {
+          color: #edf2f6;
+        }
+        .author a,
+        .author time,
+        .actions {
+          color: #9aa7b3;
+        }
+        .side-card {
+          background: #1f2a30;
+          color: #aebbc4;
+        }
+        .side-card h2 {
+          color: #edf2f6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="left hidden sm:block">
+        <div class="logo"><span>P</span>PureFeed</div>
+        <nav aria-label="Primär">
+          <a class="active" href="/home"
+            ><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4Z" /></svg>Startseite</a
+          >
+          <a href="/explore"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6" />
+              <path d="m16 16 4 4" /></svg
+            >Entdecken</a
+          >
+          <a href="/notifications"
+            ><svg viewBox="0 0 24 24">
+              <path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3Z" />
+              <path d="M10 20h4" /></svg
+            >Mitteilungen</a
+          >
+        </nav>
+      </div>
+
+      <main>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true"><span>Für dich</span></button>
+          <button role="tab" aria-selected="false"><span>Folge ich</span></button>
+        </div>
+        <ul>
+          <li>
+            <div role="article">
+              <article data-pf-mock="1">
+                <div data-post-avatar>
+                  <svg class="avatar" viewBox="0 0 46 46" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#c7a66b" />
+                        <stop offset="1" stop-color="#7d5a38" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="46" height="46" rx="23" fill="url(#a1)" />
+                    <text x="23" y="29" text-anchor="middle" font-size="16" fill="#fff" font-family="system-ui">
+                      MV
+                    </text>
+                  </svg>
+                </div>
+                <div>
+                  <div class="author" data-anchor-to-hovered-child>
+                    <a href="/mira"><strong>Mira Voss</strong></a>
+                    <svg class="badge" viewBox="0 0 20 20" aria-hidden="true">
+                      <circle cx="10" cy="10" r="8" fill="currentColor" />
+                      <path d="m6 10 2.5 2.5L14 7" stroke="#fff" stroke-width="1.8" fill="none" />
+                    </svg>
+                    <a href="/mira">@miravoss</a>
+                    <span>·</span>
+                    <a href="/mira/status/1001"><time>2 Std.</time></a>
+                  </div>
+                  <div class="text" lang="de" dir="auto">
+                    <p>
+                      Gute Texte brauchen Platz zum Atmen. Ich habe heute drei Absätze gestrichen – und der Text wirkt
+                      plötzlich doppelt so klar.
+                    </p>
+                  </div>
+                  <div class="actions" role="group" aria-label="12 Antworten, 18 Reposts, 96 Gefällt mir">
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z" /></svg
+                      ><span class="x-animated-count-visual">12</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="m17 2 4 4-4 4" />
+                        <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                        <path d="m7 22-4-4 4-4" />
+                        <path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg
+                      ><span class="x-animated-count-visual">18</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path
+                          d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7Z"
+                        /></svg
+                      ><span class="x-animated-count-visual">96</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z" /></svg
+                    ></span>
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M12 3v12" />
+                        <path d="m7 8 5-5 5 5" />
+                        <path d="M5 14v6h14v-6" /></svg
+                    ></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+
+          <li>
+            <div role="article">
+              <article data-pf-mock="2">
+                <div data-post-avatar>
+                  <svg class="avatar" viewBox="0 0 46 46" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="a2" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#87a8c6" />
+                        <stop offset="1" stop-color="#3d5d78" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="46" height="46" rx="23" fill="url(#a2)" />
+                    <text x="23" y="29" text-anchor="middle" font-size="16" fill="#fff" font-family="system-ui">
+                      MV
+                    </text>
+                  </svg>
+                </div>
+                <div>
+                  <div class="author" data-anchor-to-hovered-child>
+                    <a href="/mira"><strong>Mira Voss</strong></a>
+                    <svg class="badge" viewBox="0 0 20 20" aria-hidden="true">
+                      <circle cx="10" cy="10" r="8" fill="currentColor" />
+                      <path d="m6 10 2.5 2.5L14 7" stroke="#fff" stroke-width="1.8" fill="none" />
+                    </svg>
+                    <a href="/mira">@miravoss</a>
+                    <span>·</span>
+                    <a href="/mira/status/1002"><time>2 Std.</time></a>
+                  </div>
+                  <div class="text" lang="de" dir="auto">
+                    <p>Das gilt auch für Timelines: weniger Rahmen, weniger Zahlen, mehr Blick auf den Satz.</p>
+                  </div>
+                  <div class="actions" role="group" aria-label="4 Antworten, 7 Reposts, 41 Gefällt mir">
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z" /></svg
+                      ><span class="x-animated-count-visual">4</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="m17 2 4 4-4 4" />
+                        <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                        <path d="m7 22-4-4 4-4" />
+                        <path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg
+                      ><span class="x-animated-count-visual">7</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path
+                          d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7Z"
+                        /></svg
+                      ><span class="x-animated-count-visual">41</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z" /></svg
+                    ></span>
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M12 3v12" />
+                        <path d="m7 8 5-5 5 5" />
+                        <path d="M5 14v6h14v-6" /></svg
+                    ></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+
+          <li>
+            <div role="article">
+              <article data-pf-mock="3">
+                <div data-post-avatar>
+                  <svg class="avatar" viewBox="0 0 46 46" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="a3" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#8fb58d" />
+                        <stop offset="1" stop-color="#456b4b" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="46" height="46" rx="23" fill="url(#a3)" />
+                    <text x="23" y="29" text-anchor="middle" font-size="16" fill="#fff" font-family="system-ui">
+                      JF
+                    </text>
+                  </svg>
+                </div>
+                <div>
+                  <div class="author" data-anchor-to-hovered-child>
+                    <a href="/jonas"><strong>Jonas Feld</strong></a>
+                    <a href="/jonas">@jonasfeld</a>
+                    <span>·</span>
+                    <a href="/jonas/status/1003"><time>1 Std.</time></a>
+                  </div>
+                  <div class="text" lang="de" dir="auto">
+                    <p>Ein ruhiger Feed ist keine Geschwindigkeitsfrage. Es ist eine Frage der Priorität.</p>
+                  </div>
+                  <div data-testid="tweetPhoto">
+                    <img
+                      class="photo"
+                      alt="Abstrakte grüne Hügel"
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23dce9df'/%3E%3Cstop offset='1' stop-color='%238eb6a1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='675' fill='url(%23g)'/%3E%3Ccircle cx='930' cy='150' r='96' fill='%23fbfbf8' opacity='.65'/%3E%3Cpath d='M0 640 330 360l280 210 240-150 350 260v-45H0Z' fill='%23176c65' opacity='.32'/%3E%3C/svg%3E"
+                    />
+                  </div>
+                  <div class="actions" role="group" aria-label="2 Antworten, 9 Reposts, 54 Gefällt mir">
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z" /></svg
+                      ><span class="x-animated-count-visual">2</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="m17 2 4 4-4 4" />
+                        <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                        <path d="m7 22-4-4 4-4" />
+                        <path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg
+                      ><span class="x-animated-count-visual">9</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path
+                          d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7Z"
+                        /></svg
+                      ><span class="x-animated-count-visual">54</span></span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z" /></svg
+                    ></span>
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M12 3v12" />
+                        <path d="m7 8 5-5 5 5" />
+                        <path d="M5 14v6h14v-6" /></svg
+                    ></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+        </ul>
+      </main>
+
+      <aside>
+        <div class="side-card">
+          <h2>Weniger Rauschen</h2>
+          <p>Keine Trends, keine Werbevorschläge, keine Zahlen. Nur Beiträge, die du lesen willst.</p>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Verify tag matches manifest
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          test "$GITHUB_REF_NAME" = "v$VERSION"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:all
+        env:
+          CI: 'true'
+          PW_WORKERS: '2'
+      - run: npm run pack
+      - name: Create checksum
+        run: sha256sum dist/purefeed-*-extension.zip > dist/SHA256SUMS
+      - name: Verify packaged extension in Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/purefeed-build"
+          python3 -c "import glob,zipfile,os; zipfile.ZipFile(glob.glob('dist/purefeed-*-extension.zip')[0]).extractall(os.environ['RUNNER_TEMP'] + '/purefeed-build')"
+          PF_EXTENSION_DIR="$RUNNER_TEMP/purefeed-build" npx playwright test tests/e2e/extension.spec.js tests/e2e/regressions.spec.js
+        env:
+          CI: 'true'
+          PW_WORKERS: '2'
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/purefeed-*-extension.zip
+            dist/SHA256SUMS
+          generate_release_notes: true
+          fail_on_unmatched_files: true

@@ -1,0 +1,292 @@
+{
+  "extName": {
+    "message": "PureFeed",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Turns X into a calm magazine-style reading view. Toggle with Alt+Z.",
+    "description": "Extension description for store and manifest"
+  },
+  "popupTitle": {
+    "message": "PureFeed"
+  },
+  "tagline": {
+    "message": "Calm reading on X"
+  },
+  "zenMode": {
+    "message": "Zen mode"
+  },
+  "zenButton": {
+    "message": "Zen"
+  },
+  "zenEnable": {
+    "message": "Turn Zen mode on"
+  },
+  "zenDisable": {
+    "message": "Turn Zen mode off"
+  },
+  "tabLook": {
+    "message": "Appearance"
+  },
+  "tabRead": {
+    "message": "Reading"
+  },
+  "tabFilter": {
+    "message": "Filter"
+  },
+  "previewText": {
+    "message": "Good texts need room to breathe. This is how your feed reads."
+  },
+  "paper": {
+    "message": "Paper"
+  },
+  "paperWhite": {
+    "message": "White"
+  },
+  "paperSepia": {
+    "message": "Sepia"
+  },
+  "paperNight": {
+    "message": "Night"
+  },
+  "font": {
+    "message": "Font"
+  },
+  "fontSerif": {
+    "message": "Serif"
+  },
+  "fontSans": {
+    "message": "Sans"
+  },
+  "fontMono": {
+    "message": "Mono"
+  },
+  "fontSize": {
+    "message": "Font size"
+  },
+  "columnWidth": {
+    "message": "Column width"
+  },
+  "contrast": {
+    "message": "Contrast"
+  },
+  "view": {
+    "message": "View"
+  },
+  "focusDim": {
+    "message": "Focus dimming"
+  },
+  "focusDimDesc": {
+    "message": "Only the post under the mouse is bright"
+  },
+  "threadsAsArticle": {
+    "message": "Threads as articles"
+  },
+  "threadsAsArticleDesc": {
+    "message": "Without avatars and action bars"
+  },
+  "startFollowing": {
+    "message": "Start on Following"
+  },
+  "startFollowingDesc": {
+    "message": "Chronological instead of For you"
+  },
+  "translation": {
+    "message": "Translation"
+  },
+  "offerTranslate": {
+    "message": "Offer translation"
+  },
+  "offerTranslateDesc": {
+    "message": "Translate posts into your chosen language"
+  },
+  "autoTranslate": {
+    "message": "Translate automatically"
+  },
+  "autoTranslateDesc": {
+    "message": "As soon as the language model is loaded"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "hideMetrics": {
+    "message": "Metrics"
+  },
+  "hideMetricsDesc": {
+    "message": "Likes, reposts and views"
+  },
+  "hideAds": {
+    "message": "Ads"
+  },
+  "hideAdsDesc": {
+    "message": "Posts marked as ads"
+  },
+  "wordFilter": {
+    "message": "Word filter"
+  },
+  "keywordsPlaceholder": {
+    "message": "e.g. crypto, giveaway"
+  },
+  "keywordsHint": {
+    "message": "Comma-separated. Only whole words count."
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Click again to clear filter lists"
+  },
+  "about": {
+    "message": "About PureFeed"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "version": {
+    "message": "Version"
+  },
+  "author": {
+    "message": "Henning Rhoden (Henne)"
+  },
+  "authorRole": {
+    "message": "Author and developer"
+  },
+  "license": {
+    "message": "License: GNU GPL, Version 3"
+  },
+  "features": {
+    "message": "Features"
+  },
+  "feature1": {
+    "message": "Zen button, Alt+Z and magazine column"
+  },
+  "feature2": {
+    "message": "Hideable navigation, focus dimming"
+  },
+  "feature3": {
+    "message": "Threads as articles, reading time, progress"
+  },
+  "feature4": {
+    "message": "Text-to-speech and automatic translation"
+  },
+  "feature5": {
+    "message": "Fonts, reading colours and contrast"
+  },
+  "feature6": {
+    "message": "Filters for words, ads and metrics"
+  },
+  "feature7": {
+    "message": "Start in the Following feed"
+  },
+  "disclaimer": {
+    "message": "Free software without any warranty. The full license text is in LICENSE.md."
+  },
+  "translateBtn": {
+    "message": "Translate"
+  },
+  "translating": {
+    "message": "Translating …"
+  },
+  "translateFail": {
+    "message": "Translation not possible. Please try again."
+  },
+  "noTranslator": {
+    "message": "This browser has no built-in translation (Chrome 138 or later)."
+  },
+  "readAsArticle": {
+    "message": "Read as article"
+  },
+  "readAloud": {
+    "message": "Read aloud"
+  },
+  "stopReading": {
+    "message": "Stop reading"
+  },
+  "readingTime": {
+    "message": "$1 min reading time · Read aloud"
+  },
+  "filteredOne": {
+    "message": "1 post filtered · $1"
+  },
+  "filteredMany": {
+    "message": "$1 posts filtered · $2"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "hideFiltered": {
+    "message": "Hide"
+  },
+  "threadOf": {
+    "message": "Thread by @$1"
+  },
+  "optionsTitle": {
+    "message": "PureFeed – Settings"
+  },
+  "openOptions": {
+    "message": "Advanced settings"
+  },
+  "shortcutHint": {
+    "message": "Alt + Z"
+  },
+  "storeShortDesc": {
+    "message": "Calm magazine reading view for X. Centred column, typography, filters, threads as articles."
+  },
+  "postImage": {
+    "message": "Image from the post"
+  },
+  "storageError": {
+    "message": "Settings could not be loaded or saved. Please check Chrome storage and sync."
+  },
+  "shortcutDefault": {
+    "message": "Default:"
+  },
+  "aboutRelease": {
+    "message": "Version 1.0.0: first public release."
+  },
+  "previewLabel": {
+    "message": "READING PREVIEW"
+  },
+  "aboutEyebrow": {
+    "message": "A CALMER WAY TO READ"
+  },
+  "aboutIntro": {
+    "message": "Less noise. More room for good ideas."
+  },
+  "licenseLabel": {
+    "message": "License"
+  },
+  "threadNotice": {
+    "message": "Only loaded posts are included. Thread matching may be incomplete or inaccurate."
+  },
+  "targetLanguage": {
+    "message": "Target language"
+  },
+  "targetHint": {
+    "message": "Availability and language pairs depend on Chrome."
+  },
+  "exceptionsTitle": {
+    "message": "Exceptions"
+  },
+  "exceptionsPlaceholder": {
+    "message": "e.g. @account, health"
+  },
+  "exceptionsHint": {
+    "message": "Posts from these accounts or containing these terms bypass the word filter. Ads are filtered independently."
+  },
+  "saveArticle": {
+    "message": "Save as Markdown"
+  },
+  "exportSource": {
+    "message": "Source"
+  },
+  "feature8": {
+    "message": "Choose a translation language and save articles as Markdown"
+  },
+  "feature9": {
+    "message": "Filter exceptions for accounts and terms"
+  },
+  "contentStorageError": {
+    "message": "PureFeed could not load its settings and remains disabled. Check Chrome storage and reload the page."
+  }
+}

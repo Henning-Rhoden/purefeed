@@ -1,0 +1,29 @@
+{
+  "name": "purefeed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calm magazine reading view for X (Chrome extension)",
+  "license": "GPL-3.0-only",
+  "author": "Henning Rhoden",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:unit": "node tests/run.js",
+    "test:e2e": "npx playwright test",
+    "test:all": "node tests/run.js && npx playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "playwright:install": "npx playwright install chromium",
+    "screenshots:store": "node scripts/store-screenshots.js",
+    "icons": "python3 scripts/make-icons.py",
+    "pack": "python3 scripts/build.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "eslint": "^9.39.4",
+    "prettier": "^3.10.2"
+  }
+}

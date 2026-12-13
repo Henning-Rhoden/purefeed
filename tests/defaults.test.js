@@ -1,0 +1,317 @@
+/* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
+/**
+ * PureFeed automated tests (Node.js, no external runner).
+ * Run: node tests/defaults.test.js
+ *  or: node tests/run.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { root, read, readJson, loadDefaults, loadWorkerLogic, loadFiltersLogic } = require('./helpers');
+
+let failed = 0;
+function test(name, fn) {
+  try {
+    fn();
+    console.log('✓', name);
+  } catch (err) {
+    failed++;
+    console.error('✗', name);
+    console.error('  ', err.message);
+  }
+}
+
+// --- Defaults & manifest ---
+
+test('defaults shape', () => {
+  const d = loadDefaults();
+  assert.strictEqual(typeof d.on, 'boolean');
+  assert.ok(['paper', 'sepia', 'night'].includes(d.theme));
+  assert.ok(['serif', 'sans', 'mono'].includes(d.font));
+  assert.ok(d.size >= 15 && d.size <= 24);
+  assert.ok(d.width >= 560 && d.width <= 860);
+  assert.ok(d.contrast >= 65 && d.contrast <= 100);
+  for (const k of ['dim', 'nometrics', 'following', 'thread', 'translate', 'auto', 'ads']) {
+    assert.strictEqual(typeof d[k], 'boolean', k);
+  }
+  assert.strictEqual(typeof d.keywords, 'string');
+  assert.strictEqual(typeof d.exceptions, 'string');
+  assert.strictEqual(d.targetLang, 'de');
+});
+
+test('manifest structure', () => {
+  const m = readJson('manifest.json');
+  assert.strictEqual(m.manifest_version, 3);
+  assert.ok(m.default_locale);
+  assert.ok(m.options_ui?.page);
+  assert.ok(m.content_scripts?.length);
+  assert.ok(m.commands?.['toggle-zen']);
+  assert.ok(m.version);
+  assert.ok(m.permissions?.includes('storage'));
+  const js = m.content_scripts[0].js;
+  for (const file of [
+    'defaults.js',
+    'parser.js',
+    'common.js',
+    'worker-bridge.js',
+    'translation.js',
+    'filters.js',
+    'ui.js',
+    'reader.js',
+    'content.js'
+  ]) {
+    assert.ok(js.includes(file), file);
+  }
+  assert.ok(js.indexOf('parser.js') < js.indexOf('content.js'));
+  assert.ok(js.indexOf('defaults.js') < js.indexOf('parser.js'));
+  assert.strictEqual(js[js.length - 1], 'content.js', 'content.js runs last');
+});
+
+test('locales parity DE/EN', () => {
+  const de = readJson('_locales/de/messages.json');
+  const en = readJson('_locales/en/messages.json');
+  const keys = Object.keys(de);
+  assert.ok(keys.length > 30);
+  for (const k of keys) {
+    assert.ok(en[k], `missing EN key: ${k}`);
+    assert.ok(de[k].message, `empty DE: ${k}`);
+    assert.ok(en[k].message, `empty EN: ${k}`);
+  }
+  for (const k of Object.keys(en)) {
+    assert.ok(de[k], `extra EN key without DE: ${k}`);
+  }
+});
+
+test('required files present', () => {
+  const required = [
+    'common.js',
+    'worker-bridge.js',
+    'translation.js',
+    'filters.js',
+    'ui.js',
+    'reader.js',
+    'content.js',
+    'popup.js',
+    'popup.html',
+    'popup.css',
+    'zen.css',
+    'defaults.js',
+    'i18n.js',
+    'options.html',
+    'options.css',
+    'parser.js',
+    'thread-worker.js',
+    'background.js',
+    'manifest.json',
+    'LICENSE.md',
+    'README.md',
+    'README.en.md',
+    'MAINTAINERS.md',
+    'STORE.md',
+    'eslint.config.js',
+    '.prettierrc.json',
+    'icons/16.png',
+    'icons/48.png',
+    'icons/128.png'
+  ];
+  for (const f of required) {
+    assert.ok(fs.existsSync(path.join(root, f)), `missing: ${f}`);
+  }
+});
+
+// --- Version consistency ---
+
+test('version consistency (manifest, popup, options, README)', () => {
+  const m = readJson('manifest.json');
+  const v = m.version;
+  assert.ok(/^\d+\.\d+\.\d+$/.test(v), 'semver-like version');
+  for (const f of ['popup.html', 'options.html']) {
+    const html = read(f);
+    assert.ok(html.includes('>' + v + '<'), f + ' version span');
+  }
+  assert.ok(read('README.md').includes(v), 'README.md version');
+  assert.ok(read('README.en.md').includes(v), 'README.en.md version');
+  assert.strictEqual(readJson('package.json').version, v, 'package version');
+  assert.strictEqual(readJson('package-lock.json').version, v, 'lockfile version');
+  assert.strictEqual(readJson('package-lock.json').packages[''].version, v, 'lockfile root version');
+  assert.ok(read('STORE.md').includes('PureFeed ' + v), 'STORE version');
+  assert.ok(read('MAINTAINERS.md').includes('Architektur ' + v), 'maintainer version');
+  for (const lang of ['de', 'en'])
+    assert.ok(readJson(`_locales/${lang}/messages.json`).aboutRelease.message.includes(v), lang + ' release');
+});
+
+// --- Content / parser static ---
+
+test('content scripts: i18n, shortcut, UI modules', () => {
+  const common = read('common.js');
+  const ui = read('ui.js');
+  const reader = read('reader.js');
+  const content = read('content.js');
+  assert.ok(common.includes('chrome.i18n.getMessage'));
+  assert.ok(content.includes("message?.type === 'toggle-zen'"));
+  assert.ok(read('background.js').includes('chrome.commands.onCommand'));
+  assert.ok(ui.includes('class PfChrome'));
+  assert.ok(ui.includes('attachShadow'));
+  assert.ok(ui.includes('adoptedStyleSheets') || ui.includes('CSSStyleSheet'));
+  assert.ok(ui.includes('data-pf-action'));
+  assert.ok(ui.includes('#pf-zen'), 'Zen button');
+  assert.ok(ui.includes("action === 'toggle-zen'"), 'Zen action');
+  assert.ok(content.includes('function toggleZen'), 'Zen toggle');
+  assert.ok(reader.includes('data-pf-action'));
+  assert.ok(content.includes('reader.close()'));
+  assert.ok(content.includes('clearTranslators()'));
+});
+
+test('parser.js API surface and current X selectors', () => {
+  const src = read('parser.js');
+  for (const name of ['findPosts', 'diagnose', 'isAd', 'SELECTORS', 'findFollowingTab']) {
+    assert.ok(src.includes(name), name);
+  }
+  assert.ok(src.includes('self.PF_PARSER'));
+  assert.ok(src.includes('whitespace-pre-wrap'), 'translated post text');
+  assert.ok(src.includes('data-pinned-timeline="following"'), 'following tab');
+  assert.ok(src.includes('data-post-avatar') || read('zen.css').includes('data-post-avatar'), 'new avatar');
+});
+
+test('zen.css targets the current X structure', () => {
+  const css = read('zen.css');
+  for (const selector of [
+    'aside',
+    "nav[aria-label='Primär']",
+    'div:has(> main)',
+    'div[lang][dir]',
+    '[data-post-avatar]',
+    '.x-animated-count-visual'
+  ]) {
+    assert.ok(css.includes(selector), selector);
+  }
+});
+
+test('shadow CSS has a single source in ui.js', () => {
+  const src = read('ui.js');
+  const m = src.match(/const PF_SHADOW_CSS = `([\s\S]*?)`;/);
+  assert.ok(m, 'PF_SHADOW_CSS missing');
+  assert.ok(m[1].includes(':host'), 'host rule present');
+  assert.ok(m[1].includes('#pf-reader'), 'reader styles present');
+  assert.ok(m[1].includes('border-radius: 999px'), 'pill buttons');
+  assert.ok(m[1].includes('backdrop-filter'), 'glass buttons');
+  assert.ok(m[1].includes('#b91c1c'), 'Zen red when off');
+  assert.ok(m[1].includes('#166534'), 'Zen green when on');
+  assert.ok(!fs.existsSync(path.join(root, 'shadow-ui.css')), 'duplicate shadow-ui.css removed');
+});
+
+// --- Worker pure logic ---
+
+test('worker sortIds', () => {
+  const { sortIds } = loadWorkerLogic();
+  assert.deepStrictEqual(sortIds(['3', '1', '2']), ['1', '2', '3']);
+  // null/empty dropped; different lengths → numeric BigInt order
+  assert.deepStrictEqual(sortIds([null, '10', '', '2']), ['2', '10']);
+  assert.deepStrictEqual(sortIds(['100', '20', '3']), ['3', '20', '100']);
+  assert.deepStrictEqual(sortIds(['42']), ['42']);
+});
+
+test('worker jsWordCount', () => {
+  const { jsWordCount } = loadWorkerLogic();
+  assert.strictEqual(jsWordCount(['']), 0);
+  assert.strictEqual(jsWordCount(['hello']), 1);
+  assert.strictEqual(jsWordCount(['hello world']), 2);
+  assert.strictEqual(jsWordCount(['a  b\tc\nd']), 4);
+  assert.strictEqual(jsWordCount(['eins\u2003zwei\u2028drei']), 3);
+  assert.strictEqual(jsWordCount(['one', 'two three']), 3);
+});
+
+test('worker chunkSpeech', () => {
+  const { chunkSpeech } = loadWorkerLogic();
+  const parts = chunkSpeech({
+    maxLen: 10,
+    entries: [
+      { id: '2', text: 'bbbbbbbbbbbb', lang: 'en' },
+      { id: '1', text: 'aaaa', lang: 'de' },
+      { id: null, text: 'skip' }
+    ]
+  });
+  assert.ok(Array.isArray(parts) && parts.length >= 2);
+  // ordered by id: 1 then 2
+  assert.strictEqual(parts[0].lang, 'de');
+  assert.strictEqual(parts[0].chunk, 'aaaa');
+  assert.ok(parts.every((p) => typeof p.chunk === 'string' && p.chunk.length <= 10));
+});
+
+// Worker is exposed for content-script use; opaque binary WASM is not required.
+test('worker resource and command wiring', () => {
+  const m = readJson('manifest.json');
+  assert.strictEqual(m.background.service_worker, 'background.js');
+  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('thread-worker.js')));
+  assert.ok(!m.web_accessible_resources.some((w) => w.resources.includes('pf.wasm')));
+});
+
+// --- Syntax: node --check ---
+
+test('JS syntax (node --check)', () => {
+  const { execFileSync } = require('child_process');
+  for (const f of [
+    'common.js',
+    'worker-bridge.js',
+    'translation.js',
+    'filters.js',
+    'ui.js',
+    'reader.js',
+    'content.js',
+    'parser.js',
+    'thread-worker.js',
+    'background.js',
+    'popup.js',
+    'i18n.js',
+    'defaults.js'
+  ]) {
+    execFileSync(process.execPath, ['--check', path.join(root, f)], { stdio: 'pipe' });
+  }
+});
+
+test('worker word count handles Unicode whitespace and astral letters', () => {
+  const { jsWordCount } = loadWorkerLogic();
+  assert.strictEqual(jsWordCount(['a\u00a0b\u3000c']), 3);
+  assert.strictEqual(jsWordCount(['\ud835\udd4f y']), 2);
+  assert.strictEqual(jsWordCount(['   ']), 0);
+});
+
+// --- Filters ---
+
+test('filters build whole-word patterns', () => {
+  const { buildWordPattern, splitList } = loadFiltersLogic();
+  const re = buildWordPattern(splitList('coffee, C++'));
+  assert.ok(re.test('I like coffee.'));
+  assert.ok(!re.test('coffeebreak'));
+  assert.ok(re.test('use C++ now'));
+  assert.ok(!re.test('use C++x now'));
+  assert.strictEqual(buildWordPattern([]), null);
+});
+
+test('filters split exceptions into accounts and terms', () => {
+  const { buildExceptionSets } = loadFiltersLogic();
+  const set = buildExceptionSets('@Alice, health, @bob');
+  assert.ok(set.accounts.has('alice'));
+  assert.ok(set.accounts.has('bob'));
+  assert.ok(set.terms.test('health'));
+  assert.ok(!set.terms.test('healthy'));
+});
+
+test('statusAuthor accepts only canonical X/Twitter status links', () => {
+  const { statusAuthor } = loadFiltersLogic();
+  assert.strictEqual(statusAuthor('/alice/status/1001'), 'alice');
+  assert.strictEqual(statusAuthor('https://x.com/bob/status/2'), 'bob');
+  assert.strictEqual(statusAuthor('https://twitter.com/carol/status/3'), 'carol');
+  assert.strictEqual(statusAuthor('https://evil.example/alice/status/1'), '');
+  assert.strictEqual(statusAuthor('https://x.com/alice'), '');
+});
+
+// --- Summary ---
+
+if (failed) {
+  console.error('\n' + failed + ' test(s) failed.');
+  process.exit(1);
+}
+console.log('\nAll automated tests passed.');

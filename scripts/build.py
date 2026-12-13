@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Create a small, explicitly allowlisted loadable Chrome extension ZIP."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import json
+
+root = Path(__file__).resolve().parent.parent
+manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+version = manifest['version']
+out = root / 'dist' / ('purefeed-' + version + '-extension.zip')
+files = ['manifest.json', 'defaults.js', 'parser.js', 'common.js', 'worker-bridge.js',
+         'translation.js', 'filters.js', 'ui.js', 'reader.js', 'content.js', 'background.js',
+         'thread-worker.js', 'zen.css', 'popup.html', 'popup.css',
+         'popup.js', 'options.html', 'options.css', 'i18n.js', 'LICENSE.md']
+for folder in ['_locales', 'icons']:
+    files.extend(str(p.relative_to(root)) for p in (root / folder).rglob('*') if p.is_file())
+# Fail early if a manifest reference would be absent from the packaged runtime.
+required = {'manifest.json', manifest['background']['service_worker'], manifest['action']['default_popup'], manifest['options_ui']['page']}
+required.update(manifest.get('icons', {}).values())
+required.update(manifest['action'].get('default_icon', {}).values())
+for content in manifest.get('content_scripts', []):
+    required.update(content.get('js', [])); required.update(content.get('css', []))
+for resource in manifest.get('web_accessible_resources', []):
+    required.update(resource.get('resources', []))
+missing = required.difference(files)
+if missing:
+    raise SystemExit('Manifest resources missing from build allowlist: ' + ', '.join(sorted(missing)))
+out.parent.mkdir(exist_ok=True)
+with ZipFile(out, 'w', ZIP_DEFLATED) as z:
+    for name in sorted(files):
+        z.write(root / name, name)
+with ZipFile(out) as check:
+    if check.testzip() is not None or not required.issubset(check.namelist()):
+        raise SystemExit('Package integrity check failed')
+print(out)

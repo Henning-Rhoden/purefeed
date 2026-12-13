@@ -1,0 +1,10 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+dist/
+store/.raw/
+
+# User-provided icon reference
+b_erstelle_mir_incon_1.webp
