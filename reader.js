@@ -15,7 +15,7 @@ function openArticle() {
   const actions = make('div', { className: 'pf-actions' });
   const article = make('article', {});
   const handle = path.split('/')[1] || '';
-  const posts = pfWorker._sync
+  const posts = pfWorker.sync
     .sortIds([...thread.keys()])
     .map((id) => {
       const entry = thread.get(id);
@@ -48,22 +48,24 @@ function openArticle() {
 function saveArticle() {
   if (!articleSnapshot || !reader.open) return;
   const { handle, posts, path: sourcePath } = articleSnapshot;
-  const escape = (value) => String(value || '').replace(/[\\`*_{}[\]<>#+.!|~-]/g, '\\$&');
   const lines = [
-    `# ${escape(t('threadOf', [handle]))}`,
+    `# ${escapeMarkdown(t('threadOf', [handle]))}`,
     '',
-    `> ${escape(t('threadNotice'))}`,
+    `> ${escapeMarkdown(t('threadNotice'))}`,
     '',
-    `${escape(t('exportSource'))}: https://x.com${sourcePath}`,
+    `${escapeMarkdown(t('exportSource'))}: https://x.com${sourcePath}`,
     ''
   ];
   for (const post of posts) {
-    if (post.text) lines.push(escape(post.text).replace(/\r?\n/g, '  \n'), '');
+    if (post.text) lines.push(escapeMarkdown(post.text).replace(/\r?\n/g, '  \n'), '');
     for (let i = 0; i < post.imgs.length; i++) {
       try {
         const url = new URL(post.imgs[i]);
         if (url.protocol === 'https:')
-          lines.push(`![${escape(post.imgAlts?.[i] || t('postImage'))}](<${url.href.replace(/>/g, '%3E')}>)`, '');
+          lines.push(
+            `![${escapeMarkdown(post.imgAlts?.[i] || t('postImage'))}](<${url.href.replace(/>/g, '%3E')}>)`,
+            ''
+          );
       } catch (_) {
         /* Skip malformed or non-HTTPS image URLs. */
       }
@@ -149,5 +151,5 @@ function toggleSpeech() {
   pfWorker
     .chunkSpeech(entries)
     .then(speakParts)
-    .catch(() => speakParts(pfWorker._sync.chunkSpeech(entries)));
+    .catch(() => speakParts(pfWorker.sync.chunkSpeech(entries)));
 }

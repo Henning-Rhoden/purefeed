@@ -98,13 +98,35 @@ const PF_PARSER = (() => {
   }
 
   /**
+   * Descriptors are cached per article. content.js invalidates a node when the
+   * page mutates it, so unchanged posts are not read from the DOM again.
+   */
+  const normalized = new WeakMap();
+  let generation = 0;
+
+  /** Drop the cached descriptor for the article that contains `target`. */
+  function invalidate(target) {
+    const el = target?.nodeType === 1 ? target : target?.parentElement;
+    const article = el?.closest?.('article') || el;
+    if (article) normalized.delete(article);
+  }
+
+  /** Drop every cached descriptor, e.g. after an in-app navigation. */
+  function invalidateAll() {
+    generation++;
+  }
+
+  /**
    * Normalize a raw DOM node into a PostDescriptor
    */
   function normalize(node) {
+    const hit = normalized.get(node);
+    if (hit && hit.gen === generation) return hit;
     const textEls = all(node, SELECTORS.text);
+    const texts = textEls.map((e) => e.innerText);
     // Prefer the text element that is not inside a quoted/retweet link
     const mainTextEl = textEls.find((e) => !e.closest('[role="link"]')) || textEls[0] || null;
-    const text = mainTextEl?.innerText?.trim() ?? '';
+    const text = (mainTextEl ? texts[textEls.indexOf(mainTextEl)] : '').trim();
 
     // Status link / ID
     const handle = profileHandle(node);
@@ -119,7 +141,7 @@ const PF_PARSER = (() => {
     // Language
     const lang = mainTextEl?.lang || mainTextEl?.getAttribute('lang') || '';
 
-    return {
+    const descriptor = {
       node,
       id,
       href,
@@ -128,8 +150,13 @@ const PF_PARSER = (() => {
       imgs,
       imgAlts,
       handle,
-      textEls
+      textEls,
+      texts,
+      ad: undefined,
+      gen: generation
     };
+    normalized.set(node, descriptor);
+    return descriptor;
   }
 
   /** Detect a short promotional label outside the main text. */
@@ -145,9 +172,12 @@ const PF_PARSER = (() => {
 
   /**
    * Detect ads by looking for short promotional labels outside the main text.
+   * The result is cached on the descriptor until the post mutates.
    */
   function isAd(post) {
-    return hasAdLabel(post.node);
+    if (!post) return false;
+    if (post.ad === undefined) post.ad = hasAdLabel(post.node);
+    return post.ad;
   }
 
   /**
@@ -184,6 +214,8 @@ const PF_PARSER = (() => {
   return {
     findPosts,
     isAd,
+    invalidate,
+    invalidateAll,
     findFollowingTab,
     diagnose,
     SELECTORS

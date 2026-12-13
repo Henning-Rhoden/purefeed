@@ -1,5 +1,17 @@
 # Änderungen
 
+## 1.0.1
+
+- Die unsichtbare Navigationsleiste in Zen nimmt keine Klicks mehr an. Eine 16 px breite Kante am linken Rand blendet sie ein; auf Touch-Geräten bleibt sie sichtbar.
+- Die Zahl der Antworten bleibt sichtbar, auch wenn die übrigen Zahlen ausgeblendet sind.
+- Der Markdown-Export escaped nur noch, was nötig ist. Wörter wie „well-known“ oder „C++“ bleiben lesbar, Listen- und Überschriftenzeichen am Zeilenanfang bleiben escaped.
+- Der Parser cached normalisierte Beiträge pro Artikel und wird über den MutationObserver gezielt invalidiert. Unveränderte Beiträge werden nicht mehr bei jedem Scan neu gelesen.
+- Sortieren, Wortzählen und Sprach-Chunks liegen in `worker-core.js`; Worker und Haupt-Thread teilen eine Implementierung. Die private `_sync`-API heißt jetzt `pfWorker.sync`.
+- Kontrast-Minimum von 65 % auf 70 % angehoben.
+- Popup und Optionsseite nutzen dieselbe Zeilenzahl für den Wortfilter.
+- CI und Release führen zusätzlich `format:check` und `lint` aus.
+- Toter Code in `ui.js` entfernt; neue Tests für Escaper, Navigationskante und Antwort-Zahl.
+
 ## 1.0.0
 
 Erster öffentlicher Release.

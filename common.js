@@ -16,4 +16,17 @@ const t = (key, substitutions) => {
 
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
 
-if (typeof self !== 'undefined') self.PF_COMMON = { FONTS, t, make };
+/**
+ * Escape text for Markdown without making it unreadable.
+ *
+ * Only characters that would change structure are escaped inline. Block markers
+ * such as "-", "#" or "1." are escaped only at the start of a line, so words
+ * like "well-known" or "C++" stay as written.
+ */
+const escapeMarkdown = (value) =>
+  String(value || '')
+    .replace(/([\\`*_[\]<>])/g, (match) => '\\' + match)
+    .replace(/^(\s*)(\d+)([.)])(?=\s)/gm, (line, space, number, punct) => space + number + '\\' + punct)
+    .replace(/^(\s*)([#>+-])(?=\s)/gm, (line, space, marker) => space + '\\' + marker);
+
+if (typeof self !== 'undefined') self.PF_COMMON = { FONTS, t, make, escapeMarkdown };

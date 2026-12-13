@@ -109,6 +109,7 @@ function scan() {
     path = page;
     thread.clear();
     clearTranslators();
+    self.PF_PARSER?.invalidateAll?.();
     pfWorker.invalidateWordCount();
     wordCount = 0;
     end = 0;
@@ -147,7 +148,8 @@ function scan() {
   for (const post of posts) {
     const a = post.node;
     const els = post.textEls?.length ? post.textEls : [...a.querySelectorAll('[data-testid="tweetText"]')];
-    const elTexts = els.map((e) => e.innerText);
+    // Parser descriptors carry the text already; only fall back to DOM reads.
+    const elTexts = post.texts ?? els.map((e) => e.innerText);
     const el = els.find((e) => !e.closest('[role="link"]')) || els[0];
     const text = post.text || (el ? elTexts[els.indexOf(el)] : '') || '';
     const id = post.id;
@@ -220,7 +222,7 @@ function scan() {
 
   // data-pf-next needs the first thread id – compute once
   if (s.thread && status) {
-    const first = pfWorker._sync.sortIds([...thread.keys()])[0];
+    const first = pfWorker.sync.sortIds([...thread.keys()])[0];
     for (const post of posts) {
       const a = post.node;
       if (!a.pfOwn) continue;
@@ -250,7 +252,7 @@ function scan() {
     const texts = [...thread.values()].map((v) => v.text);
     if (texts.length < pfWorker.THRESHOLD) {
       pfWorker.invalidateWordCount();
-      wordCount = pfWorker._sync.wordCount(texts);
+      wordCount = pfWorker.sync.wordCount(texts);
     } else {
       pfWorker
         .wordCount(texts)
@@ -368,6 +370,8 @@ chrome.storage.sync.get(DEFAULTS).then(
       attributeFilter: ['src', 'href', 'lang', 'alt']
     };
     const observer = new MutationObserver((records) => {
+      // The parser caches descriptors per article; a change invalidates only that article.
+      for (const record of records) self.PF_PARSER?.invalidate?.(record.target);
       if (document.hidden) {
         pendingVisible = true;
         return;

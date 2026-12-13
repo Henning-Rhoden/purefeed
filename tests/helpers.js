@@ -22,24 +22,18 @@ function loadDefaults() {
   return eval('(' + match[1] + ')');
 }
 
-/** Load pure functions from thread-worker.js without browser APIs. */
+/** Load the pure worker functions (shared by worker and main thread). */
 function loadWorkerLogic() {
-  let src = read('thread-worker.js');
-  // Drop the message bridge for pure-function unit tests
-  src = src.replace(/self\.onmessage[\s\S]*$/, '');
   const context = {
-    self: { location: null },
+    self: {},
     console,
     Map,
     BigInt,
     Promise,
-    module: { exports: {} },
-    exports: {}
+    RegExp
   };
-  context.global = context;
-  const wrapped = src + '\n; module.exports = { sortIds, jsWordCount, wordCount, chunkSpeech, getChunkRegex };\n';
-  vm.runInNewContext(wrapped, context, { filename: 'thread-worker.js' });
-  const api = context.module.exports;
+  vm.runInNewContext(read('worker-core.js'), context, { filename: 'worker-core.js' });
+  const api = context.self.PF_WORKER_CORE;
   // Clone results out of the vm realm so assert.deepStrictEqual works (Array proto differs)
   const box =
     (fn) =>
@@ -56,11 +50,18 @@ function loadWorkerLogic() {
     };
   return {
     sortIds: box(api.sortIds),
-    jsWordCount: api.jsWordCount,
+    jsWordCount: api.wordCount,
     wordCount: api.wordCount,
     chunkSpeech: box(api.chunkSpeech),
     getChunkRegex: api.getChunkRegex
   };
+}
+
+/** Load the Markdown escaper from common.js without a DOM. */
+function loadCommonLogic() {
+  const context = { self: {}, chrome: undefined, document: undefined };
+  vm.runInNewContext(read('common.js'), context, { filename: 'common.js' });
+  return context.self.PF_COMMON;
 }
 
 /** Load pure filter helpers from filters.js without a DOM. */
@@ -86,5 +87,6 @@ module.exports = {
   readJson,
   loadDefaults,
   loadWorkerLogic,
-  loadFiltersLogic
+  loadFiltersLogic,
+  loadCommonLogic
 };

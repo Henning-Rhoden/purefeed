@@ -9,7 +9,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { root, read, readJson, loadDefaults, loadWorkerLogic, loadFiltersLogic } = require('./helpers');
+const { root, read, readJson, loadDefaults, loadWorkerLogic, loadFiltersLogic, loadCommonLogic } = require('./helpers');
 
 let failed = 0;
 function test(name, fn) {
@@ -55,6 +55,7 @@ test('manifest structure', () => {
     'defaults.js',
     'parser.js',
     'common.js',
+    'worker-core.js',
     'worker-bridge.js',
     'translation.js',
     'filters.js',
@@ -66,6 +67,7 @@ test('manifest structure', () => {
   }
   assert.ok(js.indexOf('parser.js') < js.indexOf('content.js'));
   assert.ok(js.indexOf('defaults.js') < js.indexOf('parser.js'));
+  assert.ok(js.indexOf('worker-core.js') < js.indexOf('worker-bridge.js'), 'core before bridge');
   assert.strictEqual(js[js.length - 1], 'content.js', 'content.js runs last');
 });
 
@@ -166,7 +168,15 @@ test('content scripts: i18n, shortcut, UI modules', () => {
 
 test('parser.js API surface and current X selectors', () => {
   const src = read('parser.js');
-  for (const name of ['findPosts', 'diagnose', 'isAd', 'SELECTORS', 'findFollowingTab']) {
+  for (const name of [
+    'findPosts',
+    'diagnose',
+    'isAd',
+    'invalidate',
+    'invalidateAll',
+    'SELECTORS',
+    'findFollowingTab'
+  ]) {
     assert.ok(src.includes(name), name);
   }
   assert.ok(src.includes('self.PF_PARSER'));
@@ -225,14 +235,14 @@ test('worker jsWordCount', () => {
 
 test('worker chunkSpeech', () => {
   const { chunkSpeech } = loadWorkerLogic();
-  const parts = chunkSpeech({
-    maxLen: 10,
-    entries: [
+  const parts = chunkSpeech(
+    [
       { id: '2', text: 'bbbbbbbbbbbb', lang: 'en' },
       { id: '1', text: 'aaaa', lang: 'de' },
       { id: null, text: 'skip' }
-    ]
-  });
+    ],
+    10
+  );
   assert.ok(Array.isArray(parts) && parts.length >= 2);
   // ordered by id: 1 then 2
   assert.strictEqual(parts[0].lang, 'de');
@@ -245,6 +255,7 @@ test('worker resource and command wiring', () => {
   const m = readJson('manifest.json');
   assert.strictEqual(m.background.service_worker, 'background.js');
   assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('thread-worker.js')));
+  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('worker-core.js')));
   assert.ok(!m.web_accessible_resources.some((w) => w.resources.includes('pf.wasm')));
 });
 
@@ -297,6 +308,18 @@ test('filters split exceptions into accounts and terms', () => {
   assert.ok(set.accounts.has('bob'));
   assert.ok(set.terms.test('health'));
   assert.ok(!set.terms.test('healthy'));
+});
+
+test('escapeMarkdown keeps readable text and escapes structure', () => {
+  const { escapeMarkdown } = loadCommonLogic();
+  assert.strictEqual(escapeMarkdown('well-known C++ 50%'), 'well-known C++ 50%');
+  assert.strictEqual(escapeMarkdown('[link] *bold*'), '\\[link\\] \\*bold\\*');
+  assert.strictEqual(escapeMarkdown('<b>tag</b>'), '\\<b\\>tag\\</b\\>');
+  assert.strictEqual(escapeMarkdown('# heading'), '\\# heading');
+  assert.strictEqual(escapeMarkdown('- list'), '\\- list');
+  assert.strictEqual(escapeMarkdown('1. step'), '1\\. step');
+  assert.strictEqual(escapeMarkdown('a #hashtag'), 'a #hashtag');
+  assert.strictEqual(escapeMarkdown(''), '');
 });
 
 test('statusAuthor accepts only canonical X/Twitter status links', () => {

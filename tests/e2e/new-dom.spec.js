@@ -77,15 +77,50 @@ test('new X posts are filtered, ads are hidden and counts are suppressed', async
     await expect(page.locator('[data-pf-mock="4"]')).toHaveClass(/pf-ad/);
     await expect(page.locator('[data-pf-mock="4"]')).not.toBeVisible();
     await expect(page.locator('[data-pf-mock="5"]')).not.toHaveClass(/pf-hidden/);
+    // The reply count stays visible; reposts and likes are suppressed.
     await expect
       .poll(() =>
-        page.evaluate(() => {
-          const count = document.querySelector('[data-pf-mock="1"] .x-animated-count-visual');
-          return count ? getComputedStyle(count).display : 'missing';
-        })
+        page.evaluate(() =>
+          [...document.querySelectorAll('[data-pf-mock="1"] .x-animated-count-visual')].map(
+            (el) => getComputedStyle(el).display
+          )
+        )
       )
-      .toBe('none');
+      .toEqual(['inline', 'none', 'none']);
     await expect(page.locator('#pf-host').locator('#pf-count')).toContainText('3');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('hidden navigation does not block clicks and opens on the left edge', async () => {
+  const { context } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    const banner = page.locator('header[role="banner"]');
+    const rail = () =>
+      page.evaluate(() => getComputedStyle(document.querySelector('header[role="banner"]'), '::before').width);
+    expect(await rail()).toBe('16px');
+    expect(await banner.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+
+    // A click under the invisible 88 px strip must reach the page, not the nav.
+    await page.evaluate(() => {
+      const probe = document.createElement('button');
+      probe.id = 'pf-probe';
+      probe.textContent = 'probe';
+      probe.style.cssText = 'position:fixed;left:0;top:300px;width:120px;height:40px;z-index:1';
+      probe.addEventListener('click', () => (window.__pfProbe = true));
+      document.body.append(probe);
+    });
+    await page.mouse.click(40, 320);
+    expect(await page.evaluate(() => window.__pfProbe === true)).toBe(true);
+
+    // Hovering the 16 px rail reveals the navigation.
+    expect(await banner.evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+    await page.mouse.move(5, 320);
+    await expect.poll(() => banner.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await banner.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('auto');
     expect(errors).toEqual([]);
   } finally {
     await context.close();

@@ -8,9 +8,9 @@ root = Path(__file__).resolve().parent.parent
 manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
 version = manifest['version']
 out = root / 'dist' / ('purefeed-' + version + '-extension.zip')
-files = ['manifest.json', 'defaults.js', 'parser.js', 'common.js', 'worker-bridge.js',
-         'translation.js', 'filters.js', 'ui.js', 'reader.js', 'content.js', 'background.js',
-         'thread-worker.js', 'zen.css', 'popup.html', 'popup.css',
+files = ['manifest.json', 'defaults.js', 'parser.js', 'common.js', 'worker-core.js',
+         'worker-bridge.js', 'translation.js', 'filters.js', 'ui.js', 'reader.js', 'content.js',
+         'background.js', 'thread-worker.js', 'zen.css', 'popup.html', 'popup.css',
          'popup.js', 'options.html', 'options.css', 'i18n.js', 'LICENSE.md']
 for folder in ['_locales', 'icons']:
     files.extend(str(p.relative_to(root)) for p in (root / folder).rglob('*') if p.is_file())

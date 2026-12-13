@@ -68,5 +68,6 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.0.0: first public release with magazine column, Zen mode, glass pills, article view,
-narration, translation, filters and exceptions. Popup and options page are 420 px wide and centered.
+Version 1.0.1: bug fixes and small improvements. The magazine column, Zen mode, glass pills, article
+view, narration, translation, filters and exceptions stay as they are. New: the navigation no longer
+swallows clicks, and the reply count stays visible.

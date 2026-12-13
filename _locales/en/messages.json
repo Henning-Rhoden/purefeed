@@ -113,7 +113,7 @@
     "message": "Metrics"
   },
   "hideMetricsDesc": {
-    "message": "Likes, reposts and views"
+    "message": "Likes, reposts and views; replies stay visible"
   },
   "hideAds": {
     "message": "Ads"
@@ -242,7 +242,7 @@
     "message": "Default:"
   },
   "aboutRelease": {
-    "message": "Version 1.0.0: first public release."
+    "message": "Version 1.0.1: bug fixes, steadier navigation and a visible reply count."
   },
   "previewLabel": {
     "message": "READING PREVIEW"

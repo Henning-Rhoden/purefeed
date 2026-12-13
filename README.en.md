@@ -4,43 +4,22 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.0.0** · Chrome extension · English & German · GPLv3
+**Version 1.0.1** · Chrome extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Version 1.0.0
+## Version 1.0.1
 
-The first public release combines the calm magazine column, the Zen button with green/red state, glass pills, article view, narration, translation, filters and exceptions. Popup and options page share one width and stay centered. See [`CHANGELOG.md`](CHANGELOG.md) for details.
+Bug fixes and small improvements. The full list is in [`CHANGELOG.md`](CHANGELOG.md).
 
-## Changes in 0.15.4
-
-Popup and options page are now both **420 px** wide. The content stays centered with 20 px margins; the options page is centered in the browser window. Chrome places the popup window itself under the extension icon.
-
-## Changes in 0.15.3
-
-The Zen button now shows its state with color: **green** when Zen is on, **red** when off. Shape, glass effect and position stay the same. The state is still in `aria-pressed`.
-
-## Changes in 0.15.2
-
-“Narration” and “Read as article” now sit above X's Chat and Grok buttons. “Zen” stays directly below them. All three controls are visible. The glass pill style is unchanged.
-
-## Changes in 0.15.1
-
-The on-page controls use a glass look with fully rounded pills. A fine border, a soft shadow and a light blur separate them from the content. Zen shows its active state in the accent color. The article buttons use the same shape. Positions and behavior stay the same.
-
-## Changes in 0.15.0
-
-A visible “Zen” button at the bottom right turns Zen mode on and off. It stays visible when Zen is off; the other controls appear only with Zen on. The button shows its state with `aria-pressed`, has the tooltip “Alt+Z”, and uses the same storage as the popup and the shortcut. The shortcut stays available.
-
-## Changes in 0.14.1
-
-PureFeed supports the current X interface without `data-testid` attributes. The reading column is centered, navigation and the right column are hidden, and post text uses the selected font. Posts that X translated automatically without a `lang` attribute are recognized too. Threads use the new list structure, avatars and action bars of own posts are hidden, and action-bar counts are suppressed. The Following start retries until the selection sticks.
-
-## Changes in 0.14.0
-
-The content script is now split into clear modules: shared helpers, worker bridge, translation, filters, interface and article reader. Scans pause in background tabs and resume when the tab returns. Each post is read only once per scan. Word counting is faster, the translator cache is cleared on navigation, and narration uses only valid language codes. Filter helpers are centralized and covered by unit tests. ESLint and Prettier are now part of the project.
+- The hidden navigation no longer swallows clicks. Only a 16 px edge on the left reveals it.
+- The reply count stays visible while the other counts are hidden.
+- The Markdown export escapes only what is needed. Words such as “well-known” stay readable.
+- The parser no longer re-reads unchanged posts on every scan.
+- Sorting, word counting and speech chunks live in one shared file (`worker-core.js`).
+- Minimum contrast raised to 70 %; lint and format now run in CI too.
 
 ## Features since 0.13.0
 
@@ -95,15 +74,19 @@ The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIV
 
 - Thread and ad recognition rely on the visible page structure and heuristics. Posts may be missed or misidentified; changes to X can affect functionality.
 - The article view, reading time, and speech include only posts that are already loaded; the article view displays an explicit limitation notice.
+- Narration and the article view appear only on post threads (`/name/status/…`), not in the normal feed. They count the posts loaded in that thread.
+- The interface is German and English. Other browser languages see the German interface.
+- The lowest contrast value is 70 %. Lower values hurt readability, so the range is limited on purpose.
+- The reply count stays visible while the other counts are hidden.
 - The Following tab is selected at most once per page lifetime, so a later manual choice is not repeatedly overridden.
 - Reading time is an estimate and may be inaccurate for different languages and text formats.
 - Scans pause in background tabs and resume when the tab returns. This reduces load but does not replace a live X test.
-- Translation into the selected language requires a compatible Chrome version, the Translator API, and a supported language pair.
+- Translation into the selected language requires a compatible Chrome version (Translator API, currently about Chrome 138 or newer), a downloaded language pack, and a supported language pair.
 - Automated tests use a mock X page; they do not replace a logged-in test against live X.
 
 ## For contributors
 
-Requirements: Node.js 20 or newer, npm, and Python 3.
+Requirements: Node.js 20 or newer, npm, and Python 3. `npm run icons` also needs Pillow (`pip install pillow`).
 
 ```bash
 npm ci

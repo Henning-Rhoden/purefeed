@@ -26,12 +26,14 @@
   <body>
     <div class="group/app-frame">
       <div class="grid grow justify-center">
-        <div class="hidden sm:block">
-          <div class="sticky">
-            <a href="/home" aria-label="Startseite">X</a>
-            <nav aria-label="Primär"><a href="/home">Startseite</a></nav>
+        <header role="banner">
+          <div class="hidden sm:block">
+            <div class="sticky">
+              <a href="/home" aria-label="Startseite">X</a>
+              <nav aria-label="Primär"><a href="/home">Startseite</a></nav>
+            </div>
           </div>
-        </div>
+        </header>
         <div class="col-start-2 min-w-0 grid">
           <main>
             <header data-page-header><h1>Home</h1></header>
@@ -57,6 +59,12 @@
                     <div role="group" aria-label="3 Antworten, 2 Reposts, 5 Gefällt mir">
                       <button type="button" aria-label="3 Antworten. Antworten">
                         <span class="x-animated-count-visual">3</span>
+                      </button>
+                      <button type="button" aria-label="2 Reposts">
+                        <span class="x-animated-count-visual">2</span>
+                      </button>
+                      <button type="button" aria-label="5 Gefällt mir">
+                        <span class="x-animated-count-visual">5</span>
                       </button>
                     </div>
                   </article>

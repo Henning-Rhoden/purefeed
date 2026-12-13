@@ -18,10 +18,11 @@ oder Zahlungsdaten gespeichert.
 Darstellung zu ändern, Filter anzuwenden, Threads zu verbinden und die Artikelansicht zu füllen.
 Ohne diese Berechtigung kann PureFeed auf X nicht arbeiten. Andere Websites werden nicht gelesen.
 
-## `web_accessible_resources`: `thread-worker.js`
+## `web_accessible_resources`: `thread-worker.js`, `worker-core.js`
 
 **Begründung:** Der Worker sortiert größere Beitragsmengen und zählt Wörter, ohne die Seite zu
-blockieren. Er ist nur für X- und Twitter-Seiten freigegeben. Es wird kein externer Code geladen.
+blockieren. `worker-core.js` enthält die gemeinsamen, reinen Helfer für Worker und Haupt-Thread. Beide
+Dateien sind nur für X- und Twitter-Seiten freigegeben. Es wird kein externer Code geladen.
 
 ## `commands`
 

@@ -27,7 +27,9 @@ html.pf [data-testid='GrokDrawer'] {
   display: none !important;
 }
 
-/* Navigation erst bei Mouseover (Desktop) */
+/* Navigation erst bei Mouseover (Desktop).
+   Die Leiste bleibt unsichtbar und nimmt keine Klicks an; nur eine 16 px breite
+   Kante am linken Rand löst das Einblenden aus. */
 html.pf header[role='banner'] {
   position: fixed !important;
   left: 0;
@@ -38,10 +40,21 @@ html.pf header[role='banner'] {
   opacity: 0;
   transition: opacity 0.2s;
   background: var(--pf-bg);
+  pointer-events: none;
+}
+html.pf header[role='banner']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 100%;
+  pointer-events: auto;
 }
 html.pf header[role='banner']:hover,
 html.pf header[role='banner']:focus-within {
   opacity: 1;
+  pointer-events: auto;
 }
 
 /* Zentrierte, rahmenlose Spalte */
@@ -109,6 +122,10 @@ html.pf.pf-nometrics article [data-testid='app-text-transition-container'],
 html.pf.pf-nometrics article :is(a[href$='/analytics'], a[href$='/likes'], a[href$='/retweets'], a[href$='/quotes']) {
   visibility: hidden !important;
 }
+/* Die Zahl der Antworten bleibt sichtbar, auch bei ausgeblendeten Zahlen. */
+html.pf.pf-nometrics article [data-testid='reply'] [data-testid='app-text-transition-container'] {
+  visibility: visible !important;
+}
 html.pf:not(.pf-reveal) article.pf-hidden {
   display: none !important;
 }
@@ -171,6 +188,10 @@ html.pf article[data-pf-next] [data-anchor-to-hovered-child] {
 html.pf.pf-nometrics article [role='group'] .x-animated-count-visual {
   display: none !important;
 }
+/* Erste Aktion der Leiste ist die Antwort-Zahl; sie bleibt sichtbar. */
+html.pf.pf-nometrics article [role='group'] > :first-child .x-animated-count-visual {
+  display: inline !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html.pf * {
@@ -231,6 +252,10 @@ html:not(.pf) .pf-tr {
   html.pf header[role='banner'] {
     opacity: 1;
     min-width: 72px;
+    pointer-events: auto;
+  }
+  html.pf header[role='banner']::before {
+    display: none;
   }
   html.pf.pf-dim article {
     opacity: 0.8;
@@ -246,6 +271,7 @@ html:not(.pf) .pf-tr {
   html.pf header[role='banner'] {
     min-width: 56px;
     opacity: 1;
+    pointer-events: auto;
   } /* keep nav usable, compact */
 }
 

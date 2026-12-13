@@ -8,6 +8,7 @@ const scripts = async (page) => {
     'defaults.js',
     'parser.js',
     'common.js',
+    'worker-core.js',
     'worker-bridge.js',
     'translation.js',
     'filters.js',

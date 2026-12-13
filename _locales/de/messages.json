@@ -113,7 +113,7 @@
     "message": "Zahlen"
   },
   "hideMetricsDesc": {
-    "message": "Likes, Reposts und Aufrufe"
+    "message": "Likes, Reposts und Aufrufe; Antworten bleiben sichtbar"
   },
   "hideAds": {
     "message": "Werbung"
@@ -242,7 +242,7 @@
     "message": "Standard:"
   },
   "aboutRelease": {
-    "message": "Version 1.0.0: Erster öffentlicher Release."
+    "message": "Version 1.0.1: Fehlerbehebungen, stabilere Navigation und sichtbare Antwort-Zahl."
   },
   "previewLabel": {
     "message": "LESEVORSCHAU"

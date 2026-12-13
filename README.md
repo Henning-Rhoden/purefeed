@@ -4,7 +4,7 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.0.0** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.0.1** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
 
 [English documentation](README.en.md) · [Installation](#installation) · [Datenschutz](#datenschutz) · [Lizenz](#lizenz)
 
@@ -19,37 +19,16 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 Die Oberfläche folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
-## Version 1.0.0
+## Version 1.0.1
 
-Der erste öffentliche Release bündelt die ruhige Magazinspalte, den Zen-Button mit Grün/Rot-Zustand, Glas-Pillen, Artikelansicht, Vorlesen, Übersetzung, Filter und Ausnahmen. Popup und Optionsseite sind gleich breit und zentriert. Details stehen im [`CHANGELOG.md`](CHANGELOG.md).
+Fehlerbehebungen und kleinere Verbesserungen. Die vollständige Liste steht im [`CHANGELOG.md`](CHANGELOG.md).
 
-## Änderungen in 0.15.4
-
-Popup und Optionsseite sind jetzt beide **420 px** breit. Der Inhalt bleibt mit 20 px Rand zentriert; die Optionsseite steht im Browserfenster mittig. Das Popup-Fenster selbst setzt Chrome unter das Erweiterungssymbol.
-
-## Änderungen in 0.15.3
-
-Der Zen-Button zeigt seinen Zustand jetzt mit Farbe: **grün** bei aktivem Zen, **rot** bei aus. Form, Glas-Effekt und Position bleiben gleich. Der Zustand steht weiterhin in `aria-pressed`.
-
-## Änderungen in 0.15.2
-
-„Vorlesen“ und „Als Artikel lesen“ sitzen jetzt oberhalb von X' Chat- und Grok-Buttons. „Zen“ bleibt direkt darunter. So sind alle drei Bedienelemente sichtbar. Der Glas-Pillen-Stil bleibt unverändert.
-
-## Änderungen in 0.15.1
-
-Die Bedienelemente auf der Seite nutzen einen Glas-Look mit vollständig runden Pillen. Eine feine Linie, ein weicher Schatten und ein leichter Weichzeichner heben sie vom Inhalt ab. Zen zeigt den aktiven Zustand in der Akzentfarbe. Auch die Buttons im Artikel nutzen dieselbe Form. Positionen und Verhalten bleiben gleich.
-
-## Änderungen in 0.15.0
-
-Ein sichtbarer „Zen“-Button unten rechts schaltet den Zen-Modus ein und aus. Er bleibt auch bei ausgeschaltetem Zen sichtbar; die übrigen Bedienelemente erscheinen erst mit aktivem Zen. Der Button zeigt seinen Zustand über `aria-pressed`, hat den Tooltip „Alt+Z“ und nutzt denselben Speicher wie Popup und Tastenkürzel. Der Shortcut bleibt verfügbar.
-
-## Änderungen in 0.14.1
-
-PureFeed unterstützt die aktuelle X-Oberfläche ohne `data-testid`-Attribute. Die Lesespalte wird zentriert, Navigation und rechte Spalte werden ausgeblendet, und Beitragstexte nutzen die gewählte Schrift. Auch von X automatisch übersetzte Beiträge ohne `lang`-Attribut werden erkannt. Threads werden über die neue Listenstruktur verbunden, Avatare und Aktionsleisten eigener Beiträge ausgeblendet und Zahlen in der Aktionsleiste versteckt. Der Start im „Folge ich“-Feed wird wiederholt, bis die Auswahl hält.
-
-## Änderungen in 0.14.0
-
-Der Inhaltsteil ist jetzt in klare Module geteilt: gemeinsame Helfer, Worker-Anbindung, Übersetzung, Filter, Oberfläche und Artikelansicht. Scans pausieren in Hintergrund-Tabs und laufen beim Zurückkehren weiter. Jeder Beitrag wird pro Scan nur einmal gelesen. Das Wortzählen ist schneller, der Übersetzer-Cache wird bei Seitenwechsel geleert und die Sprachausgabe nutzt nur gültige Sprachcodes. Die Filter-Helfer sind zentralisiert und mit Unit-Tests abgedeckt. ESLint und Prettier gehören jetzt zum Projekt.
+- Die unsichtbare Navigation nimmt keine Klicks mehr an. Nur eine 16 px breite Kante am linken Rand blendet sie ein.
+- Die Zahl der Antworten bleibt sichtbar, auch wenn die übrigen Zahlen ausgeblendet sind.
+- Der Markdown-Export escaped nur noch, was nötig ist. Wörter wie „well-known“ bleiben lesbar.
+- Der Parser liest unveränderte Beiträge nicht mehr bei jedem Scan neu.
+- Sortieren, Wortzählen und Sprach-Chunks liegen in einer gemeinsamen Datei (`worker-core.js`).
+- Kontrast-Minimum auf 70 % angehoben; Lint und Format laufen jetzt auch in der CI.
 
 ## Funktionen seit 0.13.0
 
@@ -95,15 +74,19 @@ Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und
 
 - Die Thread- und Anzeigenerkennung beruht auf der sichtbaren Seitenstruktur und Heuristiken. Beiträge können fehlen oder falsch zugeordnet werden; Änderungen an X können Funktionen beeinträchtigen.
 - Artikelansicht, Lesezeit und Vorlesen berücksichtigen nur bereits geladene Beiträge. Die Artikelansicht weist auf die mögliche Unvollständigkeit ausdrücklich hin.
+- Vorlesen und Artikelansicht erscheinen nur in Beitrags-Threads (`/name/status/…`), nicht im normalen Feed. Dort zählen sie die geladenen Beiträge dieses Threads.
+- Die Oberfläche gibt es auf Deutsch und Englisch. Andere Browsersprachen sehen die deutsche Oberfläche.
+- Der niedrigste Kontrastwert ist 70 %. Darunter leidet die Lesbarkeit; der Wert ist bewusst begrenzt.
+- Bei ausgeblendeten Zahlen bleibt die Zahl der Antworten sichtbar.
 - Der Start im „Folge ich“-Feed wird pro Seitenlebensdauer einmal versucht; eine spätere bewusste Auswahl wird nicht bei jedem Scan überschrieben.
 - Lesezeit ist eine grobe Wortzählung und kann für unterschiedliche Sprachen und Textformen ungenau sein.
 - Scans pausieren in Hintergrund-Tabs und laufen beim Zurückkehren weiter. Das senkt die Last, ersetzt aber keinen Live-Test auf X.
-- Die Übersetzung in die gewählte Zielsprache benötigt eine kompatible Chrome-Version, die verfügbare Translator-API und ein unterstütztes Sprachpaar.
+- Die Übersetzung in die gewählte Zielsprache benötigt eine kompatible Chrome-Version (Translator-API, derzeit etwa ab Chrome 138), ein geladenes Sprachpaket und ein unterstütztes Sprachpaar.
 - Die automatisierten Tests verwenden ein Mock-X. Ein angemeldeter Test auf dem aktuellen Live-X ist damit nicht ersetzt.
 
 ## Für Mitwirkende
 
-Voraussetzungen: Node.js 20 oder neuer, npm und Python 3.
+Voraussetzungen: Node.js 20 oder neuer, npm und Python 3. Für `npm run icons` zusätzlich Pillow (`pip install pillow`).
 
 ```bash
 npm ci

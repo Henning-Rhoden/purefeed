@@ -195,7 +195,6 @@ class PfChrome {
     read.setAttribute('data-pf-action', 'speech');
     open = Object.assign(document.createElement('button'), { id: 'pf-open', hidden: true, type: 'button' });
     open.setAttribute('data-pf-action', 'open-article');
-    open.textContent = '';
     reader = Object.assign(document.createElement('dialog'), { id: 'pf-reader' });
     count_ = Object.assign(document.createElement('button'), { id: 'pf-count', hidden: true, type: 'button' });
     count_.setAttribute('data-pf-action', 'toggle-filtered');
@@ -230,7 +229,6 @@ class PfChrome {
 
   /** Public API used by apply() */
   setActive(on) {
-    this.element.removeAttribute('data-off');
     this.element.toggleAttribute('data-zen-off', !on);
     this._syncZen(on);
     if (!on) {

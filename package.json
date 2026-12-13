@@ -1,6 +1,6 @@
 {
   "name": "purefeed",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Calm magazine reading view for X (Chrome extension)",
   "license": "GPL-3.0-only",

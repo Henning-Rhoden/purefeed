@@ -49,6 +49,7 @@ test('target changes invalidate an in-flight translation and use the new languag
     'defaults.js',
     'parser.js',
     'common.js',
+    'worker-core.js',
     'worker-bridge.js',
     'translation.js',
     'filters.js',

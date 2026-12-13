@@ -19,6 +19,8 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$VERSION"
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run format:check
+      - run: npm run lint
       - run: npm run test:all
         env:
           CI: 'true'

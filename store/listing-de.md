@@ -69,5 +69,6 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.0.0: Erster öffentlicher Release mit Magazinspalte, Zen-Modus, Glas-Pillen, Artikelansicht,
-Vorlesen, Übersetzung, Filtern und Ausnahmen. Popup und Optionsseite sind 420 px breit und zentriert.
+Version 1.0.1: Fehlerbehebungen und kleinere Verbesserungen. Die Magazinspalte, der Zen-Modus, die
+Glas-Pillen, die Artikelansicht, das Vorlesen, die Übersetzung, die Filter und die Ausnahmen bleiben.
+Neu: Die Navigation nimmt keine Klicks mehr an, die Zahl der Antworten bleibt sichtbar.
