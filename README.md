@@ -6,6 +6,11 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 **Version 1.1.7** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
 
+> ### ⬇ [PureFeed herunterladen](https://github.com/rhodenhenning-commits/purefeed/releases/latest) · [Installation](#installation)
+>
+> Noch nicht im Chrome Web Store. ZIP entpacken, `chrome://extensions` öffnen,
+> den Entwicklermodus einschalten und den Ordner mit `manifest.json` laden.
+
 [English documentation](README.en.md) · [Installation](#installation) · [Datenschutz](#datenschutz) · [Lizenz](#lizenz)
 
 ---
