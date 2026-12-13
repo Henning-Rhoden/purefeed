@@ -1,6 +1,8 @@
 # Änderungen
 
-## 1.1.5
+## 1.1.6
+
+- In „Weiß“ waren Trennlinien und Knöpfe zu schwach: Die Linie hatte nur 16 % Deckkraft, die Knopf-Fläche war fast weiß auf fast weiß. Jetzt 30 % Deckkraft und eine leicht graue Knopf-Fläche (`#f2f2ec`).
 
 - Sepia ist dunkler (`#cdb99a`). Der Unterschied zu Weiß ist jetzt deutlich; Text bleibt `#7a5332`.
 - Beiträge haben wieder eine Trennlinie. Die Lesespalte hat einen Rand links und rechts, die Kopfzeile eine Linie darunter. Die Farbe kommt aus dem Thema.

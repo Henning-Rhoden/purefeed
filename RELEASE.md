@@ -1,12 +1,12 @@
-# PureFeed 1.1.5 – Release-Anleitung
+# PureFeed 1.1.6 – Release-Anleitung
 
 **Stand:** 13. Dezember 2026  
 **Status:** vorbereitet, nicht veröffentlicht.
 
 ## Feste Angaben
 
-- Version: **1.1.5**
-- Git-Tag: **v1.1.5**
+- Version: **1.1.6**
+- Git-Tag: **v1.1.6**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch, Englisch**
 - Sichtbarkeit: **Öffentlich**
@@ -17,7 +17,7 @@
 
 ## Dateien
 
-- `dist/purefeed-1.1.5-extension.zip` – Store- und GitHub-ZIP
+- `dist/purefeed-1.1.6-extension.zip` – Store- und GitHub-ZIP
 - `dist/SHA256SUMS` – Prüfsumme
 - `store/screenshots/01-lesen.png` bis `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
@@ -56,14 +56,14 @@ npm run pack
 Das ZIP liegt unter `dist/`. Prüfsumme erzeugen:
 
 ```bash
-sha256sum dist/purefeed-1.1.5-extension.zip > dist/SHA256SUMS
+sha256sum dist/purefeed-1.1.6-extension.zip > dist/SHA256SUMS
 cat dist/SHA256SUMS
 ```
 
 ZIP-Inhalt prüfen:
 
 ```bash
-unzip -l dist/purefeed-1.1.5-extension.zip
+unzip -l dist/purefeed-1.1.6-extension.zip
 ```
 
 Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Dateien enthalten sein.
@@ -73,7 +73,7 @@ Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Date
 ```bash
 rm -rf /tmp/purefeed-release
 mkdir -p /tmp/purefeed-release
-unzip -q dist/purefeed-1.1.5-extension.zip -d /tmp/purefeed-release
+unzip -q dist/purefeed-1.1.6-extension.zip -d /tmp/purefeed-release
 PF_EXTENSION_DIR=/tmp/purefeed-release npx playwright test tests/e2e/extension.spec.js tests/e2e/regressions.spec.js
 ```
 
@@ -127,7 +127,7 @@ Die Seite muss ohne Login erreichbar sein. Diese URL in die Store-Texte und in `
 ## 6. Chrome Web Store
 
 1. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) anmelden.
-2. Neues Element anlegen und `dist/purefeed-1.1.5-extension.zip` hochladen.
+2. Neues Element anlegen und `dist/purefeed-1.1.6-extension.zip` hochladen.
 3. Store-Listing aus `store/listing-de.md` und `store/listing-en.md` eintragen.
 4. Screenshots aus `store/screenshots/` in dieser Reihenfolge hochladen.
 5. Berechtigungen mit `store/permissions.md` begründen.

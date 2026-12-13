@@ -1,6 +1,6 @@
 # PureFeed – Wartung
 
-## Architektur 1.1.5
+## Architektur 1.1.6
 
 - `defaults.js` → `parser.js` → `common.js` → `worker-core.js` → `worker-bridge.js` → `translation.js` → `filters.js` → `ui.js` → `reader.js` → `content.js` laufen als klassische Content Scripts in derselben isolierten Welt auf X.
 - `parser.js` zentralisiert Selektoren und liefert normalisierte Posts. Die Erkennung ist heuristisch und kein Ersatz für eine Thread-API. Descriptoren werden pro Artikel in einer `WeakMap` gecacht; `invalidate(target)` löscht einen Artikel, `invalidateAll()` erhöht die Generation. `content.js` ruft die Invalidierung aus dem MutationObserver und bei Pfadwechsel auf, sodass unveränderte Beiträge nicht neu gelesen werden. Die Anzeige-Erkennung liegt am Descriptor (`ad`). Die aktuelle X-Oberfläche hat fast keine `data-testid`-Attribute: Texte liegen in `div[lang][dir]` oder `div[dir][class*="whitespace-pre-wrap"]`, Avatare in `[data-post-avatar]`, Beiträge in `article` innerhalb von `li`, die rechte Spalte ist `aside` und die linke Navigation `nav[aria-label="Primär"]`.
@@ -19,7 +19,7 @@
 
 ## Release
 
-Der aktuelle Release ist **1.1.5** mit Tag `v1.1.5`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Datenschutzseite unter `docs/privacy.html`. Das Store-ZIP wird mit `npm run pack` gebaut und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
+Der aktuelle Release ist **1.1.6** mit Tag `v1.1.6`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Datenschutzseite unter `docs/privacy.html`. Das Store-ZIP wird mit `npm run pack` gebaut und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
 
 ## Tests und Build
 

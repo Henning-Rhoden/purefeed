@@ -1,4 +1,4 @@
-# Was ist neu? – 1.1.5
+# Was ist neu? – 1.1.6
 
 Fehlerbehebungen und ein neuer Standard.
 
@@ -6,7 +6,7 @@ Fehlerbehebungen und ein neuer Standard.
 - **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten.
 - **Kontrast:** Der Regler wirkt jetzt in jedem Thema.
 - **Sepia und Kontrast deutlicher:** Sepia ist dunkler (`#cdb99a`, Text `#7a5332`); der Kontrastregler reicht von 20 % bis 100 %.
-- **Rahmen und Knöpfe:** Beiträge haben Trennlinien, die Spalte einen Rand. Die Knöpfe haben eine feste Fläche mit Rand und Schatten.
+- **Rahmen und Knöpfe:** Beiträge haben Trennlinien, die Spalte einen Rand. Die Knöpfe haben eine feste Fläche mit Rand und Schatten, auch in „Weiß“ sichtbar.
 - **Robuster:** Die Farben werden direkt gesetzt, damit kein anderes Stylesheet sie überschreibt. Fehlgeschlagenes Speichern wird einmal wiederholt.
 - **Reposts und Anzeigen:** Die Beschriftungen werden auch erkannt, wenn X sie in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
 
