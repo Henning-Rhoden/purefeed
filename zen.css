@@ -280,6 +280,12 @@ html.pf article.pf-ad {
   display: none !important;
 }
 
+/* Reposts und Vorschläge auf Wunsch ausblenden. */
+html.pf.pf-hide-reposts article[data-pf-social='repost'],
+html.pf.pf-hide-suggest article[data-pf-social='suggest'] {
+  display: none !important;
+}
+
 /* Keep keyboard focus visible and avoid transparent interactive navigation. */
 html.pf header[role='banner']:focus-within {
   opacity: 1;

@@ -4,7 +4,7 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.0.1** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.1.0** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
 
 [English documentation](README.en.md) · [Installation](#installation) · [Datenschutz](#datenschutz) · [Lizenz](#lizenz)
 
@@ -19,16 +19,13 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 Standardmäßig ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
-## Version 1.0.1
+## Version 1.1.0
 
-Fehlerbehebungen und kleinere Verbesserungen. Die vollständige Liste steht im [`CHANGELOG.md`](CHANGELOG.md).
+- **Einstellungen sichern und laden:** Unter „Filter → Sicherung“ speichert PureFeed alle Einstellungen als JSON-Datei und lädt sie wieder. Unbekannte Werte werden ignoriert, Zahlen auf den gültigen Bereich begrenzt.
+- **Artikel und Vorlesen im Feed:** Beide Schaltflächen erscheinen jetzt auch im normalen Feed. Gelesen wird in Anzeigereihenfolge; es zählen nur die bereits geladenen Beiträge.
+- **Reposts und Vorschläge ausblenden:** Zwei neue Schalter im Filter entfernen erneut geteilte Beiträge und Empfehlungen aus dem Feed.
 
-- Die unsichtbare Navigation nimmt keine Klicks mehr an. Nur eine 16 px breite Kante am linken Rand blendet sie ein.
-- Die Zahl der Antworten bleibt sichtbar, auch wenn die übrigen Zahlen ausgeblendet sind.
-- Der Markdown-Export escaped nur noch, was nötig ist. Wörter wie „well-known“ bleiben lesbar.
-- Der Parser liest unveränderte Beiträge nicht mehr bei jedem Scan neu.
-- Sortieren, Wortzählen und Sprach-Chunks liegen in einer gemeinsamen Datei (`worker-core.js`).
-- Kontrast-Minimum auf 70 % angehoben; Lint und Format laufen jetzt auch in der CI.
+Die Korrekturen aus 1.0.1 stehen im [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Funktionen seit 0.13.0
 
@@ -74,7 +71,9 @@ Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und
 
 - Die Thread- und Anzeigenerkennung beruht auf der sichtbaren Seitenstruktur und Heuristiken. Beiträge können fehlen oder falsch zugeordnet werden; Änderungen an X können Funktionen beeinträchtigen.
 - Artikelansicht, Lesezeit und Vorlesen berücksichtigen nur bereits geladene Beiträge. Die Artikelansicht weist auf die mögliche Unvollständigkeit ausdrücklich hin.
-- Vorlesen und Artikelansicht erscheinen nur in Beitrags-Threads (`/name/status/…`), nicht im normalen Feed. Dort zählen sie die geladenen Beiträge dieses Threads.
+- Vorlesen und Artikelansicht nutzen nur bereits geladene Beiträge: in einem Thread dessen Beiträge, im Feed die geladene Timeline. Neue Beiträge erscheinen erst beim nächsten Öffnen.
+- Die Sicherungsdatei enthält alle Einstellungen im Klartext, auch Wortfilter und Ausnahmen. Sie gehört nicht in fremde Hände.
+- Reposts und Vorschläge werden an ihrer kurzen Beschriftung erkannt. Andere Oberflächensprachen als Deutsch und Englisch werden nicht erkannt.
 - Die Oberfläche gibt es auf Deutsch und Englisch. Andere Browsersprachen sehen die deutsche Oberfläche.
 - Der niedrigste Kontrastwert ist 70 %. Darunter leidet die Lesbarkeit; der Wert ist bewusst begrenzt.
 - Zahlen sind standardmäßig sichtbar. Die Option „Zahlen“ blendet Likes, Reposts und Aufrufe aus; die Zahl der Antworten bleibt sichtbar.

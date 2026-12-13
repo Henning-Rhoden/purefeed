@@ -9,6 +9,8 @@ const DEFAULTS = {
   contrast: 92,
   dim: false,
   nometrics: false,
+  reposts: true,
+  suggest: true,
   following: true,
   thread: true,
   translate: true,

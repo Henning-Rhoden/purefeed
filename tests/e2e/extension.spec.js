@@ -27,7 +27,7 @@ test('real unpacked extension initializes, filters, persists and survives column
     await expect(popup.locator('#about')).toBeVisible();
     await expect(popup.locator('#about')).toContainText('Henning Rhoden (Henne)');
     await expect(popup.locator('#about')).toContainText('GPLv3');
-    await expect(popup.locator('#about .about-features li')).toHaveCount(9);
+    await expect(popup.locator('#about .about-features li')).toHaveCount(12);
     await popup.locator('#about form button').click();
     await expect(popup.locator('#about')).not.toBeVisible();
     await popup.evaluate(async () =>

@@ -242,7 +242,7 @@
     "message": "Standard:"
   },
   "aboutRelease": {
-    "message": "Version 1.0.1: Fehlerbehebungen, stabilere Navigation und sichtbare Antwort-Zahl."
+    "message": "Version 1.1.0: Einstellungen sichern, Artikel und Vorlesen im Feed, Reposts und Vorschläge ausblenden."
   },
   "previewLabel": {
     "message": "LESEVORSCHAU"
@@ -288,5 +288,56 @@
   },
   "contentStorageError": {
     "message": "PureFeed konnte die Einstellungen nicht laden und bleibt ausgeschaltet. Bitte Chrome-Speicher prüfen und die Seite neu laden."
+  },
+  "feedArticle": {
+    "message": "Feed-Artikel"
+  },
+  "feedNotice": {
+    "message": "Nur bereits geladene Beiträge des Feeds. Neue Beiträge erscheinen beim nächsten Öffnen."
+  },
+  "hideReposts": {
+    "message": "Reposts"
+  },
+  "hideRepostsDesc": {
+    "message": "Erneut geteilte Beiträge"
+  },
+  "hideSuggestions": {
+    "message": "Vorschläge"
+  },
+  "hideSuggestionsDesc": {
+    "message": "Empfehlungen im Feed"
+  },
+  "backupTitle": {
+    "message": "Sicherung"
+  },
+  "exportSettings": {
+    "message": "Sichern"
+  },
+  "importSettings": {
+    "message": "Laden"
+  },
+  "backupHint": {
+    "message": "Alle Einstellungen als JSON-Datei sichern und laden."
+  },
+  "backupExported": {
+    "message": "Datei gespeichert."
+  },
+  "backupImported": {
+    "message": "Einstellungen geladen."
+  },
+  "backupPartial": {
+    "message": "Geladen. $1 Werte wurden ignoriert."
+  },
+  "backupFailed": {
+    "message": "Datei nicht gültig. Es wurde nichts geändert."
+  },
+  "feature10": {
+    "message": "Reposts und Vorschläge ausblenden"
+  },
+  "feature11": {
+    "message": "Einstellungen sichern und laden"
+  },
+  "feature12": {
+    "message": "Vorlesen und Artikel auch im Feed"
   }
 }

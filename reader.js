@@ -3,6 +3,28 @@
 /* exported openArticle, saveArticle, toggleSpeech */
 let articleSnapshot = null;
 
+/** Posts for the reader: the viewed thread or the loaded feed, in display order. */
+function getAllPosts() {
+  if (/\/status\//.test(path)) {
+    const handle = path.split('/')[1] || '';
+    const posts = pfWorker.sync
+      .sortIds([...thread.keys()])
+      .map((id) => {
+        const entry = thread.get(id);
+        return entry ? { id, ...entry, imgs: [...entry.imgs], imgAlts: [...(entry.imgAlts || [])] } : null;
+      })
+      .filter(Boolean);
+    return { kind: 'thread', handle, posts };
+  }
+  const posts = [...feed.entries()].map(([id, entry]) => ({
+    id,
+    ...entry,
+    imgs: [...entry.imgs],
+    imgAlts: [...(entry.imgAlts || [])]
+  }));
+  return { kind: 'feed', handle: '', posts };
+}
+
 const say = Object.assign(document.createElement('button'), { type: 'button' });
 say.setAttribute('data-pf-action', 'speech');
 
@@ -14,21 +36,14 @@ function openArticle() {
   save.setAttribute('data-pf-action', 'save-article');
   const actions = make('div', { className: 'pf-actions' });
   const article = make('article', {});
-  const handle = path.split('/')[1] || '';
-  const posts = pfWorker.sync
-    .sortIds([...thread.keys()])
-    .map((id) => {
-      const entry = thread.get(id);
-      if (!entry) return null;
-      return { id, ...entry, imgs: [...entry.imgs], imgAlts: [...(entry.imgAlts || [])] };
-    })
-    .filter(Boolean);
-  articleSnapshot = { handle, path, posts };
+  const { kind, handle, posts } = getAllPosts();
+  const title = kind === 'feed' ? t('feedArticle') : t('threadOf', [handle]);
+  articleSnapshot = { kind, handle, path, posts };
   article.setAttribute('role', 'document');
   article.append(
-    make('h1', { textContent: t('threadOf', [handle]) }),
+    make('h1', { textContent: title }),
     make('small', { textContent: read.textContent.split(' · ')[0] }),
-    make('p', { className: 'pf-note', textContent: t('threadNotice') })
+    make('p', { className: 'pf-note', textContent: kind === 'feed' ? t('feedNotice') : t('threadNotice') })
   );
   for (const post of posts) {
     if (post.text) article.append(make('p', { textContent: post.text, lang: post.lang }));
@@ -37,7 +52,7 @@ function openArticle() {
   syncSay();
   say.hidden = !wordCount;
   actions.append(close, save, say);
-  reader.setAttribute('aria-label', t('threadOf', [handle]));
+  reader.setAttribute('aria-label', title);
   reader.replaceChildren(line, actions, article);
   reader.showModal();
   reader.scrollTop = 0;
@@ -47,11 +62,12 @@ function openArticle() {
 // not embedded files; external image servers may be contacted when opened.
 function saveArticle() {
   if (!articleSnapshot || !reader.open) return;
-  const { handle, posts, path: sourcePath } = articleSnapshot;
+  const { kind, handle, posts, path: sourcePath } = articleSnapshot;
+  const title = kind === 'feed' ? t('feedArticle') : t('threadOf', [handle]);
   const lines = [
-    `# ${escapeMarkdown(t('threadOf', [handle]))}`,
+    `# ${escapeMarkdown(title)}`,
     '',
-    `> ${escapeMarkdown(t('threadNotice'))}`,
+    `> ${escapeMarkdown(kind === 'feed' ? t('feedNotice') : t('threadNotice'))}`,
     '',
     `${escapeMarkdown(t('exportSource'))}: https://x.com${sourcePath}`,
     ''
@@ -75,7 +91,7 @@ function saveArticle() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `purefeed-${handle.replace(/[^a-z0-9_-]/gi, '') || 'thread'}-${sourcePath.split('/').pop()}.md`;
+  a.download = `purefeed-${kind === 'feed' ? 'feed' : handle.replace(/[^a-z0-9_-]/gi, '') || 'thread'}-${sourcePath.split('/').pop() || 'notes'}.md`;
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
@@ -119,9 +135,9 @@ function toggleSpeech() {
   const entries =
     reader.open && articleSnapshot
       ? articleSnapshot.posts.filter((post) => post.text).map(({ id, text, lang }) => ({ id, text, lang }))
-      : [...thread]
-          .filter(([id, value]) => id != null && value.text)
-          .map(([id, value]) => ({ id, text: value.text, lang: value.lang }));
+      : getAllPosts()
+          .posts.filter((post) => post.text)
+          .map(({ id, text, lang }) => ({ id, text, lang }));
   if (!entries.length) return;
   const generation = ++speechGeneration;
   speechActive = true;

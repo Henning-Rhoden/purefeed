@@ -11,7 +11,7 @@ out = root / 'dist' / ('purefeed-' + version + '-extension.zip')
 files = ['manifest.json', 'defaults.js', 'parser.js', 'common.js', 'worker-core.js',
          'worker-bridge.js', 'translation.js', 'filters.js', 'ui.js', 'reader.js', 'content.js',
          'background.js', 'thread-worker.js', 'zen.css', 'popup.html', 'popup.css',
-         'popup.js', 'options.html', 'options.css', 'i18n.js', 'LICENSE.md']
+         'popup.js', 'settings.js', 'options.html', 'options.css', 'i18n.js', 'LICENSE.md']
 for folder in ['_locales', 'icons']:
     files.extend(str(p.relative_to(root)) for p in (root / folder).rglob('*') if p.is_file())
 # Fail early if a manifest reference would be absent from the packaged runtime.

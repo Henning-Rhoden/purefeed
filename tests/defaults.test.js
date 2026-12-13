@@ -9,7 +9,16 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { root, read, readJson, loadDefaults, loadWorkerLogic, loadFiltersLogic, loadCommonLogic } = require('./helpers');
+const {
+  root,
+  read,
+  readJson,
+  loadDefaults,
+  loadWorkerLogic,
+  loadFiltersLogic,
+  loadCommonLogic,
+  loadSettingsLogic
+} = require('./helpers');
 
 let failed = 0;
 function test(name, fn) {
@@ -34,7 +43,7 @@ test('defaults shape', () => {
   assert.ok(d.size >= 15 && d.size <= 24);
   assert.ok(d.width >= 560 && d.width <= 860);
   assert.ok(d.contrast >= 65 && d.contrast <= 100);
-  for (const k of ['dim', 'nometrics', 'following', 'thread', 'translate', 'auto', 'ads']) {
+  for (const k of ['dim', 'nometrics', 'reposts', 'suggest', 'following', 'thread', 'translate', 'auto', 'ads']) {
     assert.strictEqual(typeof d[k], 'boolean', k);
   }
   assert.strictEqual(typeof d.keywords, 'string');
@@ -309,6 +318,34 @@ test('filters split exceptions into accounts and terms', () => {
   assert.ok(set.accounts.has('bob'));
   assert.ok(set.terms.test('health'));
   assert.ok(!set.terms.test('healthy'));
+});
+
+test('settings import keeps only valid values', () => {
+  const { sanitize, parse, serialize } = loadSettingsLogic();
+  const defaults = loadDefaults();
+  const { values, rejected } = sanitize(
+    {
+      theme: 'night',
+      size: 200,
+      contrast: 10,
+      targetLang: 'xx',
+      keywords: 'a'.repeat(2500),
+      dim: 'yes',
+      evil: true
+    },
+    defaults
+  );
+  assert.strictEqual(values.theme, 'night');
+  assert.strictEqual(values.size, 24);
+  assert.strictEqual(values.contrast, 70);
+  assert.strictEqual(values.keywords.length, 2000);
+  assert.deepStrictEqual([...rejected].sort(), ['dim', 'evil', 'targetLang']);
+  assert.strictEqual(values.evil, undefined);
+  assert.throws(() => parse('not json', defaults));
+  assert.throws(() => sanitize([], defaults));
+  const roundTrip = parse(serialize({ ...defaults }), defaults);
+  assert.deepStrictEqual([...roundTrip.rejected], []);
+  assert.strictEqual(roundTrip.values.theme, 'night');
 });
 
 test('escapeMarkdown keeps readable text and escapes structure', () => {

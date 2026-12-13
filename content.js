@@ -7,6 +7,8 @@ let s = { ...DEFAULTS },
   queued = false,
   raf = 0;
 const thread = new Map(); // Tweet-ID -> Text (X entfernt Tweets beim Scrollen aus dem DOM)
+const feed = new Map(); // ID -> Beitrag der geladenen Timeline, in DOM-Reihenfolge
+const MAX_FEED = 200; // Speichergrenze für den Feed-Modus
 const root = document.documentElement;
 const hidden = new Set(); // IDs der gefilterten Posts dieser Seite
 let end = 0; // Dokumentposition, an der der Thread endet
@@ -20,6 +22,8 @@ function apply() {
   root.classList.toggle('pf', s.on);
   root.classList.toggle('pf-dim', s.dim);
   root.classList.toggle('pf-nometrics', s.nometrics);
+  root.classList.toggle('pf-hide-reposts', s.reposts);
+  root.classList.toggle('pf-hide-suggest', s.suggest);
   root.dataset.pfTheme = s.theme;
   root.style.setProperty('--pf-font', FONTS[s.font]);
   root.style.setProperty('--pf-size', s.size + 'px');
@@ -59,10 +63,10 @@ function scheduleScan(immediate = false) {
   raf = requestAnimationFrame(run);
 }
 
-function updateReadLabel(status) {
+function updateReadLabel(source) {
   const count = wordCount;
-  read.hidden = !status || !count;
-  open.hidden = !status || !thread.size;
+  read.hidden = !source.size || !count;
+  open.hidden = !source.size;
   open.textContent = t('readAsArticle');
   const label = count < 150 ? t('readAloud') : t('readingTime', [String(Math.max(1, Math.round(count / 220)))]);
   if (!speechActive && !speechSynthesis.speaking && !speechSynthesis.pending) {
@@ -108,6 +112,7 @@ function scan() {
   if (page !== path) {
     path = page;
     thread.clear();
+    feed.clear();
     clearTranslators();
     self.PF_PARSER?.invalidateAll?.();
     pfWorker.invalidateWordCount();
@@ -169,7 +174,14 @@ function scan() {
 
     const mine = !!statusUser && author === statusUser;
     const isAd = self.PF_PARSER ? self.PF_PARSER.isAd(post) : legacyIsAd(a);
+    const social = post.social || '';
+    if (a.dataset.pfSocial !== social) {
+      if (social) a.dataset.pfSocial = social;
+      else delete a.dataset.pfSocial;
+    }
     const blockedAd = s.ads && isAd;
+    const blockedSocial = (s.reposts && social === 'repost') || (s.suggest && social === 'suggest');
+    const blocked = blockedAd || blockedSocial;
     const prev = previousArticle(a);
     if (mine && !opened && prev && !prev.pfOwn && id != null) aside.add(id);
     const own = (a.pfOwn = mine && !aside.has(id));
@@ -184,21 +196,29 @@ function scan() {
 
     a.toggleAttribute('data-pf-own', own && s.thread);
 
-    if (shouldHide || blockedAd) {
+    // Two collections: the thread of a status page and the loaded feed posts.
+    const inThread = !!status && own;
+    const inFeed = !status;
+    if (shouldHide || blocked) {
       if (id != null) {
-        if (shouldHide && !blockedAd) hidden.add(id);
-        if (thread.has(id)) {
+        if (shouldHide && !blocked) hidden.add(id);
+        if (inThread && thread.has(id)) {
           thread.delete(id);
           threadMutated = true;
         }
+        if (inFeed && feed.has(id)) {
+          feed.delete(id);
+          threadMutated = true;
+        }
       }
-    } else if (own && id != null) {
+    } else if (id != null && (inThread || inFeed)) {
       const imgs = post.imgs?.length
         ? post.imgs
         : [...a.querySelectorAll('[data-testid="tweetPhoto"] img')].map((i) => i.src);
       const imgAlts = post.imgAlts || [...a.querySelectorAll('[data-testid="tweetPhoto"] img')].map((i) => i.alt || '');
       if (text || imgs.length) {
-        const prevEntry = thread.get(id);
+        const target = inThread ? thread : feed;
+        const prevEntry = target.get(id);
         const lang = post.lang || el?.lang || '';
         if (
           !prevEntry ||
@@ -208,9 +228,10 @@ function scan() {
           !sameList(prevEntry.imgAlts, imgAlts) ||
           prevEntry.isAd !== isAd
         ) {
-          thread.set(id, { text, lang, imgs, imgAlts, isAd });
+          target.set(id, { text, lang, imgs, imgAlts, isAd });
           threadMutated = true;
         }
+        if (inFeed && feed.size > MAX_FEED) feed.delete(feed.keys().next().value);
       }
     }
 
@@ -246,10 +267,13 @@ function scan() {
     }
   }
 
+  // The reader and the read-aloud button use the thread of a status page or
+  // the loaded posts of the current feed.
+  const source = status ? thread : feed;
   if (threadMutated) wordCountDirty = true;
   if (wordCountDirty) {
     wordCountDirty = false;
-    const texts = [...thread.values()].map((v) => v.text);
+    const texts = [...source.values()].map((v) => v.text);
     if (texts.length < pfWorker.THRESHOLD) {
       pfWorker.invalidateWordCount();
       wordCount = pfWorker.sync.wordCount(texts);
@@ -260,13 +284,13 @@ function scan() {
           // only the latest request may update the UI
           if (gen !== pfWorker.currentWcGen()) return;
           wordCount = n;
-          updateReadLabel(status);
+          updateReadLabel(source);
         })
         .catch(() => {});
     }
   }
 
-  updateReadLabel(status);
+  updateReadLabel(source);
 
   count_.hidden = !hidden.size;
   const action = root.classList.contains('pf-reveal') ? t('hideFiltered') : t('show');

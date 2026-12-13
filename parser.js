@@ -156,6 +156,7 @@ const PF_PARSER = (() => {
     // Language
     const lang = mainTextEl?.lang || mainTextEl?.getAttribute('lang') || '';
 
+    const labels = labelInfo(node);
     const descriptor = {
       node,
       id,
@@ -168,22 +169,43 @@ const PF_PARSER = (() => {
       textEls,
       texts,
       translated: hasXTranslation(node),
-      ad: undefined,
+      ad: labels.ad,
+      social: labels.social,
       gen: generation
     };
     normalized.set(node, descriptor);
     return descriptor;
   }
 
+  const AD_LABEL = /^(Ad|Anzeige|Promoted|Gesponsert|Sponsored)$/i;
+  const REPOST_LABEL = /\b(reposted|retweeted|hat erneut gepostet|erneut gepostet)\b/i;
+  const SUGGEST_LABEL =
+    /\b(suggested for you|recommended for you|because you follow|für dich empfohlen|empfohlen für dich|vorgeschlagen für dich)\b/i;
+
+  /**
+   * Read all short labels outside the post text in one pass: ad markers, repost
+   * headers and suggestion notes. Post text is excluded on purpose.
+   */
+  function labelInfo(node) {
+    let ad = false;
+    let social = '';
+    for (const n of node.querySelectorAll('span')) {
+      const t = (n.textContent || '').trim();
+      if (!t || t.length > 60) continue;
+      if (n.closest('[data-testid="tweetText"], div[lang], div[dir][class*="whitespace-pre-wrap"]')) continue;
+      if (!ad && AD_LABEL.test(t)) ad = true;
+      if (!social) {
+        if (REPOST_LABEL.test(t)) social = 'repost';
+        else if (SUGGEST_LABEL.test(t)) social = 'suggest';
+      }
+      if (ad && social) break;
+    }
+    return { ad, social };
+  }
+
   /** Detect a short promotional label outside the main text. */
   function hasAdLabel(node) {
-    for (const n of node.querySelectorAll('span')) {
-      const t = n.textContent.trim();
-      if (!/^(Ad|Anzeige|Promoted|Gesponsert|Sponsored)$/i.test(t)) continue;
-      // Only post text is excluded: the ad label may sit inside a link or the author row.
-      if (!n.closest('[data-testid="tweetText"], div[lang], div[dir][class*="whitespace-pre-wrap"]')) return true;
-    }
-    return false;
+    return labelInfo(node).ad;
   }
 
   /**

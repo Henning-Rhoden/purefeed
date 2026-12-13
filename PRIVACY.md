@@ -14,6 +14,7 @@ PureFeed verarbeitet die sichtbaren Inhalte auf X lokal im Browser. Es gibt kein
 - **Einstellungen:** Zen-Modus, Schrift, Größe, Breite, Papierfarbe, Kontrast, Filter, Ausnahmen und Zielsprache liegen in `chrome.storage.sync`. Bei aktivierter Chrome-Synchronisierung gleicht Chrome sie mit dem Google-Konto ab. PureFeed hat keinen Zugriff auf das Passwort des Kontos.
 - **Lokale Zwischenspeicher:** Geladene Beiträge werden während der Seitensitzung im Arbeitsspeicher gehalten, damit Threads und Lesezeit funktionieren. Bei Navigation oder Neuladen werden sie verworfen.
 - **Markdown-Export:** Nur auf ausdrücklichen Klick wird eine lokale Datei erstellt. Sie bleibt auf dem Gerät.
+- **Sicherung:** Auf Klick entsteht eine JSON-Datei mit allen Einstellungen, auch Wortfilter und Ausnahmen. Sie bleibt auf dem Gerät und wird nicht hochgeladen.
 
 PureFeed fragt keine X-Passwörter, Zahlungsdaten, Standortdaten oder Gesundheitsdaten ab.
 
@@ -67,6 +68,7 @@ PureFeed processes visible X content locally in your browser. There is no PureFe
 - **Page content** stays in memory for the current page and is not sent to the developer.
 - **Translation** uses Chrome's Translator API; **narration** uses browser voices. Some voices may send text to their provider. Both start only when you use them.
 - **Markdown export** creates a local file only when you click it.
+- **Backup** writes a JSON file with all settings, including the word filter and exceptions, only when you click export. It stays on your device.
 - **No sale or advertising use.** Technical providers are Chrome sync, Chrome translation, browser voices, X image servers, and GitHub Pages for this policy.
 - **Contact:** rhodenhenning@gmail.com
 

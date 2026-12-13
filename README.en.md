@@ -4,22 +4,19 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.0.1** · Chrome extension · English & German · GPLv3
+**Version 1.1.0** · Chrome extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Version 1.0.1
+## Version 1.1.0
 
-Bug fixes and small improvements. The full list is in [`CHANGELOG.md`](CHANGELOG.md).
+- **Export and import settings:** In “Filter → Backup” PureFeed saves all settings as a JSON file and loads them again. Unknown values are ignored and numbers are clamped to the valid range.
+- **Article and narration in the feed:** Both buttons now appear in the normal feed too. They read the loaded posts in display order.
+- **Hide reposts and suggestions:** Two new switches in the filter remove reposted posts and recommendations from the feed.
 
-- The hidden navigation no longer swallows clicks. Only a 16 px edge on the left reveals it.
-- Counts stay visible by default, and the reply count always stays visible.
-- The Markdown export escapes only what is needed. Words such as “well-known” stay readable.
-- The parser no longer re-reads unchanged posts on every scan.
-- Sorting, word counting and speech chunks live in one shared file (`worker-core.js`).
-- Minimum contrast raised to 70 %; lint and format now run in CI too.
+The 1.0.1 fixes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Features since 0.13.0
 
@@ -74,7 +71,9 @@ The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIV
 
 - Thread and ad recognition rely on the visible page structure and heuristics. Posts may be missed or misidentified; changes to X can affect functionality.
 - The article view, reading time, and speech include only posts that are already loaded; the article view displays an explicit limitation notice.
-- Narration and the article view appear only on post threads (`/name/status/…`), not in the normal feed. They count the posts loaded in that thread.
+- Narration and the article view use only posts that are already loaded: a thread's posts on a status page, the loaded timeline in the feed. New posts appear only when you open it again.
+- The backup file holds all settings in plain text, including the word filter and exceptions. Keep it private.
+- Reposts and suggestions are recognised by their short label. Interface languages other than German and English are not detected.
 - The interface is German and English. Other browser languages see the German interface.
 - The lowest contrast value is 70 %. Lower values hurt readability, so the range is limited on purpose.
 - Counts are visible by default. The “Metrics” option hides likes, reposts and views; the reply count stays visible.

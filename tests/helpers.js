@@ -57,6 +57,13 @@ function loadWorkerLogic() {
   };
 }
 
+/** Load the settings export/import helpers without a DOM. */
+function loadSettingsLogic() {
+  const context = { self: {} };
+  vm.runInNewContext(read('settings.js'), context, { filename: 'settings.js' });
+  return context.self.PF_SETTINGS;
+}
+
 /** Load the Markdown escaper from common.js without a DOM. */
 function loadCommonLogic() {
   const context = { self: {}, chrome: undefined, document: undefined };
@@ -88,5 +95,6 @@ module.exports = {
   loadDefaults,
   loadWorkerLogic,
   loadFiltersLogic,
-  loadCommonLogic
+  loadCommonLogic,
+  loadSettingsLogic
 };

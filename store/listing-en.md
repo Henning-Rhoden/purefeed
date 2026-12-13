@@ -68,6 +68,6 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.0.1: bug fixes and small improvements. The magazine column, Zen mode, glass pills, article
-view, narration, translation, filters and exceptions stay as they are. New: the navigation no longer
-swallows clicks, and the reply count stays visible.
+Version 1.1.0: export and import settings, article view and narration in the feed, and switches for
+reposts and suggestions. Plus the 1.0.1 fixes: steadier navigation, action bars that stay visible and
+a visible reply count.

@@ -171,11 +171,25 @@
             >
             <input type="checkbox" id="ads" role="switch" />
           </label>
+          <label class="sw">
+            <span
+              ><span data-i18n="hideReposts">Reposts</span
+              ><small data-i18n="hideRepostsDesc">Erneut geteilte Beiträge</small></span
+            >
+            <input type="checkbox" id="reposts" role="switch" />
+          </label>
+          <label class="sw">
+            <span
+              ><span data-i18n="hideSuggestions">Vorschläge</span
+              ><small data-i18n="hideSuggestionsDesc">Empfehlungen im Feed</small></span
+            >
+            <input type="checkbox" id="suggest" role="switch" />
+          </label>
         </section>
         <h3 data-i18n="wordFilter">Wortfilter</h3>
         <textarea
           id="keywords"
-          rows="5"
+          rows="3"
           maxlength="2000"
           data-i18n-aria-label="wordFilter"
           aria-label="Wortfilter"
@@ -197,6 +211,14 @@
           Beiträge dieser Konten oder mit diesen Begriffen bleiben trotz Wortfilter sichtbar. Werbung bleibt unabhängig
           davon gefiltert.
         </p>
+        <h3 data-i18n="backupTitle">Sicherung</h3>
+        <section class="card backup">
+          <button type="button" id="export" data-i18n="exportSettings">Sichern</button>
+          <button type="button" id="import" data-i18n="importSettings">Laden</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden />
+          <p class="small" data-i18n="backupHint">Alle Einstellungen als JSON-Datei sichern und laden.</p>
+          <p class="small backup-status" id="backup-status" role="status" hidden></p>
+        </section>
       </div>
     </main>
 
@@ -219,11 +241,11 @@
         <div>
           <span class="about-eyebrow" data-i18n="aboutEyebrow">RUHIGER LESEN</span>
           <h2 id="at">PureFeed</h2>
-          <p><span data-i18n="version">Version</span> <span id="version">1.0.1</span></p>
+          <p><span data-i18n="version">Version</span> <span id="version">1.1.0</span></p>
         </div>
       </div>
       <p class="about-release" data-i18n="aboutRelease">
-        Version 1.0.1: Fehlerbehebungen, stabilere Navigation und sichtbare Antwort-Zahl.
+        Version 1.1.0: Fehlerbehebungen, stabilere Navigation und sichtbare Antwort-Zahl.
       </p>
       <p class="about-intro" data-i18n="aboutIntro">Weniger Ablenkung. Mehr Raum für gute Gedanken.</p>
       <div class="about-meta">
@@ -251,6 +273,9 @@
         <li data-i18n="feature7">Start im „Folge ich“-Feed</li>
         <li data-i18n="feature8">Zielsprache wählen und Artikel speichern</li>
         <li data-i18n="feature9">Ausnahmen für Konten und Begriffe</li>
+        <li data-i18n="feature10">Reposts und Vorschläge ausblenden</li>
+        <li data-i18n="feature11">Einstellungen sichern und laden</li>
+        <li data-i18n="feature12">Vorlesen und Artikel auch im Feed</li>
       </ul>
       <p class="about-disclaimer" data-i18n="disclaimer">
         Freie Software ohne jede Gewährleistung. Der vollständige Lizenztext liegt in LICENSE.md.
@@ -259,6 +284,7 @@
     </dialog>
 
     <script src="defaults.js"></script>
+    <script src="settings.js"></script>
     <script src="i18n.js"></script>
     <script src="popup.js"></script>
   </body>

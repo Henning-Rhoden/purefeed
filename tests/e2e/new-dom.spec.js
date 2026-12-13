@@ -211,6 +211,70 @@ test('a Grok-translated post keeps its action bar and X translation toggle', asy
   }
 });
 
+test('feed posts open as an article and can be read aloud', async () => {
+  const { context } = await setup();
+  try {
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    const open = page.locator('#pf-host #pf-open');
+    await expect(open).toBeVisible();
+    await expect(page.locator('#pf-host #pf-read')).toBeVisible();
+    await open.click();
+    const reader = page.locator('#pf-host #pf-reader');
+    await expect(reader).toBeVisible();
+    await expect(reader).toContainText('Hello coffee');
+    await expect(reader).toContainText('Second coffee post');
+    await expect(reader).toContainText('coffee health');
+    await expect(reader).not.toContainText('Winterstiefel');
+    await expect(reader.locator('h1')).toContainText(/Feed/);
+    await expect(reader.locator('.pf-note')).toContainText(/Feed|geladen/i);
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('reposts and suggestions are hidden when the options are on', async () => {
+  const { context, popup } = await setup();
+  try {
+    await popup.evaluate(() => chrome.storage.sync.set({ reposts: true, suggest: true, keywords: '' }));
+    const { page, errors } = await mock(context, 'https://x.com/home');
+    await page.evaluate(() => {
+      const img = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      document
+        .querySelector('main ul')
+        .insertAdjacentHTML(
+          'beforeend',
+          '<li><div role="article"><article id="pf-repost">' +
+            `<div data-post-avatar="true"><img alt="@bob" src="${img}"></div>` +
+            '<div data-anchor-to-hovered-child><a href="/bob"><span>Bob</span></a><a href="/bob/status/2001"><span>1h</span></a></div>' +
+            '<span>Bob reposted</span>' +
+            '<div lang="en" dir="auto" class="whitespace-pre-wrap">Reposted text</div>' +
+            '<div role="group"><button type="button"><span class="x-animated-count-visual">1</span></button></div>' +
+            '</article></div></li>' +
+            '<li><div role="article"><article id="pf-suggest">' +
+            `<div data-post-avatar="true"><img alt="@carol" src="${img}"></div>` +
+            '<div data-anchor-to-hovered-child><a href="/carol"><span>Carol</span></a><a href="/carol/status/2002"><span>2h</span></a></div>' +
+            '<span>Suggested for you</span>' +
+            '<div lang="en" dir="auto" class="whitespace-pre-wrap">Suggested text</div>' +
+            '<div role="group"><button type="button"><span class="x-animated-count-visual">1</span></button></div>' +
+            '</article></div></li>'
+        );
+    });
+    await expect(page.locator('#pf-repost')).toHaveAttribute('data-pf-social', 'repost');
+    await expect(page.locator('#pf-suggest')).toHaveAttribute('data-pf-social', 'suggest');
+    await expect(page.locator('#pf-repost')).not.toBeVisible();
+    await expect(page.locator('#pf-suggest')).not.toBeVisible();
+    await expect(page.locator('[data-pf-mock="1"]')).toBeVisible();
+
+    await popup.evaluate(() => chrome.storage.sync.set({ reposts: false, suggest: false }));
+    await expect(page.locator('#pf-repost')).toBeVisible();
+    await expect(page.locator('#pf-suggest')).toBeVisible();
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
 test('Zen button stays visible and toggles Zen mode', async () => {
   const { context, popup } = await setup();
   try {

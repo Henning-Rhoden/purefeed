@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.1.0
+
+- Einstellungen unter „Filter → Sicherung“ als JSON-Datei sichern und wieder laden. Importierte Dateien werden geprüft: nur bekannte Schlüssel, passende Typen, begrenzte Zahlen (Schriftgröße 15–24, Breite 560–860, Kontrast 70–100) und gekürzte Texte. Ungültige Werte werden gemeldet und übersprungen.
+- Artikelansicht und Vorlesen funktionieren jetzt auch im normalen Feed. Gelesen wird in Anzeigereihenfolge; die Sammlung ist auf 200 Beiträge begrenzt.
+- Neue Optionen „Reposts“ und „Vorschläge“ blenden erneut geteilte Beiträge und Empfehlungen aus. Erkannt werden sie an ihrer kurzen Beschriftung außerhalb des Beitragstexts.
+- About-Dialog nennt die neuen Funktionen; Popup und Optionsseite haben den neuen Sicherungsbereich.
+- Neue Unit- und Browser-Tests für Import, Feed-Artikel und die beiden neuen Filter.
+
 ## 1.0.1
 
 - Die unsichtbare Navigationsleiste in Zen nimmt keine Klicks mehr an. Eine 16 px breite Kante am linken Rand blendet sie ein; auf Touch-Geräten bleibt sie sichtbar.

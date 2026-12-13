@@ -104,3 +104,47 @@ $('reset').onclick = async () => {
     reportError(error);
   }
 };
+
+// Sicherung: alle Einstellungen als JSON-Datei sichern und wieder laden.
+const backupStatus = $('backup-status');
+const setBackupStatus = (text) => {
+  backupStatus.textContent = text;
+  backupStatus.hidden = !text;
+};
+
+$('export').onclick = async () => {
+  try {
+    const current = await chrome.storage.sync.get(DEFAULTS);
+    const blob = new Blob([PF_SETTINGS.serialize(current)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `purefeed-settings-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    setBackupStatus(t('backupExported'));
+  } catch (error) {
+    console.error(error);
+    setBackupStatus(t('backupFailed'));
+  }
+};
+
+$('import').onclick = () => $('import-file').click();
+
+$('import-file').onchange = async (event) => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const { values, rejected } = PF_SETTINGS.parse(await file.text(), DEFAULTS);
+    if (!Object.keys(values).length) throw new Error('no settings in file');
+    await chrome.storage.sync.set(values);
+    render(values);
+    setBackupStatus(rejected.length ? t('backupPartial', [String(rejected.length)]) : t('backupImported'));
+  } catch (error) {
+    console.error(error);
+    setBackupStatus(t('backupFailed'));
+  }
+};

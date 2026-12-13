@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
 // Markup and UI behavior with an explicit Chrome API stub; real extension tested separately.
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { test, expect } = require('@playwright/test');
 const root = path.join(__dirname, '../..');
 const version = require(path.join(root, 'manifest.json')).version;
@@ -47,6 +49,8 @@ test('popup renders controls and defaults', async ({ page }) => {
   await expect(page.locator('#on')).toBeChecked();
   await expect(page.locator('input[name="theme"][value="night"]')).toBeChecked();
   await expect(page.locator('#dim')).not.toBeChecked();
+  await expect(page.locator('#reposts')).toBeChecked();
+  await expect(page.locator('#suggest')).toBeChecked();
 });
 test('options shows current version in its about dialog', async ({ page }) => {
   await page.goto(fileUrl('options.html'));
@@ -60,6 +64,25 @@ test('about dialog opens and closes', async ({ page }) => {
   await expect(page.locator('dialog#about')).toContainText('Henning Rhoden (Henne)');
   await page.locator('#about form button').click();
   await expect(page.locator('dialog#about')).not.toBeVisible();
+});
+
+test('settings can be exported and imported as a JSON file', async ({ page }) => {
+  await page.goto(fileUrl('options.html'));
+  await page.locator('#t3').check();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  expect(download.suggestedFilename()).toMatch(/^purefeed-settings-\d{4}-\d{2}-\d{2}\.json$/);
+  const exported = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
+  expect(exported.app).toBe('PureFeed');
+  expect(exported.settings.theme).toBe('night');
+  expect(exported.settings.size).toBe(19);
+
+  const file = path.join(os.tmpdir(), 'purefeed-import-test.json');
+  fs.writeFileSync(file, JSON.stringify({ settings: { theme: 'sepia', size: 999, dim: true, unknownKey: 1 } }), 'utf8');
+  await page.locator('#import-file').setInputFiles(file);
+  await expect(page.locator('#backup-status')).toBeVisible();
+  await expect(page.locator('input[name="theme"][value="sepia"]')).toBeChecked();
+  await expect(page.locator('#dim')).toBeChecked();
+  await expect(page.locator('#size')).toHaveValue('24');
 });
 
 test('About links to the author’s X profile in both settings pages', async ({ page }) => {

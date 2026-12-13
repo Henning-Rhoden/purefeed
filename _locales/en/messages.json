@@ -242,7 +242,7 @@
     "message": "Default:"
   },
   "aboutRelease": {
-    "message": "Version 1.0.1: bug fixes, steadier navigation and a visible reply count."
+    "message": "Version 1.1.0: back up settings, article and narration in the feed, hide reposts and suggestions."
   },
   "previewLabel": {
     "message": "READING PREVIEW"
@@ -288,5 +288,56 @@
   },
   "contentStorageError": {
     "message": "PureFeed could not load its settings and remains disabled. Check Chrome storage and reload the page."
+  },
+  "feedArticle": {
+    "message": "Feed article"
+  },
+  "feedNotice": {
+    "message": "Only posts already loaded from the feed. New posts appear when you open it again."
+  },
+  "hideReposts": {
+    "message": "Reposts"
+  },
+  "hideRepostsDesc": {
+    "message": "Reposted posts"
+  },
+  "hideSuggestions": {
+    "message": "Suggestions"
+  },
+  "hideSuggestionsDesc": {
+    "message": "Recommended posts in the feed"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "exportSettings": {
+    "message": "Export"
+  },
+  "importSettings": {
+    "message": "Import"
+  },
+  "backupHint": {
+    "message": "Save and load all settings as a JSON file."
+  },
+  "backupExported": {
+    "message": "File saved."
+  },
+  "backupImported": {
+    "message": "Settings loaded."
+  },
+  "backupPartial": {
+    "message": "Loaded. $1 values were ignored."
+  },
+  "backupFailed": {
+    "message": "File is not valid. Nothing was changed."
+  },
+  "feature10": {
+    "message": "Hide reposts and suggestions"
+  },
+  "feature11": {
+    "message": "Export and import settings"
+  },
+  "feature12": {
+    "message": "Narration and article in the feed too"
   }
 }

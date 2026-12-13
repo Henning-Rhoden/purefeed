@@ -19,12 +19,15 @@ Trends und Werbeelementen siehst du eine klare Magazinspalte mit angenehmer Typo
   Papierfarbe und Kontrast lassen sich anpassen.
 - **Zen-Modus:** Ein Klick auf „Zen“ oder `Alt` + `Z` blendet Ablenkungen aus. Der Button ist grün,
   wenn Zen aktiv ist, und rot, wenn er aus ist.
-- **Artikelansicht:** Bereits geladene Threads lassen sich als zusammenhängender Artikel lesen – mit
-  Lesezeit, Fortschritt und Markdown-Export.
-- **Vorlesen:** Beiträge können vorgelesen werden. Die Stimme kommt vom Browser oder Betriebssystem.
+- **Artikelansicht:** Bereits geladene Threads und der geladene Feed lassen sich als zusammenhängender
+  Artikel lesen – mit Lesezeit, Fortschritt und Markdown-Export.
+- **Vorlesen:** Beiträge können vorgelesen werden, im Thread und im Feed. Die Stimme kommt vom Browser
+  oder Betriebssystem.
 - **Übersetzen:** Fremdsprachige Beiträge lassen sich in eine wählbare Zielsprache übersetzen, wenn
   Chrome das Sprachpaar unterstützt.
-- **Filter:** Wörter, Werbung und Zahlen ausblenden. Ausnahmen für Konten und Begriffe sind möglich.
+- **Filter:** Wörter, Werbung, Reposts, Vorschläge und Zahlen ausblenden. Ausnahmen für Konten und
+  Begriffe sind möglich.
+- **Sicherung:** Alle Einstellungen als JSON-Datei sichern und auf einem anderen Gerät wieder laden.
 - **Ruhiger starten:** Optional startet X direkt im „Folge ich“-Feed.
 
 **So funktioniert es**
@@ -69,6 +72,6 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.0.1: Fehlerbehebungen und kleinere Verbesserungen. Die Magazinspalte, der Zen-Modus, die
-Glas-Pillen, die Artikelansicht, das Vorlesen, die Übersetzung, die Filter und die Ausnahmen bleiben.
-Neu: Die Navigation nimmt keine Klicks mehr an, die Zahl der Antworten bleibt sichtbar.
+Version 1.1.0: Einstellungen sichern und laden, Artikelansicht und Vorlesen auch im Feed sowie
+Schalter für Reposts und Vorschläge. Dazu die Korrekturen aus 1.0.1: stabilere Navigation,
+immer sichtbare Aktionsleisten und eine sichtbare Antwort-Zahl.

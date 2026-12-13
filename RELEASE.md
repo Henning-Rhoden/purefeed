@@ -1,12 +1,12 @@
-# PureFeed 1.0.1 – Release-Anleitung
+# PureFeed 1.1.0 – Release-Anleitung
 
 **Stand:** 13. Dezember 2026  
 **Status:** vorbereitet, nicht veröffentlicht.
 
 ## Feste Angaben
 
-- Version: **1.0.1**
-- Git-Tag: **v1.0.1**
+- Version: **1.1.0**
+- Git-Tag: **v1.1.0**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch, Englisch**
 - Sichtbarkeit: **Öffentlich**
@@ -17,7 +17,7 @@
 
 ## Dateien
 
-- `dist/purefeed-1.0.1-extension.zip` – Store- und GitHub-ZIP
+- `dist/purefeed-1.1.0-extension.zip` – Store- und GitHub-ZIP
 - `dist/SHA256SUMS` – Prüfsumme
 - `store/screenshots/01-lesen.png` bis `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
@@ -56,14 +56,14 @@ npm run pack
 Das ZIP liegt unter `dist/`. Prüfsumme erzeugen:
 
 ```bash
-sha256sum dist/purefeed-1.0.1-extension.zip > dist/SHA256SUMS
+sha256sum dist/purefeed-1.1.0-extension.zip > dist/SHA256SUMS
 cat dist/SHA256SUMS
 ```
 
 ZIP-Inhalt prüfen:
 
 ```bash
-unzip -l dist/purefeed-1.0.1-extension.zip
+unzip -l dist/purefeed-1.1.0-extension.zip
 ```
 
 Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Dateien enthalten sein.
@@ -73,7 +73,7 @@ Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Date
 ```bash
 rm -rf /tmp/purefeed-release
 mkdir -p /tmp/purefeed-release
-unzip -q dist/purefeed-1.0.1-extension.zip -d /tmp/purefeed-release
+unzip -q dist/purefeed-1.1.0-extension.zip -d /tmp/purefeed-release
 PF_EXTENSION_DIR=/tmp/purefeed-release npx playwright test tests/e2e/extension.spec.js tests/e2e/regressions.spec.js
 ```
 
@@ -86,14 +86,14 @@ Danach in `chrome://extensions` als entpackte Erweiterung laden und X öffnen. P
 
 ## 4. GitHub-Repository
 
-Lokal liegt ein Git-Repository mit Commit vor. Der Tag `v1.0.1` wird vor dem Push gesetzt. Es wurde **nicht** gepusht.
+Lokal liegt ein Git-Repository mit Commit vor. Der Tag `v1.1.0` wird vor dem Push gesetzt. Es wurde **nicht** gepusht.
 
 Auf GitHub ein leeres Repository anlegen, dann:
 
 ```bash
 git remote add origin https://github.com/YOUR_GITHUB_USERNAME/purefeed.git
 git push -u origin main
-git push origin v1.0.1
+git push origin v1.1.0
 ```
 
 Der Tag startet `.github/workflows/release.yml`. Der Workflow:
@@ -104,9 +104,9 @@ Der Tag startet `.github/workflows/release.yml`. Der Workflow:
 4. testet das entpackte ZIP,
 5. erstellt das GitHub-Release und hängt das ZIP an.
 
-Nach dem Lauf prüfen: Release `v1.0.1`, ZIP vorhanden, Release-Text korrekt.
+Nach dem Lauf prüfen: Release `v1.1.0`, ZIP vorhanden, Release-Text korrekt.
 
-Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.0.1` anhängen und `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
+Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.1.0` anhängen und `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
 
 ## 5. GitHub Pages
 
@@ -127,7 +127,7 @@ Die Seite muss ohne Login erreichbar sein. Diese URL in die Store-Texte und in `
 ## 6. Chrome Web Store
 
 1. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) anmelden.
-2. Neues Element anlegen und `dist/purefeed-1.0.1-extension.zip` hochladen.
+2. Neues Element anlegen und `dist/purefeed-1.1.0-extension.zip` hochladen.
 3. Store-Listing aus `store/listing-de.md` und `store/listing-en.md` eintragen.
 4. Screenshots aus `store/screenshots/` in dieser Reihenfolge hochladen.
 5. Berechtigungen mit `store/permissions.md` begründen.
