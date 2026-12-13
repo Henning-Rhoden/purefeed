@@ -60,7 +60,7 @@ Deutsch (zusätzlich Englisch)
 
 - Homepage: `https://github.com/rhodenhenning-commits/purefeed`
 - Support: `https://github.com/rhodenhenning-commits/purefeed/issues`
-- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed/privacy.html`
+- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed-privacy/`
 
 ## Screenshots
 

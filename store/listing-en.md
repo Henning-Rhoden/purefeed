@@ -56,7 +56,7 @@ English (German is also available)
 
 - Homepage: `https://github.com/rhodenhenning-commits/purefeed`
 - Support: `https://github.com/rhodenhenning-commits/purefeed/issues`
-- Privacy: `https://rhodenhenning-commits.github.io/purefeed/privacy.html`
+- Privacy: `https://rhodenhenning-commits.github.io/purefeed-privacy/`
 
 ## Screenshots
 

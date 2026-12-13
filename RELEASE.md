@@ -35,7 +35,7 @@ Der GitHub-Name `rhodenhenning-commits` steht in den Listing-Dateien, in
 Die Datenschutz-URL prüfen:
 
 ```text
-https://rhodenhenning-commits.github.io/purefeed/privacy.html
+https://rhodenhenning-commits.github.io/purefeed-privacy/
 ```
 
 ## 2. Lokal prüfen
@@ -115,7 +115,7 @@ Im Repository: **Settings → Pages**
 Nach dem Deployment öffnen:
 
 ```text
-https://rhodenhenning-commits.github.io/purefeed/privacy.html
+https://rhodenhenning-commits.github.io/purefeed-privacy/
 ```
 
 Die Seite muss ohne Login erreichbar sein. Diese URL in die Store-Texte und in `store/privacy-answers.md` eintragen.
