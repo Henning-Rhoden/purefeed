@@ -31,7 +31,7 @@ Zen ist standardmäßig aus; der Knopf unten rechts schaltet es ein. Danach ist 
 - **Nichts geht beim Schließen verloren:** Texteingaben im Popup werden beim Verlassen sofort gespeichert, auch wenn die 800-ms-Verzögerung noch läuft.
 - **Feed-Reihenfolge:** Artikelansicht und Vorlesen folgen der Anzeigereihenfolge im Feed, auch wenn X neue Beiträge oben einfügt. Ein Wechsel der Suchanfrage leert die alten Treffer.
 - **Status-Links:** Links mit `?s=20`, `/photo/1` oder `/i/status/<id>` werden erkannt; der Thread und die Autorenzuordnung bleiben korrekt.
-- **Sauberer Build:** `npm run pack` erzeugt ein reproduzierbares ZIP und `dist/SHA256SUMS`. Das Lockfile nutzt die offizielle npm-Registry.
+- **Sauberer Build:** `npm run pack` erzeugt reproduzierbare ZIPs für Chrome und Microsoft Edge sowie `dist/SHA256SUMS`. Das Lockfile nutzt die offizielle npm-Registry.
 - **Doku:** README, Datenschutz, Store-Texte und Release-Anleitung sind auf 1.1.8 aktualisiert; das Demo-GIF wurde entfernt.
 
 Aus 1.1.7:
@@ -70,7 +70,10 @@ Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 
 ## Installation
 
-Das Erweiterungs-ZIP von [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
+Passendes Erweiterungs-ZIP von [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
+
+- Chrome: `purefeed-1.1.8-extension.zip`
+- Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (gleicher Inhalt, nur anderer Dateiname)
 
 ### Chrome
 

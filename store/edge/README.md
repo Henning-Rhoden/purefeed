@@ -6,7 +6,7 @@ auch für Microsoft Edge verwendet.
 
 ## Paket und Voraussetzungen
 
-- Paket bauen: `npm run pack` → `dist/purefeed-1.1.8-extension.zip` (mit `dist/SHA256SUMS`)
+- Paket bauen: `npm run pack` → `dist/purefeed-1.1.8-extension.zip` und `dist/purefeed-1.1.8-edge-extension.zip` (gleicher Inhalt, mit `dist/SHA256SUMS`)
 - Microsoft-Konto für das [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login?ref=dd)
   und Registrierung für das Microsoft Edge-Programm.
 - Das Manifest hat `default_locale: "de"` und enthält `_locales/de` sowie `_locales/en`. Name und
@@ -19,7 +19,7 @@ auch für Microsoft Edge verwendet.
 
 ## Ablauf im Partner Center
 
-1. **Create new extension** öffnen und `dist/purefeed-1.1.8-extension.zip` hochladen.
+1. **Create new extension** öffnen und `dist/purefeed-1.1.8-edge-extension.zip` hochladen.
 2. **Availability:** Visibility **Public**, Markets **Alle** (einschließlich künftiger Märkte).
 3. **Properties:**
    - Category: **Productivity**

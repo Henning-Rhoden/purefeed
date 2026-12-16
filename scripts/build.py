@@ -40,5 +40,10 @@ with ZipFile(out) as check:
     if check.testzip() is not None or not required.issubset(check.namelist()):
         raise SystemExit('Package integrity check failed')
 digest = hashlib.sha256(out.read_bytes()).hexdigest()
-(out.parent / 'SHA256SUMS').write_text(f'{digest}  {out.name}\n', encoding='utf-8')
+edge_out = out.with_name(f'purefeed-{version}-edge-extension.zip')
+edge_out.write_bytes(out.read_bytes())
+(out.parent / 'SHA256SUMS').write_text(
+    f'{digest}  {out.name}\n{digest}  {edge_out.name}\n', encoding='utf-8'
+)
 print(out)
+print(edge_out)

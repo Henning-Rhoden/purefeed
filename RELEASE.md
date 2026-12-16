@@ -17,7 +17,8 @@
 
 ## Dateien
 
-- `dist/purefeed-1.1.8-extension.zip` – Store- und GitHub-ZIP
+- `dist/purefeed-1.1.8-extension.zip` – Store- und GitHub-ZIP (Chrome)
+- `dist/purefeed-1.1.8-edge-extension.zip` – gleiches ZIP mit Edge-Dateinamen für die GitHub-Release
 - `dist/SHA256SUMS` – Prüfsumme, wird von `npm run pack` erzeugt
 - `store/screenshots/01-lesen.png`, `02-x-mit-zen.png`, `03-lesen.png`, `04-filter.png`, `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
@@ -52,7 +53,7 @@ npm run test:all
 npm run pack
 ```
 
-Das ZIP und die Prüfsumme liegen unter `dist/`. `npm run pack` erzeugt beides
+Die ZIPs und die Prüfsumme liegen unter `dist/`. `npm run pack` erzeugt beides
 reproduzierbar; bei unverändertem Inhalt ist der SHA-256-Wert gleich:
 
 ```bash
@@ -123,7 +124,7 @@ Die Seite muss ohne Login erreichbar sein.
 ## 6. Chrome Web Store
 
 1. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) anmelden.
-2. `dist/purefeed-1.1.8-extension.zip` hochladen.
+2. `dist/purefeed-1.1.8-edge-extension.zip` hochladen.
 3. Store-Listing aus `store/listing-de.md` und `store/listing-en.md` eintragen.
 4. Screenshots aus `store/screenshots/` in dieser Reihenfolge hochladen.
 5. Berechtigungen mit `store/permissions.md` begründen.
@@ -145,7 +146,7 @@ Der Store prüft das ZIP und die Angaben. Es gibt keinen automatischen Upload au
 
 ## 8. Microsoft Edge Add-ons
 
-Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` erreichbar ist.
+Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.1.8-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` erreichbar ist.
 
 ## Bekannte Grenzen
 

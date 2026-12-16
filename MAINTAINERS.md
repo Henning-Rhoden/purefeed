@@ -19,7 +19,7 @@
 
 ## Release
 
-Der aktuelle Release ist **1.1.8** mit Tag `v1.1.8`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Vorbereitung für den Microsoft Edge Add-ons Store unter `store/edge/`. Die Datenschutzseite liegt unter `docs/privacy.html`, die Edge-Fassung unter `docs/privacy-edge.html`; `npm run privacy:sync` kopiert beide in das Repository `purefeed-privacy` und pusht sie (Chrome: https://rhodenhenning-commits.github.io/purefeed-privacy/, Edge: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html). Das Store-ZIP wird mit `npm run pack` reproduzierbar gebaut und mit `dist/SHA256SUMS` geprüft und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
+Der aktuelle Release ist **1.1.8** mit Tag `v1.1.8`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Vorbereitung für den Microsoft Edge Add-ons Store unter `store/edge/`. Die Datenschutzseite liegt unter `docs/privacy.html`, die Edge-Fassung unter `docs/privacy-edge.html`; `npm run privacy:sync` kopiert beide in das Repository `purefeed-privacy` und pusht sie (Chrome: https://rhodenhenning-commits.github.io/purefeed-privacy/, Edge: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html). Das Store-ZIP wird mit `npm run pack` reproduzierbar gebaut; dabei entsteht auch eine inhaltsgleiche Edge-Kopie für die GitHub-Release, und `dist/SHA256SUMS` prüft beide und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
 
 ## Tests und Build
 
@@ -37,7 +37,7 @@ Der Integrationstest lädt die reale Extension samt Service Worker und verwendet
 
 `PF_FILTERS`, `PF_WORKER` und `PF_UI` werden ebenfalls über `self` bereitgestellt. `PF_PARSER` befindet sich in der isolierten Welt des Content Scripts. In DevTools muss gegebenenfalls der Ausführungskontext der Extension gewählt werden; die normale Seitenkonsole sieht die Variable nicht zwingend. `PF_PARSER.diagnose()` liefert `count` und `sample`.
 
-CI und Release verwenden das eingecheckte Lockfile und führen alle Tests vor dem Paketieren aus. Der Release-Tag muss `v` plus Manifest-Version entsprechen. `scripts/build.py` erstellt ein allowlist-basiertes Laufzeit-ZIP; vollständige Quelltexte separat verteilen. Die aktuellen Screenshots unter `docs/` lassen sich mit `node scripts/screenshots.js` aus der geladenen Erweiterung neu erzeugen. Die Icons entstehen mit `npm run icons` aus `scripts/icon-source.png` (benötigt Pillow).
+CI und Release verwenden das eingecheckte Lockfile und führen alle Tests vor dem Paketieren aus. Der Release-Tag muss `v` plus Manifest-Version entsprechen. `scripts/build.py` erstellt ein allowlist-basiertes Laufzeit-ZIP und eine inhaltsgleiche Edge-Kopie; vollständige Quelltexte separat verteilen. Die aktuellen Screenshots unter `docs/` lassen sich mit `node scripts/screenshots.js` aus der geladenen Erweiterung neu erzeugen. Die Icons entstehen mit `npm run icons` aus `scripts/icon-source.png` (benötigt Pillow).
 
 ## Offene Prüfungen
 

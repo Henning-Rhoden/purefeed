@@ -16,7 +16,7 @@ PureFeed gives X a calmer reading experience: a focused magazine-style column, c
 - **Nothing is lost on close:** Text inputs in the popup are saved immediately when you leave, even if the 800 ms delay is still running.
 - **Feed order:** Article view and narration follow the display order in the feed, even when X prepends new posts. Changing the search query clears old results.
 - **Status links:** Links with `?s=20`, `/photo/1` or `/i/status/<id>` are recognised; the thread and author assignment stay correct.
-- **Clean build:** `npm run pack` creates a reproducible ZIP and `dist/SHA256SUMS`. The lockfile uses the official npm registry.
+- **Clean build:** `npm run pack` creates reproducible ZIPs for Chrome and Microsoft Edge plus `dist/SHA256SUMS`. The lockfile uses the official npm registry.
 - **Docs:** README, privacy policy, store texts and release guide are updated for 1.1.8; the demo GIF was removed.
 
 From 1.1.7:
@@ -64,7 +64,10 @@ More views are available in the [`docs/`](docs/) folder.
 
 ## Installation
 
-Download and unzip the extension package from [Releases](https://github.com/rhodenhenning-commits/purefeed/releases). The extracted folder should directly contain `manifest.json`.
+Download and unzip the matching package from [Releases](https://github.com/rhodenhenning-commits/purefeed/releases). The extracted folder should directly contain `manifest.json`.
+
+- Chrome: `purefeed-1.1.8-extension.zip`
+- Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (same content, only a different file name)
 
 ### Chrome
 
