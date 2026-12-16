@@ -24,6 +24,23 @@ const persist = async (values) => {
     }
   }
 };
+const flushDirty = () => {
+  for (const timer of timers.values()) clearTimeout(timer);
+  timers.clear();
+  const values = {};
+  for (const key of dirty) {
+    const radios = document.querySelectorAll(`input[name="${key}"]`);
+    if (radios.length) {
+      const checked = [...radios].find((radio) => radio.checked);
+      if (checked) values[key] = checked.value;
+      continue;
+    }
+    const el = $(key);
+    if (!el) continue;
+    values[key] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value;
+  }
+  if (Object.keys(values).length) persist(values);
+};
 
 function render(s) {
   for (const [key, value] of Object.entries(s)) {
@@ -78,6 +95,11 @@ function render(s) {
   }
 }
 
+addEventListener('pagehide', flushDirty);
+addEventListener('blur', flushDirty);
+addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushDirty();
+});
 chrome.storage.sync.get(DEFAULTS).then(render).catch(reportError);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'sync') return;

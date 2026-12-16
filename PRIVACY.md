@@ -1,8 +1,8 @@
 # PureFeed – Datenschutzerklärung
 
-**Stand:** 13. Dezember 2026  
+**Stand:** 16. Dezember 2026  
 **Verantwortlich:** Henning Rhoden, rhodenhenning@gmail.com  
-**Gilt für:** PureFeed, Chrome-Erweiterung, Version 1.0.0
+**Gilt für:** PureFeed, Chrome-Erweiterung, Version 1.1.8
 
 ## Kurzfassung
 
@@ -20,7 +20,7 @@ PureFeed fragt keine X-Passwörter, Zahlungsdaten, Standortdaten oder Gesundheit
 
 ## Übersetzung und Vorlesen
 
-- **Übersetzung:** PureFeed nutzt die Translator-API von Chrome. Ob ein Sprachpaket verfügbar ist, wie es geladen wird und wo die Verarbeitung stattfindet, bestimmt Chrome. Es kann vom Sprachpaar abhängen.
+- **Übersetzung:** PureFeed nutzt die Translator-API von Chrome. Ob ein Sprachpaket verfügbar ist, wie es geladen wird und wo die Verarbeitung stattfindet, bestimmt Chrome. Es kann vom Sprachpaar abhängen. Ist die automatische Übersetzung eingeschaltet (Standard), startet die Übersetzung nach dem Aktivieren von Zen automatisch, sobald Chrome das Sprachpaket als verfügbar meldet; sonst erst auf Klick.
 - **Vorlesen:** PureFeed nutzt die Sprachausgabe des Browsers. Manche Stimmen arbeiten lokal, andere können Text an den jeweiligen Anbieter übertragen. Das Vorlesen startet nur auf Klick.
 - **Bilder und Links:** Beitragsbilder werden von X- bzw. CDN-Servern geladen. Links führen zu den jeweiligen Zielseiten.
 
@@ -66,7 +66,7 @@ PureFeed processes visible X content locally in your browser. There is no PureFe
 
 - **Settings** are stored in `chrome.storage.sync` and may sync through your Google account.
 - **Page content** stays in memory for the current page and is not sent to the developer.
-- **Translation** uses Chrome's Translator API; **narration** uses browser voices. Some voices may send text to their provider. Both start only when you use them.
+- **Translation** uses Chrome's Translator API; **narration** uses browser voices. Some voices may send text to their provider. Narration starts only when you click it. When automatic translation is on (the default), translation starts after Zen is enabled as soon as Chrome reports the language pack as available; otherwise it starts on click.
 - **Markdown export** creates a local file only when you click it.
 - **Backup** writes a JSON file with all settings, including the word filter and exceptions, only when you click export. It stays on your device.
 - **No sale or advertising use.** Technical providers are Chrome sync, Chrome translation, browser voices, X image servers, and GitHub Pages for this policy.

@@ -242,7 +242,7 @@
     "message": "Default:"
   },
   "aboutRelease": {
-    "message": "Version 1.1.7: Zen is off by default, every theme repaints the page, reposts and ads are detected."
+    "message": "Version 1.1.8: fixes contrast, saving, feed order, status links and docs."
   },
   "previewLabel": {
     "message": "READING PREVIEW"

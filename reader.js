@@ -6,7 +6,7 @@ let articleSnapshot = null;
 /** Posts for the reader: the viewed thread or the loaded feed, in display order. */
 function getAllPosts() {
   if (/\/status\//.test(path)) {
-    const handle = path.split('/')[1] || '';
+    let handle = path.split('/')[1] || '';
     const posts = pfWorker.sync
       .sortIds([...thread.keys()])
       .map((id) => {
@@ -14,6 +14,7 @@ function getAllPosts() {
         return entry ? { id, ...entry, imgs: [...entry.imgs], imgAlts: [...(entry.imgAlts || [])] } : null;
       })
       .filter(Boolean);
+    if (handle.toLowerCase() === 'i') handle = posts.find((post) => post.handle)?.handle || handle;
     return { kind: 'thread', handle, posts };
   }
   const posts = [...feed.entries()].map(([id, entry]) => ({

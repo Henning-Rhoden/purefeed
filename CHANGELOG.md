@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.1.8
+
+- Der Kontrastregler in der Optionsseite reicht jetzt wie im Popup von 20 % bis 100 %; gespeicherte Werte unter 70 % werden korrekt angezeigt.
+- Texteingaben im Popup gehen beim schnellen Schließen nicht mehr verloren: Ausstehende Änderungen werden bei `blur`, `pagehide` und beim Wechsel im Hintergrund sofort gespeichert.
+- Artikelansicht und Vorlesen folgen im Feed der DOM-Anzeigereihenfolge, auch wenn neue Beiträge oben eingefügt werden. Der Wechsel der Suchanfrage leert die Feed-Sammlung.
+- Status-Links mit Query, `/photo/1` oder `/i/status/<id>` werden erkannt; der Thread und die Autorenzuordnung funktionieren auch bei `/i/status/<id>`.
+- `scripts/build.py` erzeugt ein reproduzierbares ZIP mit festen Zeitstempeln und schreibt `dist/SHA256SUMS`; der Release-Workflow prüft die Prüfsumme.
+- CI und Release nutzen `actions/checkout@v5` und `actions/setup-node@v5`.
+- `package-lock.json` nutzt wieder die offizielle npm-Registry; `npm ci` läuft damit auch in CI und Release.
+- Demo-GIF, Generator und npm-Befehl entfernt; README, Datenschutz, Store-Texte und Release-Anleitung aktualisiert.
+
 ## 1.1.7
 
 - Die Linien in „Weiß“ sind kräftiger: 45 % statt 30 % Deckkraft. Sie sind damit auch auf einem hellen Bildschirm klar zu sehen.

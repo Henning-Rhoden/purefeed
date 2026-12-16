@@ -57,6 +57,13 @@ test('options shows current version in its about dialog', async ({ page }) => {
   await page.locator('#open').click();
   await expect(page.locator('#version')).toHaveText(version);
 });
+test('contrast slider range is 20 to 100 percent in popup and options', async ({ page }) => {
+  for (const file of ['popup.html', 'options.html']) {
+    await page.goto(fileUrl(file));
+    await expect(page.locator('#contrast')).toHaveAttribute('min', '20');
+    await expect(page.locator('#contrast')).toHaveAttribute('max', '100');
+  }
+});
 test('about dialog opens and closes', async ({ page }) => {
   await page.goto(fileUrl('popup.html'));
   await page.locator('#open').click();

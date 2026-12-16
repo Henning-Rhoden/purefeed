@@ -1,12 +1,21 @@
 # Chrome Web Store – Veröffentlichungshinweise
 
-PureFeed 1.1.7 bietet eine ruhige Leseansicht für X mit Typografie, Filtern und Ausnahmen, Artikelansicht für bereits geladene Thread-Beiträge, Markdown-Export sowie optionaler Übersetzung in eine wählbare Zielsprache. PureFeed ist unabhängig von X.
+PureFeed 1.1.8 bietet eine ruhige Leseansicht für X mit Typografie, Filtern und Ausnahmen, Artikelansicht für bereits geladene Thread-Beiträge, Markdown-Export sowie optionaler Übersetzung in eine wählbare Zielsprache. PureFeed ist unabhängig von X.
 
 ## Zugriff und Datenschutz
 
 Die Extension benötigt Seitenzugriff auf `https://x.com/*` und `https://twitter.com/*`, um Inhalte lokal zu lesen und die Darstellung zu verändern; die benannte Berechtigung ist `storage`. Einstellungen einschließlich Wortfilter und Ausnahmen können über `chrome.storage.sync` mit einem Google-Konto synchronisiert werden. Kein eigener PureFeed-Server und keine eigene Analytik. Übersetzung und Vorlesen verwenden Browser-/Stimmendienste; einige Stimmen können Text an den Anbieter senden. Die vollständige Erklärung steht in `docs/privacy.html` und `PRIVACY.md`; sie wird über GitHub Pages veröffentlicht.
 
-## Version 1.1.7
+## Version 1.1.8
+
+- Kontrastregler in Optionsseite und Popup einheitlich von 20 % bis 100 %.
+- Popup-Eingaben werden beim schnellen Schließen sofort gespeichert.
+- Artikelansicht und Vorlesen halten die Feed-Reihenfolge; Suchwechsel leert alte Treffer.
+- Status-Links mit Query, Foto-Pfad oder `/i/status/<id>` werden erkannt.
+- Reproduzierbares ZIP und `dist/SHA256SUMS`; Lockfile nutzt die offizielle npm-Registry.
+- Demo-Verweise und Demo-Generator entfernt; Doku auf 1.1.8 aktualisiert.
+
+Aus 1.1.7:
 
 - Zen ist standardmäßig aus; der Knopf unten rechts schaltet die Leseansicht ein.
 - Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen; der Kontrast wirkt in jedem Thema.

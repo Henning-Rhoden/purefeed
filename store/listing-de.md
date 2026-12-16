@@ -72,7 +72,7 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.1.7: Zen ist standardmäßig aus. Weiß, Sepia und Nacht färben die ganze Seite einfarbig,
-und der Kontrast wirkt in jedem Thema. Reposts und Anzeigen werden zuverlässiger erkannt.
-Enthalten sind weiterhin Sicherung, Artikelansicht im Feed sowie die Schalter für Reposts
-und Vorschläge.
+Version 1.1.8: Der Kontrastregler reicht auch in den Einstellungen von 20 % bis 100 %, das Popup
+speichert Eingaben beim schnellen Schließen sofort, und Artikelansicht sowie Vorlesen halten die
+Feed-Reihenfolge. Status-Links mit Query, Foto-Pfad oder /i/status werden erkannt. Das ZIP ist
+reproduzierbar und die Doku ist aktualisiert.

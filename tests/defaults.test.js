@@ -367,6 +367,10 @@ test('statusAuthor accepts only canonical X/Twitter status links', () => {
   assert.strictEqual(statusAuthor('https://twitter.com/carol/status/3'), 'carol');
   assert.strictEqual(statusAuthor('https://evil.example/alice/status/1'), '');
   assert.strictEqual(statusAuthor('https://x.com/alice'), '');
+  assert.strictEqual(statusAuthor('https://x.com/alice/status/1001?s=20'), 'alice');
+  assert.strictEqual(statusAuthor('/alice/status/1001/photo/1'), 'alice');
+  assert.strictEqual(statusAuthor('https://x.com/bob/status/2#thread'), 'bob');
+  assert.strictEqual(statusAuthor('https://evil.example/alice/status/1?s=20'), '');
 });
 
 // --- Summary ---

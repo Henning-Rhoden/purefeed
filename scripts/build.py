@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Create a small, explicitly allowlisted loadable Chrome extension ZIP."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import hashlib
 import json
 
 root = Path(__file__).resolve().parent.parent
@@ -26,10 +27,18 @@ missing = required.difference(files)
 if missing:
     raise SystemExit('Manifest resources missing from build allowlist: ' + ', '.join(sorted(missing)))
 out.parent.mkdir(exist_ok=True)
-with ZipFile(out, 'w', ZIP_DEFLATED) as z:
+# Fixed metadata makes the ZIP byte-for-byte reproducible across builds.
+fixed_time = (2026, 1, 1, 12, 0, 0)
+with ZipFile(out, 'w', ZIP_DEFLATED, compresslevel=9) as z:
     for name in sorted(files):
-        z.write(root / name, name)
+        info = ZipInfo(name, date_time=fixed_time)
+        info.compress_type = ZIP_DEFLATED
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        z.writestr(info, (root / name).read_bytes())
 with ZipFile(out) as check:
     if check.testzip() is not None or not required.issubset(check.namelist()):
         raise SystemExit('Package integrity check failed')
+digest = hashlib.sha256(out.read_bytes()).hexdigest()
+(out.parent / 'SHA256SUMS').write_text(f'{digest}  {out.name}\n', encoding='utf-8')
 print(out)

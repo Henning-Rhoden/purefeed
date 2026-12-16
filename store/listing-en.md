@@ -19,8 +19,8 @@ promoted cards, you get a clear magazine column with comfortable typography.
   contrast are adjustable.
 - **Zen mode:** one click on “Zen” or `Alt` + `Z` hides distractions. The button is green when Zen is
   on and red when it is off.
-- **Article view:** loaded threads can be read as one article, with reading time, progress and
-  Markdown export.
+- **Article view:** loaded threads and the feed can be read as one article, with reading time,
+  progress and Markdown export.
 - **Narration:** posts can be read aloud with a browser or system voice.
 - **Translation:** foreign-language posts can be translated into a selected target language when
   Chrome supports the language pair.
@@ -68,6 +68,7 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.1.7: Zen is off by default. White, sepia and night colour the whole page evenly, and
-contrast works in every theme. Reposts and ads are detected more reliably. Backup, article view in
-the feed and the repost and suggestion switches are still included.
+Version 1.1.8: The contrast slider ranges from 20 % to 100 % on the options page too, the popup
+saves inputs immediately when closed quickly, and article view and narration keep the feed order.
+Status links with query, photo path or /i/status are recognised. The ZIP is reproducible and the
+docs are updated.

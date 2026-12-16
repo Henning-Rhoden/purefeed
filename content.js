@@ -3,6 +3,7 @@
 
 let s = { ...DEFAULTS },
   path = '',
+  viewKey = '',
   followed = false,
   queued = false,
   raf = 0;
@@ -118,7 +119,9 @@ function scan() {
   }
 
   const page = location.pathname.match(/^\/[^/]+\/status\/\d+/)?.[0] ?? location.pathname;
-  if (page !== path) {
+  const view = page === location.pathname ? page + location.search : page;
+  if (view !== viewKey || page !== path) {
+    viewKey = view;
     path = page;
     thread.clear();
     feed.clear();
@@ -150,14 +153,20 @@ function scan() {
   const status = path.match(/^\/([^/]+)\/status\//);
   const filter = rebuildFilter();
   const posts = self.PF_PARSER ? self.PF_PARSER.findPosts() : fallbackFindPosts();
-  const statusUser = status ? status[1].toLowerCase() : '';
   const openedId = status ? path.split('/').pop() : null;
+  const openedPost = openedId ? posts.find((post) => post.id === openedId) : null;
+  let statusUser = status ? status[1].toLowerCase() : '';
+  // /i/status/<id> is a valid X link, but the author is only known from the opened post.
+  if (statusUser === 'i' && openedPost)
+    statusUser = (statusAuthor(openedPost.href) || openedPost.handle || '').toLowerCase() || statusUser;
   let threadMutated = false;
 
   // Rebuild filter set from posts currently in the DOM (avoid stale IDs)
   hidden.clear();
   // Re-evaluate adjacency every scan; do not permanently blacklist a post.
   const aside = new Set();
+  const feedOrder = [];
+  const seenFeed = new Set();
 
   for (const post of posts) {
     const a = post.node;
@@ -235,16 +244,47 @@ function scan() {
           prevEntry.lang !== lang ||
           !sameList(prevEntry.imgs, imgs) ||
           !sameList(prevEntry.imgAlts, imgAlts) ||
-          prevEntry.isAd !== isAd
+          prevEntry.isAd !== isAd ||
+          prevEntry.handle !== (author || post.handle?.toLowerCase() || '')
         ) {
-          target.set(id, { text, lang, imgs, imgAlts, isAd });
+          target.set(id, {
+            text,
+            lang,
+            imgs,
+            imgAlts,
+            isAd,
+            handle: author || post.handle?.toLowerCase() || ''
+          });
           threadMutated = true;
         }
-        if (inFeed && feed.size > MAX_FEED) feed.delete(feed.keys().next().value);
+        if (inFeed && !seenFeed.has(id)) {
+          seenFeed.add(id);
+          feedOrder.push(id);
+        }
       }
     }
 
     a.classList.toggle('pf-ad', blockedAd);
+  }
+
+  // Keep the loaded feed in DOM display order so newly prepended posts lead
+  // the article and read-aloud views too. Posts no longer in the DOM stay
+  // available after the current view until the 200-post cap removes them.
+  if (!status) {
+    const ordered = new Map();
+    for (const id of feedOrder) if (feed.has(id)) ordered.set(id, feed.get(id));
+    for (const [id, entry] of feed) if (!ordered.has(id)) ordered.set(id, entry);
+    while (ordered.size > MAX_FEED) {
+      let last;
+      for (const id of ordered.keys()) last = id;
+      ordered.delete(last);
+    }
+    const oldKeys = [...feed.keys()],
+      newKeys = [...ordered.keys()];
+    if (oldKeys.length !== newKeys.length || oldKeys.some((id, i) => id !== newKeys[i])) {
+      feed.clear();
+      for (const [id, entry] of ordered) feed.set(id, entry);
+    }
   }
 
   // Remove stale styling when the thread option is switched off.

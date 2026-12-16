@@ -1,12 +1,12 @@
-# PureFeed 1.1.7 – Release-Anleitung
+# PureFeed 1.1.8 – Release-Anleitung
 
-**Stand:** 13. Dezember 2026  
-**Status:** vorbereitet, nicht veröffentlicht.
+**Stand:** 16. Dezember 2026  
+**Status:** GitHub-Release `v1.1.7` ist veröffentlicht; diese Anleitung bereitet Version 1.1.8 vor.
 
 ## Feste Angaben
 
-- Version: **1.1.7**
-- Git-Tag: **v1.1.7**
+- Version: **1.1.8**
+- Git-Tag: **v1.1.8**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch, Englisch**
 - Sichtbarkeit: **Öffentlich**
@@ -17,8 +17,8 @@
 
 ## Dateien
 
-- `dist/purefeed-1.1.7-extension.zip` – Store- und GitHub-ZIP
-- `dist/SHA256SUMS` – Prüfsumme
+- `dist/purefeed-1.1.8-extension.zip` – Store- und GitHub-ZIP
+- `dist/SHA256SUMS` – Prüfsumme, wird von `npm run pack` erzeugt
 - `store/screenshots/01-lesen.png`, `02-x-mit-zen.png`, `03-lesen.png`, `04-filter.png`, `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
 - `store/permissions.md` – Berechtigungsbegründung
@@ -49,17 +49,18 @@ npm run test:all
 npm run pack
 ```
 
-Das ZIP liegt unter `dist/`. Prüfsumme erzeugen:
+Das ZIP und die Prüfsumme liegen unter `dist/`. `npm run pack` erzeugt beides
+reproduzierbar; bei unverändertem Inhalt ist der SHA-256-Wert gleich:
 
 ```bash
-sha256sum dist/purefeed-1.1.7-extension.zip > dist/SHA256SUMS
 cat dist/SHA256SUMS
+cd dist && sha256sum -c SHA256SUMS
 ```
 
 ZIP-Inhalt prüfen:
 
 ```bash
-unzip -l dist/purefeed-1.1.7-extension.zip
+unzip -l dist/purefeed-1.1.8-extension.zip
 ```
 
 Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Dateien enthalten sein.
@@ -69,7 +70,7 @@ Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Date
 ```bash
 rm -rf /tmp/purefeed-release
 mkdir -p /tmp/purefeed-release
-unzip -q dist/purefeed-1.1.7-extension.zip -d /tmp/purefeed-release
+unzip -q dist/purefeed-1.1.8-extension.zip -d /tmp/purefeed-release
 PF_EXTENSION_DIR=/tmp/purefeed-release npx playwright test tests/e2e/extension.spec.js tests/e2e/regressions.spec.js
 ```
 
@@ -78,39 +79,35 @@ Danach in `chrome://extensions` als entpackte Erweiterung laden und X öffnen. P
 - Zen-Button ist sichtbar und wechselt grün/rot.
 - „Vorlesen“ und „Artikel“ liegen über X' Chat- und Grok-Buttons.
 - Popup und Optionsseite sind 420 px breit.
+- Der Kontrastregler reicht in Popup und Optionsseite von 20 % bis 100 %.
+- Eine Texteingabe im Popup bleibt auch beim schnellen Schließen gespeichert.
 - Keine Konsolenfehler.
 
 ## 4. GitHub-Repository
 
-Lokal liegt ein Git-Repository mit Commit vor. Der Tag `v1.1.0` wird vor dem Push gesetzt. Es wurde **nicht** gepusht.
-
-Auf GitHub ein leeres Repository anlegen, dann:
+Das Repository ist öffentlich und `main` ist gepusht. Nach dem lokalen Commit:
 
 ```bash
-git remote add origin https://github.com/rhodenhenning-commits/purefeed.git
-git push -u origin main
-git push origin v1.1.0
+git push origin main
+git tag -a v1.1.8 -m "PureFeed 1.1.8"
+git push origin v1.1.8
 ```
 
 Der Tag startet `.github/workflows/release.yml`. Der Workflow:
 
 1. prüft Tag und Manifest-Version,
 2. führt die Tests aus,
-3. baut das ZIP,
-4. testet das entpackte ZIP,
-5. erstellt das GitHub-Release und hängt das ZIP an.
+3. baut das ZIP samt `dist/SHA256SUMS`,
+4. prüft die Prüfsumme und testet das entpackte ZIP,
+5. erstellt das GitHub-Release und hängt ZIP und Prüfsumme an.
 
-Nach dem Lauf prüfen: Release `v1.1.0`, ZIP vorhanden, Release-Text korrekt.
+Nach dem Lauf prüfen: Release `v1.1.8`, ZIP und `SHA256SUMS` vorhanden, Release-Text korrekt.
 
-Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.1.0` anhängen und `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
+Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.1.8` anhängen und den Inhalt von `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
 
-## 5. GitHub Pages
+## 5. Datenschutzseite
 
-Im Repository: **Settings → Pages**
-
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/docs**
+Die Datenschutzseite liegt unter `docs/privacy.html` und muss mit `PRIVACY.md` inhaltlich übereinstimmen. `npm run privacy:sync` kopiert sie in das Repository `purefeed-privacy` und pusht sie direkt; vorher prüfen, ob die Änderungen freigegeben sind.
 
 Nach dem Deployment öffnen:
 
@@ -118,12 +115,12 @@ Nach dem Deployment öffnen:
 https://rhodenhenning-commits.github.io/purefeed-privacy/
 ```
 
-Die Seite muss ohne Login erreichbar sein. Diese URL in die Store-Texte und in `store/privacy-answers.md` eintragen.
+Die Seite muss ohne Login erreichbar sein.
 
 ## 6. Chrome Web Store
 
 1. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) anmelden.
-2. Neues Element anlegen und `dist/purefeed-1.1.7-extension.zip` hochladen.
+2. `dist/purefeed-1.1.8-extension.zip` hochladen.
 3. Store-Listing aus `store/listing-de.md` und `store/listing-en.md` eintragen.
 4. Screenshots aus `store/screenshots/` in dieser Reihenfolge hochladen.
 5. Berechtigungen mit `store/permissions.md` begründen.

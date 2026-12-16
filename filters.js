@@ -49,7 +49,7 @@ function statusAuthor(href) {
   try {
     const url = new URL(href, location.origin);
     if (url.protocol !== 'https:' || !['x.com', 'twitter.com'].includes(url.hostname.toLowerCase())) return '';
-    return url.pathname.match(/^\/([a-z0-9_]{1,15})\/status\/\d+\/?$/i)?.[1]?.toLowerCase() || '';
+    return url.pathname.match(/^\/([a-z0-9_]{1,15})\/status\/\d+(?:\/|$)/i)?.[1]?.toLowerCase() || '';
   } catch (_) {
     return '';
   }

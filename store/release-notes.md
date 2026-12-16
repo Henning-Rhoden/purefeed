@@ -1,18 +1,22 @@
-# Was ist neu? – 1.1.7
+# Was ist neu? – 1.1.8
 
-Fehlerbehebungen und ein neuer Standard.
+Fehlerbehebungen und ein sauberer Build.
 
-- **Zen ist standardmäßig aus:** Nach der Installation bleibt X unverändert. Der Zen-Knopf unten rechts schaltet die Leseansicht ein.
-- **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten.
-- **Kontrast:** Der Regler wirkt jetzt in jedem Thema.
-- **Sepia und Kontrast deutlicher:** Sepia ist dunkler (`#cdb99a`, Text `#7a5332`); der Kontrastregler reicht von 20 % bis 100 %.
-- **Rahmen und Knöpfe:** Beiträge haben Trennlinien, die Spalte einen Rand. Die Knöpfe haben eine feste Fläche mit Rand und Schatten, auch in „Weiß“ sichtbar.
-- **Robuster:** Die Farben werden direkt gesetzt, damit kein anderes Stylesheet sie überschreibt. Fehlgeschlagenes Speichern wird einmal wiederholt.
-- **Reposts und Anzeigen:** Die Beschriftungen werden auch erkannt, wenn X sie in Links oder Absätze setzt. Die deutsche Form „hat repostet“ ist ergänzt.
+- **Kontrast in den Einstellungen:** Der Regler reicht jetzt auch in der Optionsseite von 20 % bis 100 %. Gespeicherte Werte unter 70 % werden nicht mehr als 70 % angezeigt.
+- **Popup speichert sofort:** Texteingaben gehen beim schnellen Schließen nicht mehr verloren.
+- **Feed-Reihenfolge:** Artikelansicht und Vorlesen folgen der Anzeigereihenfolge, auch wenn X neue Beiträge oben einfügt. Ein Wechsel der Suchanfrage leert alte Treffer.
+- **Status-Links:** Links mit `?s=20`, `/photo/1` oder `/i/status/<id>` werden erkannt; Thread und Autor bleiben korrekt.
+- **Build und CI:** Das ZIP ist reproduzierbar, `dist/SHA256SUMS` wird automatisch erzeugt und das Lockfile nutzt die offizielle npm-Registry.
 
 ## Grenzen
 
 Reposts, Vorschläge und Anzeigen erkennt PureFeed an kurzen Beschriftungen. Das ist eine Heuristik und keine Garantie. Vorschläge von X konnten nicht mit echten Daten geprüft werden.
+
+## Enthalten aus 1.1.7
+
+- Zen ist standardmäßig aus; der Knopf unten rechts schaltet die Leseansicht ein.
+- Weiß, Sepia und Nacht färben die ganze Seite einfarbig; der Kontrast wirkt in jedem Thema.
+- Reposts und Anzeigen werden auch in Links oder Absätzen erkannt; „hat repostet“ ist ergänzt.
 
 ## Enthalten aus 1.1.0
 

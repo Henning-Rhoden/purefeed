@@ -8,8 +8,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache: npm
@@ -26,8 +26,8 @@ jobs:
           CI: 'true'
           PW_WORKERS: '2'
       - run: npm run pack
-      - name: Create checksum
-        run: sha256sum dist/purefeed-*-extension.zip > dist/SHA256SUMS
+      - name: Verify checksum
+        run: cd dist && sha256sum -c SHA256SUMS
       - name: Verify packaged extension in Chromium
         run: |
           mkdir -p "$RUNNER_TEMP/purefeed-build"

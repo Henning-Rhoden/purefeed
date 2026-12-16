@@ -4,20 +4,22 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.1.7** · Chrome extension · English & German · GPLv3
+**Version 1.1.8** · Chrome extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Demo
+## Version 1.1.8
 
-<img src="docs/demo-zen.gif" alt="Recording: Zen is switched on and the feed becomes a calm reading column" width="760">
+- **Contrast in the options:** The slider now also ranges from 20 % to 100 % on the options page; saved values below 70 % are no longer displayed as 70 %.
+- **Nothing is lost on close:** Text inputs in the popup are saved immediately when you leave, even if the 800 ms delay is still running.
+- **Feed order:** Article view and narration follow the display order in the feed, even when X prepends new posts. Changing the search query clears old results.
+- **Status links:** Links with `?s=20`, `/photo/1` or `/i/status/<id>` are recognised; the thread and author assignment stay correct.
+- **Clean build:** `npm run pack` creates a reproducible ZIP and `dist/SHA256SUMS`. The lockfile uses the official npm registry.
+- **Docs:** README, privacy policy, store texts and release guide are updated for 1.1.8; the demo GIF was removed.
 
-Real recording of the extension on a demo page: Zen is off, then one click, and
-the feed becomes a calm column. Switch it with the button in the lower right.
-
-## Version 1.1.7
+From 1.1.7:
 
 - **Zen is off by default:** After installation X stays unchanged. The Zen button at the bottom right turns the reading view on.
 - **Colours reach the whole page:** White, sepia and night colour the page evenly, including the page header and the cells. A theme change survives a reload, and contrast works in every theme.
@@ -90,7 +92,7 @@ The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIV
 - The backup file holds all settings in plain text, including the word filter and exceptions. Keep it private.
 - Reposts and suggestions are recognised by their short label. Interface languages other than German and English are not detected.
 - The interface is German and English. Other browser languages see the German interface.
-- The lowest contrast value is 70 %. Lower values hurt readability, so the range is limited on purpose.
+- The contrast slider ranges from 20 % to 100 %. Lower values make the text lighter; 100 % shows it in the full text colour.
 - Counts are visible by default. The “Metrics” option hides likes, reposts and views; the reply count stays visible.
 - Action bars always stay visible. On your own posts only the avatar and the repeated author line are hidden.
 - When X already translated a post, PureFeed shows only X's own “Show original” row.

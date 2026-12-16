@@ -4,7 +4,7 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.1.7** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.1.8** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
 
 > ### ⬇ [PureFeed herunterladen](https://github.com/rhodenhenning-commits/purefeed/releases/latest) · [Installation](#installation)
 >
@@ -15,13 +15,6 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 ---
 
-## Demo
-
-<img src="docs/demo-zen.gif" alt="Aufnahme: Zen wird eingeschaltet, der Feed wird zur ruhigen Lesespalte" width="760">
-
-Echte Aufnahme der Erweiterung auf einer Demo-Seite: Zen ist aus, dann ein Klick,
-und der Feed wird zur ruhigen Spalte. Umschalten mit dem Knopf unten rechts.
-
 ## Ein ruhigerer Feed – auf deine Art
 
 | Lesen                                                                         | Gestalten                                                                 | Ablenkungen reduzieren                                                        |
@@ -31,7 +24,16 @@ und der Feed wird zur ruhigen Spalte. Umschalten mit dem Knopf unten rechts.
 
 Zen ist standardmäßig aus; der Knopf unten rechts schaltet es ein. Danach ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
-## Version 1.1.7
+## Version 1.1.8
+
+- **Kontrast in den Einstellungen:** Der Regler reicht jetzt auch in der Optionsseite von 20 % bis 100 %; gespeicherte Werte unter 70 % werden nicht mehr als 70 % angezeigt.
+- **Nichts geht beim Schließen verloren:** Texteingaben im Popup werden beim Verlassen sofort gespeichert, auch wenn die 800-ms-Verzögerung noch läuft.
+- **Feed-Reihenfolge:** Artikelansicht und Vorlesen folgen der Anzeigereihenfolge im Feed, auch wenn X neue Beiträge oben einfügt. Ein Wechsel der Suchanfrage leert die alten Treffer.
+- **Status-Links:** Links mit `?s=20`, `/photo/1` oder `/i/status/<id>` werden erkannt; der Thread und die Autorenzuordnung bleiben korrekt.
+- **Sauberer Build:** `npm run pack` erzeugt ein reproduzierbares ZIP und `dist/SHA256SUMS`. Das Lockfile nutzt die offizielle npm-Registry.
+- **Doku:** README, Datenschutz, Store-Texte und Release-Anleitung sind auf 1.1.8 aktualisiert; das Demo-GIF wurde entfernt.
+
+Aus 1.1.7:
 
 - **Zen ist standardmäßig aus:** Nach der Installation bleibt X zunächst unverändert. Der Zen-Knopf unten rechts schaltet die Leseansicht ein.
 - **Farben greifen überall:** Weiß, Sepia und Nacht färben die ganze Seite einfarbig, auch Seitenkopf und Zellen. Der Themenwechsel bleibt nach dem Neuladen erhalten, und der Kontrast wirkt in jedem Thema.
@@ -95,7 +97,7 @@ Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und
 - Die Sicherungsdatei enthält alle Einstellungen im Klartext, auch Wortfilter und Ausnahmen. Sie gehört nicht in fremde Hände.
 - Reposts und Vorschläge werden an ihrer kurzen Beschriftung erkannt. Andere Oberflächensprachen als Deutsch und Englisch werden nicht erkannt.
 - Die Oberfläche gibt es auf Deutsch und Englisch. Andere Browsersprachen sehen die deutsche Oberfläche.
-- Der niedrigste Kontrastwert ist 70 %. Darunter leidet die Lesbarkeit; der Wert ist bewusst begrenzt.
+- Der Kontrastregler reicht von 20 % bis 100 %. Niedrige Werte machen den Text heller; 100 % zeigt ihn in der vollen Textfarbe.
 - Zahlen sind standardmäßig sichtbar. Die Option „Zahlen“ blendet Likes, Reposts und Aufrufe aus; die Zahl der Antworten bleibt sichtbar.
 - Aktionsleisten bleiben immer sichtbar. Bei eigenen Beiträgen verschwinden nur Avatar und doppelte Autorenzeile.
 - Hat X einen Beitrag bereits übersetzt, zeigt PureFeed nur noch X' eigene Zeile „Original zeigen“.

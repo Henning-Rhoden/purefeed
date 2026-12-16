@@ -269,3 +269,74 @@ test('ads are excluded from article and export when ad filtering is enabled, inc
     await context.close();
   }
 });
+
+test('popup saves pending text input when closed before the debounce ends', async () => {
+  const { context, popup, ext } = await setup();
+  try {
+    await popup.locator('label:has(#t3)').click();
+    await popup.locator('#keywords').fill('kurz vor schliessen');
+    await popup.close();
+    const check = await context.newPage();
+    await check.goto(`chrome-extension://${ext}/options.html`);
+    await expect
+      .poll(() => check.evaluate(() => chrome.storage.sync.get('keywords').then((v) => v.keywords)))
+      .toBe('kurz vor schliessen');
+  } finally {
+    await context.close();
+  }
+});
+
+test('feed article follows display order after prepending posts and a search query change clears old posts', async () => {
+  const { context } = await setup();
+  try {
+    const html = cell('alice', '1001', 'Erster Beitrag') + cell('alice', '1002', 'Zweiter Beitrag');
+    const { page, errors } = await mock(context, html, 'https://x.com/search?q=eins');
+    await page.locator('#pf-host').locator('#pf-open').click();
+    const article = page.locator('#pf-host').locator('#pf-reader article');
+    await expect(article).toContainText('Erster Beitrag');
+    await page.locator('#pf-host').locator('[data-pf-action="close-reader"]').click();
+    await page.evaluate(
+      (extra) => {
+        document.querySelector('#timeline').insertAdjacentHTML('afterbegin', extra);
+      },
+      cell('alice', '1003', 'Neuester Beitrag')
+    );
+    await expect
+      .poll(async () => {
+        await page.locator('#pf-host').locator('#pf-open').click();
+        const text = await article.textContent();
+        await page.locator('#pf-host').locator('[data-pf-action="close-reader"]').click();
+        return text;
+      })
+      .toMatch(/Neuester Beitrag[\s\S]*Erster Beitrag[\s\S]*Zweiter Beitrag/);
+    // Same-path search change: drop one old post from the DOM and update the query.
+    await page.evaluate(() => {
+      document.querySelector('#p1001').closest('[data-testid="cellInnerDiv"]').remove();
+      window.history.pushState({}, '', '/search?q=zwei');
+      document.querySelector('#p1002 [data-testid="tweetText"]').firstChild.data = 'Zweiter Beitrag neu';
+    });
+    await page.waitForTimeout(700);
+    await page.locator('#pf-host').locator('#pf-open').click();
+    await expect(article).not.toContainText('Erster Beitrag');
+    await expect(article).toContainText('Zweiter Beitrag neu');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('/i/status links identify the opened author and include thread posts', async () => {
+  const { context } = await setup();
+  try {
+    const html = cell('alice', '1001', 'Start') + cell('alice', '1002', 'Weiter');
+    const { page, errors } = await mock(context, html, 'https://x.com/i/status/1001');
+    await page.locator('#pf-host').locator('#pf-open').click();
+    const article = page.locator('#pf-host').locator('#pf-reader article');
+    await expect(article).toContainText('Start');
+    await expect(article).toContainText('Weiter');
+    await expect(page.locator('#p1002')).toHaveAttribute('data-pf-own', '');
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});

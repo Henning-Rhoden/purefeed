@@ -5,7 +5,6 @@ node_modules/
 /playwright/.cache/
 dist/
 store/.raw/
-store/.demo-frames/
 
 # User-provided icon reference
 b_erstelle_mir_incon_1.webp
