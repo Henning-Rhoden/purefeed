@@ -4,12 +4,13 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.1.8** · Chrome-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.1.8** · Chrome- und Edge-Erweiterung · Deutsch & Englisch · GPLv3
 
 > ### ⬇ [PureFeed herunterladen](https://github.com/rhodenhenning-commits/purefeed/releases/latest) · [Installation](#installation)
 >
-> Noch nicht im Chrome Web Store. ZIP entpacken, `chrome://extensions` öffnen,
-> den Entwicklermodus einschalten und den Ordner mit `manifest.json` laden.
+> Noch nicht im Chrome Web Store oder Microsoft Edge Add-ons Store. ZIP entpacken,
+> in Chrome oder Microsoft Edge den Entwicklermodus einschalten und den Ordner mit
+> `manifest.json` laden.
 
 [English documentation](README.en.md) · [Installation](#installation) · [Datenschutz](#datenschutz) · [Lizenz](#lizenz)
 
@@ -49,7 +50,7 @@ Die Korrekturen aus 1.0.1 stehen im [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Funktionen seit 0.13.0
 
-- **Zielsprache:** In „Lesen“ Deutsch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Japanisch oder Koreanisch auswählen. Die tatsächliche Verfügbarkeit hängt von Chrome und dem Sprachpaar ab.
+- **Zielsprache:** In „Lesen“ Deutsch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Japanisch oder Koreanisch auswählen. Die tatsächliche Verfügbarkeit hängt vom Browser und dem Sprachpaar ab.
 - **Artikel speichern:** In der geöffneten Artikelansicht „Als Markdown speichern“ wählen. Exportiert wird eine lokale Momentaufnahme der angezeigten, bereits geladenen Beiträge. Bilder werden als HTTPS-Links eingebunden, nicht mitgespeichert; beim Öffnen können externe Server kontaktiert werden. Die Thread-Zuordnung ist heuristisch und möglicherweise unvollständig oder fehlerhaft.
 - **Wortfilter-Ausnahmen:** Unter „Filter“ Begriffe oder Konten wie `@konto` kommagetrennt eintragen. Passende Beiträge umgehen nur den Wortfilter; der Anzeigenfilter bleibt unabhängig aktiv.
 
@@ -69,23 +70,32 @@ Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 
 ## Installation
 
-1. Das Erweiterungs-ZIP entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
-2. In Chrome `chrome://extensions` öffnen und den **Entwicklermodus** aktivieren.
-3. **Entpackte Erweiterung laden** auswählen und den entpackten Ordner öffnen.
-4. X neu laden und PureFeed über das Erweiterungssymbol öffnen.
+Das Erweiterungs-ZIP von [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
 
-Das aktuelle ZIP liegt unter [Releases](https://github.com/rhodenhenning-commits/purefeed/releases).
+### Chrome
 
-**Shortcut:** Standardmäßig schaltet `Alt` + `Z` den Zen-Modus im aktiven X-Tab um. Die Belegung kann unter `chrome://extensions/shortcuts` geändert werden. Das Popup zeigt den Standard, nicht zwingend deine persönliche Belegung.
+1. `chrome://extensions` öffnen und den **Entwicklermodus** aktivieren.
+2. **Entpackte Erweiterung laden** auswählen und den entpackten Ordner öffnen.
+3. X neu laden und PureFeed über das Erweiterungssymbol öffnen.
+
+### Microsoft Edge
+
+1. `edge://extensions` öffnen und den **Entwicklermodus** einschalten.
+2. **Entpackte Erweiterung laden** auswählen und den entpackten Ordner öffnen.
+3. X neu laden und PureFeed über das Erweiterungssymbol öffnen.
+
+PureFeed ist noch nicht im Microsoft Edge Add-ons Store. Die Einreichung ist unter [`store/edge/`](store/edge/) vorbereitet; bis zur Freigabe gilt die Installation über den entpackten Ordner.
+
+**Shortcut:** Standardmäßig schaltet `Alt` + `Z` den Zen-Modus im aktiven X-Tab um. Die Belegung kann unter `chrome://extensions/shortcuts` oder in Microsoft Edge unter `edge://extensions/shortcuts` geändert werden. Das Popup zeigt den Standard, nicht zwingend deine persönliche Belegung.
 
 ## Datenschutz
 
 PureFeed betreibt keinen eigenen Server und verwendet keine eigene Analytik. Um die Darstellung zu verändern, benötigt die Erweiterung Zugriff auf Seiten unter `https://x.com/*` und `https://twitter.com/*`. Als benannte Berechtigung wird `storage` verwendet.
 
-Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und [PRIVACY.md](PRIVACY.md).
+Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und [PRIVACY.md](PRIVACY.md). Für Microsoft Edge gibt es die Fassung [docs/privacy-edge.html](docs/privacy-edge.html) und [PRIVACY-EDGE.md](PRIVACY-EDGE.md).
 
-- Einstellungen **einschließlich Wortfilter- und Ausnahmeliste** liegen in `chrome.storage.sync` und können bei aktivierter Chrome-Synchronisierung mit deinem Google-Konto abgeglichen werden.
-- Die optionale Übersetzung nutzt Chromes Translator-API. Verfügbarkeit, Modell-Download und Verarbeitung hängen von Chrome und dem Sprachpaar ab.
+- Einstellungen **einschließlich Wortfilter- und Ausnahmeliste** liegen in `chrome.storage.sync` und können bei aktivierter Chrome- oder Edge-Synchronisierung mit deinem Google- bzw. Microsoft-Konto abgeglichen werden.
+- Die optionale Übersetzung nutzt die Translator-API von Chrome oder Microsoft Edge. Verfügbarkeit, Modell-Download und Verarbeitung hängen vom Browser und dem Sprachpaar ab.
 - Manche Vorlesestimmen können Text an den jeweiligen Anbieter übertragen. Beitragsbilder werden von ihren jeweiligen Bildservern geladen.
 - X und Browseranbieter verarbeiten Daten nach ihren eigenen Bedingungen.
 

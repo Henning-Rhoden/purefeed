@@ -4,7 +4,7 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.1.8** · Chrome extension · English & German · GPLv3
+**Version 1.1.8** · Chrome and Edge extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
@@ -64,23 +64,32 @@ More views are available in the [`docs/`](docs/) folder.
 
 ## Installation
 
-1. Unzip the extension package. The extracted folder should directly contain `manifest.json`.
-2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-3. Select **Load unpacked** and choose the extracted folder.
-4. Reload X and open PureFeed using its extension icon.
+Download and unzip the extension package from [Releases](https://github.com/rhodenhenning-commits/purefeed/releases). The extracted folder should directly contain `manifest.json`.
 
-The current ZIP is on the [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) page.
+### Chrome
 
-**Shortcut:** By default, `Alt` + `Z` toggles Zen mode while an X tab is active. You can change it at `chrome://extensions/shortcuts`. The popup shows the default shortcut, not necessarily your customized binding.
+1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
+2. Select **Load unpacked** and choose the extracted folder.
+3. Reload X and open PureFeed using its extension icon.
+
+### Microsoft Edge
+
+1. Open `edge://extensions` in Microsoft Edge and enable **Developer mode**.
+2. Select **Load unpacked** and choose the extracted folder.
+3. Reload X and open PureFeed using its extension icon.
+
+PureFeed is not yet in the Microsoft Edge Add-ons store. The submission files are prepared in [`store/edge/`](store/edge/); until approval, use the unpacked installation.
+
+**Shortcut:** By default, `Alt` + `Z` toggles Zen mode while an X tab is active. You can change it at `chrome://extensions/shortcuts` or in Microsoft Edge at `edge://extensions/shortcuts`. The popup shows the default shortcut, not necessarily your customized binding.
 
 ## Privacy
 
 PureFeed has no server or analytics of its own. It needs access to `https://x.com/*` and `https://twitter.com/*` to read and change the page. Its named extension permission is `storage`.
 
-The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIVACY.md](PRIVACY.md).
+The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIVACY.md](PRIVACY.md). For Microsoft Edge, see [docs/privacy-edge.html](docs/privacy-edge.html) and [PRIVACY-EDGE.md](PRIVACY-EDGE.md).
 
-- Settings, **including keyword filters and exceptions**, are stored in `chrome.storage.sync` and may sync with your Google account when Chrome sync is enabled.
-- Optional translation uses Chrome's Translator API. Availability, model downloads, and processing depend on Chrome and the language pair.
+- Settings, **including keyword filters and exceptions**, are stored in `chrome.storage.sync` and may sync with your Google or Microsoft account when Chrome or Edge sync is enabled.
+- Optional translation uses the Translator API of Chrome or Microsoft Edge. Availability, model downloads, and processing depend on the browser and the language pair.
 - Some speech voices may send text to their providers. Post images load from their respective image servers.
 - X and browser providers process data under their own terms.
 
