@@ -62,23 +62,23 @@ test('manifest structure', () => {
   assert.ok(m.permissions?.includes('storage'));
   const js = m.content_scripts[0].js;
   for (const file of [
-    'defaults.js',
-    'parser.js',
-    'common.js',
-    'worker-core.js',
-    'worker-bridge.js',
-    'translation.js',
-    'filters.js',
-    'ui.js',
-    'reader.js',
-    'content.js'
+    'content/defaults.js',
+    'content/parser.js',
+    'content/common.js',
+    'content/worker-core.js',
+    'content/worker-bridge.js',
+    'content/translation.js',
+    'content/filters.js',
+    'content/ui.js',
+    'content/reader.js',
+    'content/content.js'
   ]) {
     assert.ok(js.includes(file), file);
   }
-  assert.ok(js.indexOf('parser.js') < js.indexOf('content.js'));
-  assert.ok(js.indexOf('defaults.js') < js.indexOf('parser.js'));
-  assert.ok(js.indexOf('worker-core.js') < js.indexOf('worker-bridge.js'), 'core before bridge');
-  assert.strictEqual(js[js.length - 1], 'content.js', 'content.js runs last');
+  assert.ok(js.indexOf('content/parser.js') < js.indexOf('content/content.js'));
+  assert.ok(js.indexOf('content/defaults.js') < js.indexOf('content/parser.js'));
+  assert.ok(js.indexOf('content/worker-core.js') < js.indexOf('content/worker-bridge.js'), 'core before bridge');
+  assert.strictEqual(js[js.length - 1], 'content/content.js', 'content.js runs last');
 });
 
 test('locales parity DE/EN', () => {
@@ -98,24 +98,24 @@ test('locales parity DE/EN', () => {
 
 test('required files present', () => {
   const required = [
-    'common.js',
-    'worker-bridge.js',
-    'translation.js',
-    'filters.js',
-    'ui.js',
-    'reader.js',
-    'content.js',
-    'popup.js',
-    'popup.html',
-    'popup.css',
-    'zen.css',
-    'defaults.js',
-    'i18n.js',
-    'options.html',
-    'options.css',
-    'parser.js',
-    'thread-worker.js',
-    'background.js',
+    'content/common.js',
+    'content/worker-bridge.js',
+    'content/translation.js',
+    'content/filters.js',
+    'content/ui.js',
+    'content/reader.js',
+    'content/content.js',
+    'popup/popup.js',
+    'popup/popup.html',
+    'popup/popup.css',
+    'content/zen.css',
+    'content/defaults.js',
+    'popup/i18n.js',
+    'options/options.html',
+    'options/options.css',
+    'content/parser.js',
+    'content/thread-worker.js',
+    'background/service-worker.js',
     'manifest.json',
     'LICENSE.md',
     'README.md',
@@ -139,7 +139,7 @@ test('version consistency (manifest, popup, options, README)', () => {
   const m = readJson('manifest.json');
   const v = m.version;
   assert.ok(/^\d+\.\d+\.\d+$/.test(v), 'semver-like version');
-  for (const f of ['popup.html', 'options.html']) {
+  for (const f of ['popup/popup.html', 'options/options.html']) {
     const html = read(f);
     assert.ok(html.includes('>' + v + '<'), f + ' version span');
   }
@@ -157,13 +157,13 @@ test('version consistency (manifest, popup, options, README)', () => {
 // --- Content / parser static ---
 
 test('content scripts: i18n, shortcut, UI modules', () => {
-  const common = read('common.js');
-  const ui = read('ui.js');
-  const reader = read('reader.js');
-  const content = read('content.js');
+  const common = read('content/common.js');
+  const ui = read('content/ui.js');
+  const reader = read('content/reader.js');
+  const content = read('content/content.js');
   assert.ok(common.includes('chrome.i18n.getMessage'));
   assert.ok(content.includes("message?.type === 'toggle-zen'"));
-  assert.ok(read('background.js').includes('chrome.commands.onCommand'));
+  assert.ok(read('background/service-worker.js').includes('chrome.commands.onCommand'));
   assert.ok(ui.includes('class PfChrome'));
   assert.ok(ui.includes('attachShadow'));
   assert.ok(ui.includes('adoptedStyleSheets') || ui.includes('CSSStyleSheet'));
@@ -177,7 +177,7 @@ test('content scripts: i18n, shortcut, UI modules', () => {
 });
 
 test('parser.js API surface and current X selectors', () => {
-  const src = read('parser.js');
+  const src = read('content/parser.js');
   for (const name of [
     'findPosts',
     'diagnose',
@@ -192,11 +192,11 @@ test('parser.js API surface and current X selectors', () => {
   assert.ok(src.includes('self.PF_PARSER'));
   assert.ok(src.includes('whitespace-pre-wrap'), 'translated post text');
   assert.ok(src.includes('data-pinned-timeline="following"'), 'following tab');
-  assert.ok(src.includes('data-post-avatar') || read('zen.css').includes('data-post-avatar'), 'new avatar');
+  assert.ok(src.includes('data-post-avatar') || read('content/zen.css').includes('data-post-avatar'), 'new avatar');
 });
 
 test('zen.css targets the current X structure', () => {
-  const css = read('zen.css');
+  const css = read('content/zen.css');
   for (const selector of [
     'aside',
     "nav[aria-label='Primär']",
@@ -210,7 +210,7 @@ test('zen.css targets the current X structure', () => {
 });
 
 test('shadow CSS has a single source in ui.js', () => {
-  const src = read('ui.js');
+  const src = read('content/ui.js');
   const m = src.match(/const PF_SHADOW_CSS = `([\s\S]*?)`;/);
   assert.ok(m, 'PF_SHADOW_CSS missing');
   assert.ok(m[1].includes(':host'), 'host rule present');
@@ -263,9 +263,9 @@ test('worker chunkSpeech', () => {
 // Worker is exposed for content-script use; opaque binary WASM is not required.
 test('worker resource and command wiring', () => {
   const m = readJson('manifest.json');
-  assert.strictEqual(m.background.service_worker, 'background.js');
-  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('thread-worker.js')));
-  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('worker-core.js')));
+  assert.strictEqual(m.background.service_worker, 'background/service-worker.js');
+  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('content/thread-worker.js')));
+  assert.ok(m.web_accessible_resources.some((w) => w.resources.includes('content/worker-core.js')));
   assert.ok(!m.web_accessible_resources.some((w) => w.resources.includes('pf.wasm')));
 });
 
@@ -274,19 +274,19 @@ test('worker resource and command wiring', () => {
 test('JS syntax (node --check)', () => {
   const { execFileSync } = require('child_process');
   for (const f of [
-    'common.js',
-    'worker-bridge.js',
-    'translation.js',
-    'filters.js',
-    'ui.js',
-    'reader.js',
-    'content.js',
-    'parser.js',
-    'thread-worker.js',
-    'background.js',
-    'popup.js',
-    'i18n.js',
-    'defaults.js'
+    'content/common.js',
+    'content/worker-bridge.js',
+    'content/translation.js',
+    'content/filters.js',
+    'content/ui.js',
+    'content/reader.js',
+    'content/content.js',
+    'content/parser.js',
+    'content/thread-worker.js',
+    'background/service-worker.js',
+    'popup/popup.js',
+    'popup/i18n.js',
+    'content/defaults.js'
   ]) {
     execFileSync(process.execPath, ['--check', path.join(root, f)], { stdio: 'pipe' });
   }

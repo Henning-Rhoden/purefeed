@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden -->
     <title data-i18n="optionsTitle">PureFeed – Einstellungen</title>
-    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="../popup/popup.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body class="options">
     <header>
-      <img src="icons/48.png" alt="" width="34" height="34" />
+      <img src="../icons/48.png" alt="" width="34" height="34" />
       <div class="brand">
         <h1 data-i18n="popupTitle">PureFeed</h1>
         <p data-i18n="tagline">Ruhig lesen auf X</p>
@@ -237,7 +237,7 @@
 
     <dialog id="about" aria-labelledby="at">
       <div class="about-top">
-        <img src="icons/128.png" alt="" width="52" height="52" />
+        <img src="../icons/128.png" alt="" width="52" height="52" />
         <div>
           <span class="about-eyebrow" data-i18n="aboutEyebrow">RUHIGER LESEN</span>
           <h2 id="at">PureFeed</h2>
@@ -283,9 +283,9 @@
       <form method="dialog"><button class="about-close" data-i18n="close">Schließen</button></form>
     </dialog>
 
-    <script src="defaults.js"></script>
-    <script src="settings.js"></script>
-    <script src="i18n.js"></script>
-    <script src="popup.js"></script>
+    <script src="../content/defaults.js"></script>
+    <script src="../popup/settings.js"></script>
+    <script src="../popup/i18n.js"></script>
+    <script src="../popup/popup.js"></script>
   </body>
 </html>

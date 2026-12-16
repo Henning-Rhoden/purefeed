@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 const root = path.join(__dirname, '../..');
 const mockUrl = 'file://' + path.join(root, 'tests/e2e/fixtures/mock-x.html');
 const newMockUrl = 'file://' + path.join(root, 'tests/e2e/fixtures/mock-x-new.html');
-const parserPath = path.join(root, 'parser.js');
+const parserPath = path.join(root, 'content/parser.js');
 
 test.describe('Parser on mock X DOM', () => {
   test.beforeEach(async ({ page }) => {

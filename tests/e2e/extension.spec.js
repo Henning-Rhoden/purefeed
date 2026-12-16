@@ -21,7 +21,7 @@ test('real unpacked extension initializes, filters, persists and survives column
     const popup = await context.newPage();
     const popupErrors = [];
     popup.on('pageerror', (e) => popupErrors.push(String(e)));
-    await popup.goto(`chrome-extension://${extId}/popup.html`);
+    await popup.goto(`chrome-extension://${extId}/popup/popup.html`);
     await expect(popup.locator('#on')).not.toBeChecked();
     await popup.locator('#open').click();
     await expect(popup.locator('#about')).toBeVisible();

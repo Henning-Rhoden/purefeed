@@ -5,16 +5,16 @@ const { test, expect } = require('@playwright/test');
 const root = path.join(__dirname, '../..');
 const scripts = async (page) => {
   for (const f of [
-    'defaults.js',
-    'parser.js',
-    'common.js',
-    'worker-core.js',
-    'worker-bridge.js',
-    'translation.js',
-    'filters.js',
-    'ui.js',
-    'reader.js',
-    'content.js'
+    'content/defaults.js',
+    'content/parser.js',
+    'content/common.js',
+    'content/worker-core.js',
+    'content/worker-bridge.js',
+    'content/translation.js',
+    'content/filters.js',
+    'content/ui.js',
+    'content/reader.js',
+    'content/content.js'
   ])
     await page.addScriptTag({ path: path.join(root, f) });
 };

@@ -14,7 +14,7 @@ async function setup() {
   if (!worker) worker = await context.waitForEvent('serviceworker');
   const ext = worker.url().split('/')[2];
   const popup = await context.newPage();
-  await popup.goto(`chrome-extension://${ext}/popup.html`);
+  await popup.goto(`chrome-extension://${ext}/popup/popup.html`);
   await popup.evaluate(() => chrome.storage.sync.set({ on: true, translate: false, following: false, keywords: '' }));
   return { context, popup, ext };
 }
@@ -112,7 +112,7 @@ test('open settings stay synchronized while local edits remain intact', async ()
   const { context, popup, ext } = await setup();
   try {
     const options = await context.newPage();
-    await options.goto(`chrome-extension://${ext}/options.html`);
+    await options.goto(`chrome-extension://${ext}/options/options.html`);
     await expect(options.locator('#on')).toBeChecked();
     await popup.locator('#on').uncheck();
     await expect(options.locator('#on')).not.toBeChecked();
@@ -277,7 +277,7 @@ test('popup saves pending text input when closed before the debounce ends', asyn
     await popup.locator('#keywords').fill('kurz vor schliessen');
     await popup.close();
     const check = await context.newPage();
-    await check.goto(`chrome-extension://${ext}/options.html`);
+    await check.goto(`chrome-extension://${ext}/options/options.html`);
     await expect
       .poll(() => check.evaluate(() => chrome.storage.sync.get('keywords').then((v) => v.keywords)))
       .toBe('kurz vor schliessen');

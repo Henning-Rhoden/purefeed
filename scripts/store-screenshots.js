@@ -28,7 +28,7 @@ fs.mkdirSync(raw, { recursive: true });
     if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 15000 });
     const ext = worker.url().split('/')[2];
     const popup = await context.newPage();
-    await popup.goto(`chrome-extension://${ext}/popup.html`);
+    await popup.goto(`chrome-extension://${ext}/popup/popup.html`);
     await popup.evaluate(() =>
       chrome.storage.sync.set({
         on: true,
@@ -49,7 +49,7 @@ fs.mkdirSync(raw, { recursive: true });
 
     const options = await context.newPage();
     await options.setViewportSize({ width: 420, height: 800 });
-    await options.goto(`chrome-extension://${ext}/options.html`);
+    await options.goto(`chrome-extension://${ext}/options/options.html`);
     await options.waitForTimeout(500);
 
     await options.emulateMedia({ colorScheme: 'dark' });

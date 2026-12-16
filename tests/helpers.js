@@ -16,7 +16,7 @@ function readJson(rel) {
 }
 
 function loadDefaults() {
-  const src = read('defaults.js');
+  const src = read('content/defaults.js');
   const match = src.match(/const DEFAULTS\s*=\s*(\{[\s\S]*?\});/);
   if (!match) throw new Error('DEFAULTS not found');
   return eval('(' + match[1] + ')');
@@ -32,7 +32,7 @@ function loadWorkerLogic() {
     Promise,
     RegExp
   };
-  vm.runInNewContext(read('worker-core.js'), context, { filename: 'worker-core.js' });
+  vm.runInNewContext(read('content/worker-core.js'), context, { filename: 'worker-core.js' });
   const api = context.self.PF_WORKER_CORE;
   // Clone results out of the vm realm so assert.deepStrictEqual works (Array proto differs)
   const box =
@@ -60,14 +60,14 @@ function loadWorkerLogic() {
 /** Load the settings export/import helpers without a DOM. */
 function loadSettingsLogic() {
   const context = { self: {} };
-  vm.runInNewContext(read('settings.js'), context, { filename: 'settings.js' });
+  vm.runInNewContext(read('popup/settings.js'), context, { filename: 'settings.js' });
   return context.self.PF_SETTINGS;
 }
 
 /** Load the Markdown escaper from common.js without a DOM. */
 function loadCommonLogic() {
   const context = { self: {}, chrome: undefined, document: undefined };
-  vm.runInNewContext(read('common.js'), context, { filename: 'common.js' });
+  vm.runInNewContext(read('content/common.js'), context, { filename: 'common.js' });
   return context.self.PF_COMMON;
 }
 
@@ -84,7 +84,7 @@ function loadFiltersLogic() {
     RegExp,
     String
   };
-  vm.runInNewContext(read('filters.js'), context, { filename: 'filters.js' });
+  vm.runInNewContext(read('content/filters.js'), context, { filename: 'filters.js' });
   return context.self.PF_FILTERS;
 }
 

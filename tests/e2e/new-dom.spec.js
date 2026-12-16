@@ -16,7 +16,7 @@ async function setup() {
   if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 15000 });
   const ext = worker.url().split('/')[2];
   const popup = await context.newPage();
-  await popup.goto(`chrome-extension://${ext}/popup.html`);
+  await popup.goto(`chrome-extension://${ext}/popup/popup.html`);
   await popup.evaluate(() =>
     chrome.storage.sync.set({ on: true, translate: false, following: false, keywords: '', ads: true })
   );

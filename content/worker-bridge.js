@@ -13,7 +13,7 @@ const pfWorker = (() => {
   function ensure() {
     if (w) return w;
     try {
-      w = new Worker(chrome.runtime.getURL('thread-worker.js'));
+      w = new Worker(chrome.runtime.getURL('content/thread-worker.js'));
       w.onmessage = (e) => {
         const { id, result, error } = e.data || {};
         if (id == null) return;

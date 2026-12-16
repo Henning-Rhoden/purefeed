@@ -46,16 +46,16 @@ test('target changes invalidate an in-flight translation and use the new languag
   );
   await page.goto('https://x.com/home');
   for (const name of [
-    'defaults.js',
-    'parser.js',
-    'common.js',
-    'worker-core.js',
-    'worker-bridge.js',
-    'translation.js',
-    'filters.js',
-    'ui.js',
-    'reader.js',
-    'content.js'
+    'content/defaults.js',
+    'content/parser.js',
+    'content/common.js',
+    'content/worker-core.js',
+    'content/worker-bridge.js',
+    'content/translation.js',
+    'content/filters.js',
+    'content/ui.js',
+    'content/reader.js',
+    'content/content.js'
   ])
     await page.addScriptTag({ path: path.join(root, name) });
   await page.locator('.pf-tr button').click();

@@ -10,9 +10,11 @@
     "48": "icons/48.png",
     "128": "icons/128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup/popup.html",
     "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/16.png",
@@ -20,25 +22,30 @@
     }
   },
   "options_ui": {
-    "page": "options.html",
+    "page": "options/options.html",
     "open_in_tab": false
   },
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
-      "js": [
-        "defaults.js",
-        "parser.js",
-        "common.js",
-        "worker-core.js",
-        "worker-bridge.js",
-        "translation.js",
-        "filters.js",
-        "ui.js",
-        "reader.js",
-        "content.js"
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
       ],
-      "css": ["zen.css"],
+      "js": [
+        "content/defaults.js",
+        "content/parser.js",
+        "content/common.js",
+        "content/worker-core.js",
+        "content/worker-bridge.js",
+        "content/translation.js",
+        "content/filters.js",
+        "content/ui.js",
+        "content/reader.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/zen.css"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -52,11 +59,17 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["thread-worker.js", "worker-core.js"],
-      "matches": ["https://x.com/*", "https://twitter.com/*"]
+      "resources": [
+        "content/thread-worker.js",
+        "content/worker-core.js"
+      ],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ]
     }
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background/service-worker.js"
   }
 }

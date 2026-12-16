@@ -6,7 +6,7 @@ const os = require('os');
 const { test, expect } = require('@playwright/test');
 const root = path.join(__dirname, '../..');
 const version = require(path.join(root, 'manifest.json')).version;
-const fileUrl = (rel) => 'file://' + path.join(root, rel);
+const fileUrl = (rel) => 'file://' + path.join(root, rel === 'popup.html' ? 'popup/popup.html' : rel === 'options.html' ? 'options/options.html' : rel);
 let pageErrors;
 test.beforeEach(async ({ page }) => {
   pageErrors = [];
@@ -94,7 +94,7 @@ test('settings can be exported and imported as a JSON file', async ({ page }) =>
 
 test('About links to the author’s X profile in both settings pages', async ({ page }) => {
   for (const file of ['popup.html', 'options.html']) {
-    await page.goto(`file://${root}/${file}`);
+    await page.goto(fileUrl(file));
     await page.locator('#open').click();
     const link = page.locator('#about a.about-social');
     await expect(link).toHaveText('X · @Henne_Real ↗');

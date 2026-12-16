@@ -24,7 +24,7 @@ const path = require('path');
     const page = await context.newPage();
     for (const scheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(`chrome-extension://${match[1]}/popup.html`);
+      await page.goto(`chrome-extension://${match[1]}/popup/popup.html`);
       await page.waitForSelector('input[name="theme"]:checked');
       if ((await page.evaluate(() => chrome.i18n.getUILanguage().split('-')[0])) !== 'de')
         throw new Error('Browser-Oberfläche ist nicht deutsch');
