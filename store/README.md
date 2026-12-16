@@ -1,6 +1,6 @@
 # PureFeed – Store-Paket
 
-Dieser Ordner enthält die Texte und Bilder für den Chrome Web Store. Die eigentliche ZIP-Datei
+Dieser Ordner enthält die Texte und Bilder für den Chrome Web Store. Die Vorbereitung für den Microsoft Edge Add-ons Store liegt unter `edge/`. Die eigentliche ZIP-Datei
 liegt nach `npm run pack` unter `dist/`.
 
 ## Dateien
@@ -12,6 +12,7 @@ liegt nach `npm run pack` unter `dist/`.
 - `release-notes.md` – Text für „Was ist neu?“
 - `checklist.md` – Prüfliste vor dem Einreichen
 - `screenshots/` – fünf Bilder in 1280×800, alle im Nacht-Design (Nr. 02 zeigt x.com mit Zen-Modus)
+- `edge/` – Edge-Listings, Logo, Partner-Center-Antworten, Prüferhinweise und Prüfliste
 
 ## Adressen
 

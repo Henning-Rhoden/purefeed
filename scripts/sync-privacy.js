@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Henning Rhoden */
 /**
- * Kopiert docs/privacy.html in das Repository der Datenschutzseite und pusht es.
+ * Kopiert docs/privacy.html und docs/privacy-edge.html in das Repository der Datenschutzseite
+ * und pusht sie. index.html gilt für Chrome, edge.html für Microsoft Edge.
  *
  * Start: npm run privacy:sync
  *
@@ -13,6 +14,7 @@ const { execFileSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 const source = path.join(root, 'docs/privacy.html');
+const edgeSource = path.join(root, 'docs/privacy-edge.html');
 const work = path.join(root, '.tmp/privacy-repo');
 const remote = 'https://github.com/rhodenhenning-commits/purefeed-privacy.git';
 
@@ -23,9 +25,11 @@ const git = (args, cwd) =>
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }
   }).trim();
 
-if (!fs.existsSync(source)) {
-  console.error(`${source} fehlt.`);
-  process.exit(1);
+for (const file of [source, edgeSource]) {
+  if (!fs.existsSync(file)) {
+    console.error(`${file} fehlt.`);
+    process.exit(1);
+  }
 }
 
 fs.mkdirSync(path.join(root, '.tmp'), { recursive: true });
@@ -38,6 +42,7 @@ if (fs.existsSync(path.join(work, '.git'))) {
 }
 
 fs.copyFileSync(source, path.join(work, 'index.html'));
+fs.copyFileSync(edgeSource, path.join(work, 'edge.html'));
 
 if (!git(['status', '--porcelain'], work)) {
   console.log('Keine Änderung: die Datenschutzseite ist schon aktuell.');
@@ -57,4 +62,5 @@ git(
   work
 );
 git(['push', 'origin', 'main'], work);
-console.log('Datenschutzseite gepusht: https://rhodenhenning-commits.github.io/purefeed-privacy/');
+console.log('Datenschutzseiten gepusht: https://rhodenhenning-commits.github.io/purefeed-privacy/');
+console.log('Edge-Fassung: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html');

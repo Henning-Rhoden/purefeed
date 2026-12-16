@@ -24,8 +24,11 @@
 - `store/permissions.md` – Berechtigungsbegründung
 - `store/privacy-answers.md` – Datenschutz-Antworten
 - `docs/privacy.html` – öffentliche Datenschutzseite
+- `docs/privacy-edge.html` – Datenschutzseite für Microsoft Edge
 - `PRIVACY.md` – Datenschutz im Repository
+- `PRIVACY-EDGE.md` – Datenschutz für Microsoft Edge
 - `store/checklist.md` – kurze Prüfliste
+- `store/edge/` – Unterlagen für den Microsoft Edge Add-ons Store
 
 ## 1. Adressen
 
@@ -107,7 +110,7 @@ Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.1.8` anhäng
 
 ## 5. Datenschutzseite
 
-Die Datenschutzseite liegt unter `docs/privacy.html` und muss mit `PRIVACY.md` inhaltlich übereinstimmen. `npm run privacy:sync` kopiert sie in das Repository `purefeed-privacy` und pusht sie direkt; vorher prüfen, ob die Änderungen freigegeben sind.
+Die Datenschutzseiten liegen unter `docs/privacy.html` und `docs/privacy-edge.html` und müssen mit `PRIVACY.md` beziehungsweise `PRIVACY-EDGE.md` inhaltlich übereinstimmen. `npm run privacy:sync` kopiert beide Seiten als `index.html` und `edge.html` in das Repository `purefeed-privacy` und pusht sie direkt; vorher prüfen, ob die Änderungen freigegeben sind.
 
 Nach dem Deployment öffnen:
 
@@ -139,6 +142,10 @@ Der Store prüft das ZIP und die Angaben. Es gibt keinen automatischen Upload au
 - GitHub-Release und Store-Link im README ergänzen.
 - `store/checklist.md` abarbeiten.
 - Erste Rückmeldungen und Fehlerberichte beobachten.
+
+## 8. Microsoft Edge Add-ons
+
+Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` erreichbar ist.
 
 ## Bekannte Grenzen
 
