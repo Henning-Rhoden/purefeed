@@ -44,8 +44,10 @@ if (fs.existsSync(path.join(work, '.git'))) {
 fs.copyFileSync(source, path.join(work, 'index.html'));
 fs.copyFileSync(edgeSource, path.join(work, 'edge.html'));
 
+git(['add', 'index.html', 'edge.html'], work);
+
 if (!git(['status', '--porcelain'], work)) {
-  console.log('Keine Änderung: die Datenschutzseite ist schon aktuell.');
+  console.log('Keine Änderung: die Datenschutzseiten sind schon aktuell.');
   process.exit(0);
 }
 
@@ -56,8 +58,8 @@ git(
     '-c',
     'user.email=rhodenhenning@gmail.com',
     'commit',
-    '-am',
-    'Sync privacy page from the extension repository'
+    '-m',
+    'Sync privacy pages from the extension repository'
   ],
   work
 );
