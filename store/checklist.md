@@ -2,7 +2,7 @@
 
 ## Vor dem Einreichen
 
-- [x] `rhodenhenning-commits` überall ersetzt.
+- [x] `Henning-Rhoden` überall ersetzt.
 - [x] GitHub-Repository öffentlich und `main` gepusht.
 - [x] GitHub Pages aktiviert: `main` / `/docs`.
 - [x] Datenschutz-URL im Browser geöffnet und geprüft.

@@ -14,7 +14,7 @@ auch für Microsoft Edge verwendet.
 - Datenschutzerklärung im Schwester-Repository veröffentlichen:
   `npm run privacy:sync` kopiert `docs/privacy.html` nach `index.html` und
   `docs/privacy-edge.html` nach `edge.html`. Die Edge-Fassung ist danach unter
-  `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` erreichbar.
+  `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar.
   Der Befehl pusht direkt in das Repository `purefeed-privacy`.
 
 ## Ablauf im Partner Center
@@ -23,12 +23,12 @@ auch für Microsoft Edge verwendet.
 2. **Availability:** Visibility **Public**, Markets **Alle** (einschließlich künftiger Märkte).
 3. **Properties:**
    - Category: **Productivity**
-   - Website: `https://github.com/rhodenhenning-commits/purefeed`
+   - Website: `https://github.com/Henning-Rhoden/purefeed`
    - Support contact: `rhodenhenning@gmail.com`
    - Mature content: **Nein**
 4. **Privacy:** Die Angaben aus [`privacy-answers.md`](privacy-answers.md) eintragen. Die
    Berechtigungsbegründungen stehen zusätzlich in [`permissions.md`](permissions.md).
-   Privacy Policy URL: `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html`
+   Privacy Policy URL: `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
 5. **Store listings:** Für Deutsch und Englisch jeweils die Angaben aus
    [`listing-de.md`](listing-de.md) und [`listing-en.md`](listing-en.md) eintragen:
    - Beschreibung (jeweils 250 bis 10.000 Zeichen)

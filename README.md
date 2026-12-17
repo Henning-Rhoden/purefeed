@@ -6,7 +6,7 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 **Version 1.1.8** · Chrome- und Edge-Erweiterung · Deutsch & Englisch · GPLv3
 
-> ### ⬇ [PureFeed herunterladen](https://github.com/rhodenhenning-commits/purefeed/releases/latest) · [Installation](#installation)
+> ### ⬇ [PureFeed herunterladen](https://github.com/Henning-Rhoden/purefeed/releases/latest) · [Installation](#installation)
 >
 > Noch nicht im Chrome Web Store oder Microsoft Edge Add-ons Store. ZIP entpacken,
 > in Chrome oder Microsoft Edge den Entwicklermodus einschalten und den Ordner mit
@@ -70,7 +70,7 @@ Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 
 ## Installation
 
-Passendes Erweiterungs-ZIP von [Releases](https://github.com/rhodenhenning-commits/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
+Passendes Erweiterungs-ZIP von [Releases](https://github.com/Henning-Rhoden/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
 
 - Chrome: `purefeed-1.1.8-extension.zip`
 - Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (gleicher Inhalt, nur anderer Dateiname)

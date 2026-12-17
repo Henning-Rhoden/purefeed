@@ -64,7 +64,7 @@ More views are available in the [`docs/`](docs/) folder.
 
 ## Installation
 
-Download and unzip the matching package from [Releases](https://github.com/rhodenhenning-commits/purefeed/releases). The extracted folder should directly contain `manifest.json`.
+Download and unzip the matching package from [Releases](https://github.com/Henning-Rhoden/purefeed/releases). The extracted folder should directly contain `manifest.json`.
 
 - Chrome: `purefeed-1.1.8-extension.zip`
 - Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (same content, only a different file name)

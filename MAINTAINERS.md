@@ -19,7 +19,7 @@
 
 ## Release
 
-Der aktuelle Release ist **1.1.8** mit Tag `v1.1.8`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Vorbereitung für den Microsoft Edge Add-ons Store unter `store/edge/`. Die Datenschutzseite liegt unter `docs/privacy.html`, die Edge-Fassung unter `docs/privacy-edge.html`; `npm run privacy:sync` kopiert beide in das Repository `purefeed-privacy` und pusht sie (Chrome: https://rhodenhenning-commits.github.io/purefeed-privacy/, Edge: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html). Das Store-ZIP wird mit `npm run pack` reproduzierbar gebaut; dabei entsteht auch eine inhaltsgleiche Edge-Kopie für die GitHub-Release, und `dist/SHA256SUMS` prüft beide und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
+Der aktuelle Release ist **1.1.8** mit Tag `v1.1.8`. Die vollständige Anleitung steht in [`RELEASE.md`](RELEASE.md). Store-Texte und Screenshots liegen unter `store/`, die Vorbereitung für den Microsoft Edge Add-ons Store unter `store/edge/`. Die Datenschutzseite liegt unter `docs/privacy.html`, die Edge-Fassung unter `docs/privacy-edge.html`; `npm run privacy:sync` kopiert beide in das Repository `purefeed-privacy` und pusht sie (Chrome: https://Henning-Rhoden.github.io/purefeed-privacy/, Edge: https://Henning-Rhoden.github.io/purefeed-privacy/edge.html). Das Store-ZIP wird mit `npm run pack` reproduzierbar gebaut; dabei entsteht auch eine inhaltsgleiche Edge-Kopie für die GitHub-Release, und `dist/SHA256SUMS` prüft beide und mit `npm run screenshots:store` werden die fünf 1280×800-Bilder erzeugt.
 
 ## Tests und Build
 

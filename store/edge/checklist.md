@@ -10,7 +10,7 @@
 - [ ] Availability: Öffentlich, alle Märkte.
 - [ ] Properties: Kategorie `Productivity`, Website, Support-Kontakt, Mature Content `Nein`.
 - [ ] Privacy: Einzelzweck, Berechtigungen, Remote-Code `Nein`, Datennutzung und Datenschutz-URL
-      `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` eingetragen.
+      `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` eingetragen.
 - [ ] Store-Listing Deutsch aus `listing-de.md` und Englisch aus `listing-en.md` eingetragen.
 - [ ] Logo `store/edge/logo-300.png` bei beiden Sprachen hochgeladen.
 - [ ] Fünf Screenshots aus `store/screenshots/` (je 1280×800) hochgeladen.

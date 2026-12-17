@@ -48,7 +48,7 @@ execution.
 
 ## Privacy policy URL
 
-`https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html`
+`https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
 
 Die Seite muss vor dem Absenden mit `npm run privacy:sync` veröffentlicht werden.
 
@@ -57,7 +57,7 @@ Die Seite muss vor dem Absenden mit `npm run privacy:sync` veröffentlicht werde
 - Availability: **Public**
 - Markets: **All markets**
 - Category: **Productivity**
-- Website: `https://github.com/rhodenhenning-commits/purefeed`
+- Website: `https://github.com/Henning-Rhoden/purefeed`
 - Support contact: `rhodenhenning@gmail.com`
 - Mature content: **No**
 - Languages: **German (de), English (en)**

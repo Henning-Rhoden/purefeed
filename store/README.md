@@ -16,8 +16,8 @@ liegt nach `npm run pack` unter `dist/`.
 
 ## Adressen
 
-- Repository: `https://github.com/rhodenhenning-commits/purefeed`
-- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed-privacy/`
+- Repository: `https://github.com/Henning-Rhoden/purefeed`
+- Datenschutz: `https://Henning-Rhoden.github.io/purefeed-privacy/`
 
 Alle Adressen stehen in den Listing-Dateien, in `privacy-answers.md` und in der Prüfliste.
 

@@ -6,7 +6,7 @@
  * Start: npm run privacy:sync
  *
  * GitHub Pages baut die Seite danach selbst neu:
- * https://rhodenhenning-commits.github.io/purefeed-privacy/
+ * https://Henning-Rhoden.github.io/purefeed-privacy/
  */
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const root = path.resolve(__dirname, '..');
 const source = path.join(root, 'docs/privacy.html');
 const edgeSource = path.join(root, 'docs/privacy-edge.html');
 const work = path.join(root, '.tmp/privacy-repo');
-const remote = 'https://github.com/rhodenhenning-commits/purefeed-privacy.git';
+const remote = 'https://github.com/Henning-Rhoden/purefeed-privacy.git';
 
 const git = (args, cwd) =>
   execFileSync('git', args, {
@@ -64,5 +64,5 @@ git(
   work
 );
 git(['push', 'origin', 'main'], work);
-console.log('Datenschutzseiten gepusht: https://rhodenhenning-commits.github.io/purefeed-privacy/');
-console.log('Edge-Fassung: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html');
+console.log('Datenschutzseiten gepusht: https://Henning-Rhoden.github.io/purefeed-privacy/');
+console.log('Edge-Fassung: https://Henning-Rhoden.github.io/purefeed-privacy/edge.html');

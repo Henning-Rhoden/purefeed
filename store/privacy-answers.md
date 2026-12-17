@@ -41,7 +41,7 @@ Diese Datei ist eine Vorlage. Prüfe jede Angabe vor dem Absenden.
 
 ## Datenschutzerklärung
 
-`https://rhodenhenning-commits.github.io/purefeed-privacy/`
+`https://Henning-Rhoden.github.io/purefeed-privacy/`
 
 ## Trader-Status
 

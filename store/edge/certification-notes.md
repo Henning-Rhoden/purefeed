@@ -30,8 +30,8 @@ Partner Center before publishing.
 > - Thread and ad detection are heuristics based on X's visible page structure. X can change its
 >   layout, so a feature may occasionally miss a post.
 > - Settings can sync through Microsoft Edge when sync is enabled.
-> - Privacy policy: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html
-> - Source code (GPL-3.0-only): https://github.com/rhodenhenning-commits/purefeed
+> - Privacy policy: https://Henning-Rhoden.github.io/purefeed-privacy/edge.html
+> - Source code (GPL-3.0-only): https://github.com/Henning-Rhoden/purefeed
 
 ## Deutsch
 
@@ -60,5 +60,5 @@ Partner Center before publishing.
 > - Thread- und Anzeigenerkennung sind Heuristiken auf Basis der sichtbaren X-Seitenstruktur. X kann
 >   sein Layout ändern; dadurch kann eine Funktion einen Beitrag gelegentlich übersehen.
 > - Einstellungen können über Microsoft Edge synchronisiert werden, wenn die Synchronisierung aktiv ist.
-> - Datenschutzerklärung: https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html
-> - Quellcode (GPL-3.0-only): https://github.com/rhodenhenning-commits/purefeed
+> - Datenschutzerklärung: https://Henning-Rhoden.github.io/purefeed-privacy/edge.html
+> - Quellcode (GPL-3.0-only): https://github.com/Henning-Rhoden/purefeed

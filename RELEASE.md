@@ -33,13 +33,13 @@
 
 ## 1. Adressen
 
-Der GitHub-Name `rhodenhenning-commits` steht in den Listing-Dateien, in
+Der GitHub-Name `Henning-Rhoden` steht in den Listing-Dateien, in
 `privacy-answers.md` und in der Prüfliste. Das Repository ist öffentlich.
 
 Die Datenschutz-URL prüfen:
 
 ```text
-https://rhodenhenning-commits.github.io/purefeed-privacy/
+https://Henning-Rhoden.github.io/purefeed-privacy/
 ```
 
 ## 2. Lokal prüfen
@@ -116,7 +116,7 @@ Die Datenschutzseiten liegen unter `docs/privacy.html` und `docs/privacy-edge.ht
 Nach dem Deployment öffnen:
 
 ```text
-https://rhodenhenning-commits.github.io/purefeed-privacy/
+https://Henning-Rhoden.github.io/purefeed-privacy/
 ```
 
 Die Seite muss ohne Login erreichbar sein.
@@ -146,7 +146,7 @@ Der Store prüft das ZIP und die Angaben. Es gibt keinen automatischen Upload au
 
 ## 8. Microsoft Edge Add-ons
 
-Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.1.8-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html` erreichbar ist.
+Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.1.8-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar ist.
 
 ## Bekannte Grenzen
 

@@ -69,9 +69,9 @@ Deutsch (de), zusätzlich Englisch (en)
 
 ## Links
 
-- Website: `https://github.com/rhodenhenning-commits/purefeed`
-- Support: `https://github.com/rhodenhenning-commits/purefeed/issues`
-- Datenschutz: `https://rhodenhenning-commits.github.io/purefeed-privacy/edge.html`
+- Website: `https://github.com/Henning-Rhoden/purefeed`
+- Support: `https://github.com/Henning-Rhoden/purefeed/issues`
+- Datenschutz: `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
 
 ## Extension logo
 
