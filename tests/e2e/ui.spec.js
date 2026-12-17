@@ -6,7 +6,9 @@ const os = require('os');
 const { test, expect } = require('@playwright/test');
 const root = path.join(__dirname, '../..');
 const version = require(path.join(root, 'manifest.json')).version;
-const fileUrl = (rel) => 'file://' + path.join(root, rel === 'popup.html' ? 'popup/popup.html' : rel === 'options.html' ? 'options/options.html' : rel);
+const fileUrl = (rel) =>
+  'file://' +
+  path.join(root, rel === 'popup.html' ? 'popup/popup.html' : rel === 'options.html' ? 'options/options.html' : rel);
 let pageErrors;
 test.beforeEach(async ({ page }) => {
   pageErrors = [];

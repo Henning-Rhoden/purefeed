@@ -10,9 +10,7 @@
     "48": "icons/48.png",
     "128": "icons/128.png"
   },
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "__MSG_extName__",
@@ -27,10 +25,7 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://x.com/*",
-        "https://twitter.com/*"
-      ],
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
       "js": [
         "content/defaults.js",
         "content/parser.js",
@@ -43,9 +38,7 @@
         "content/reader.js",
         "content/content.js"
       ],
-      "css": [
-        "content/zen.css"
-      ],
+      "css": ["content/zen.css"],
       "run_at": "document_idle"
     }
   ],
@@ -59,14 +52,8 @@
   },
   "web_accessible_resources": [
     {
-      "resources": [
-        "content/thread-worker.js",
-        "content/worker-core.js"
-      ],
-      "matches": [
-        "https://x.com/*",
-        "https://twitter.com/*"
-      ]
+      "resources": ["content/thread-worker.js", "content/worker-core.js"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
     }
   ],
   "background": {
