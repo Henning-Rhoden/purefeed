@@ -3,14 +3,14 @@
 ## Vor dem Einreichen
 
 - [ ] `npm run pack` ausgeführt; `dist/purefeed-1.2.0-extension.zip` und `dist/SHA256SUMS` geprüft.
-- [ ] `npm run privacy:sync` ausgeführt; `edge.html` ist unter der Datenschutz-URL erreichbar.
+- [ ] `npm run privacy:sync` ausgeführt; `docs/privacy-edge.html` ist unter der Datenschutz-URL erreichbar.
 - [ ] Partner-Center-Konto für das Microsoft Edge-Programm ist aktiv.
 - [ ] Manifest-Version ist `1.2.0`; `_locales/de` und `_locales/en` sind im ZIP.
 - [ ] ZIP im Partner Center hochgeladen und ohne Validierungsfehler angenommen.
 - [ ] Availability: Öffentlich, alle Märkte.
 - [ ] Properties: Kategorie `Productivity`, Website, Support-Kontakt, Mature Content `Nein`.
 - [ ] Privacy: Einzelzweck, Berechtigungen, Remote-Code `Nein`, Datennutzung und Datenschutz-URL
-      `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` eingetragen.
+      `https://henning-rhoden.github.io/purefeed/privacy-edge.html` eingetragen.
 - [ ] Store-Listing Deutsch aus `listing-de.md` und Englisch aus `listing-en.md` eingetragen.
 - [ ] Logo `store/edge/logo-300.png` bei beiden Sprachen hochgeladen.
 - [ ] Fünf Screenshots aus `store/screenshots/` (je 1280×800) hochgeladen.

@@ -68,7 +68,7 @@ English (en), German (de) is also available
 
 - Website: `https://github.com/Henning-Rhoden/purefeed`
 - Support: `https://github.com/Henning-Rhoden/purefeed/issues`
-- Privacy: `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
+- Privacy: `https://henning-rhoden.github.io/purefeed/privacy-edge.html`
 
 ## Extension logo
 

@@ -39,7 +39,7 @@ Der GitHub-Name `Henning-Rhoden` steht in den Listing-Dateien, in
 Die Datenschutz-URL prüfen:
 
 ```text
-https://Henning-Rhoden.github.io/purefeed-privacy/
+https://henning-rhoden.github.io/purefeed/privacy.html
 ```
 
 ## 2. Lokal prüfen
@@ -112,12 +112,12 @@ Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.2.0` anhäng
 
 ## 5. Datenschutzseite
 
-Die Datenschutzseiten liegen unter `docs/privacy.html` und `docs/privacy-edge.html` und müssen mit `PRIVACY.md` beziehungsweise `PRIVACY-EDGE.md` inhaltlich übereinstimmen. `npm run privacy:sync` kopiert beide Seiten als `index.html` und `edge.html` in das Repository `purefeed-privacy` und pusht sie direkt; vorher prüfen, ob die Änderungen freigegeben sind.
+Die Datenschutzseiten liegen unter `docs/privacy.html` und `docs/privacy-edge.html` und müssen mit `PRIVACY.md` beziehungsweise `PRIVACY-EDGE.md` inhaltlich übereinstimmen. GitHub Pages veröffentlicht `docs/` direkt im PureFeed-Repo; `npm run privacy:sync` prüft beide Seiten. Vorher prüfen, ob die Änderungen freigegeben sind.
 
 Nach dem Deployment öffnen:
 
 ```text
-https://Henning-Rhoden.github.io/purefeed-privacy/
+https://henning-rhoden.github.io/purefeed/privacy.html
 ```
 
 Die Seite muss ohne Login erreichbar sein.
@@ -147,7 +147,7 @@ Der Store prüft das ZIP und die Angaben. Es gibt keinen automatischen Upload au
 
 ## 8. Microsoft Edge Add-ons
 
-Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.2.0-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar ist.
+Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.2.0-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden prüfen, dass die Edge-Datenschutzseite unter `https://henning-rhoden.github.io/purefeed/privacy-edge.html` erreichbar ist (`npm run privacy:sync` prüft die Dateien).
 
 ## Bekannte Grenzen
 

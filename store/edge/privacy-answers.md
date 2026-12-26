@@ -48,9 +48,9 @@ execution.
 
 ## Privacy policy URL
 
-`https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
+`https://henning-rhoden.github.io/purefeed/privacy-edge.html`
 
-Die Seite muss vor dem Absenden mit `npm run privacy:sync` veröffentlicht werden.
+Die Seite liegt unter `docs/privacy-edge.html`, wird über GitHub Pages im PureFeed-Repo veröffentlicht und muss vor dem Absenden erreichbar sein (`npm run privacy:sync` prüft die Dateien).
 
 ## Availability, properties and listing
 

@@ -56,7 +56,7 @@ English (German is also available)
 
 - Homepage: `https://github.com/Henning-Rhoden/purefeed`
 - Support: `https://github.com/Henning-Rhoden/purefeed/issues`
-- Privacy: `https://Henning-Rhoden.github.io/purefeed-privacy/`
+- Privacy: `https://henning-rhoden.github.io/purefeed/privacy.html`
 
 ## Screenshots
 

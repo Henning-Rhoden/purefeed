@@ -11,11 +11,11 @@ auch für Microsoft Edge verwendet.
   und Registrierung für das Microsoft Edge-Programm.
 - Das Manifest hat `default_locale: "de"` und enthält `_locales/de` sowie `_locales/en`. Name und
   Kurzbeschreibung kommen aus dem Manifest und sind im Partner Center schreibgeschützt.
-- Datenschutzerklärung im Schwester-Repository veröffentlichen:
-  `npm run privacy:sync` kopiert `docs/privacy.html` nach `index.html` und
-  `docs/privacy-edge.html` nach `edge.html`. Die Edge-Fassung ist danach unter
-  `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar.
-  Der Befehl pusht direkt in das Repository `purefeed-privacy`.
+- Datenschutzerklärung über GitHub Pages im PureFeed-Repo veröffentlichen:
+  Die Seiten liegen unter `docs/privacy.html` und `docs/privacy-edge.html` und werden
+  mit GitHub Pages (`main` / `/docs`) direkt ausgeliefert. Die Edge-Fassung ist unter
+  `https://henning-rhoden.github.io/purefeed/privacy-edge.html` erreichbar.
+  `npm run privacy:sync` prüft, dass beide Dateien vorhanden sind.
 
 ## Ablauf im Partner Center
 
@@ -28,7 +28,7 @@ auch für Microsoft Edge verwendet.
    - Mature content: **Nein**
 4. **Privacy:** Die Angaben aus [`privacy-answers.md`](privacy-answers.md) eintragen. Die
    Berechtigungsbegründungen stehen zusätzlich in [`permissions.md`](permissions.md).
-   Privacy Policy URL: `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html`
+   Privacy Policy URL: `https://henning-rhoden.github.io/purefeed/privacy-edge.html`
 5. **Store listings:** Für Deutsch und Englisch jeweils die Angaben aus
    [`listing-de.md`](listing-de.md) und [`listing-en.md`](listing-en.md) eintragen:
    - Beschreibung (jeweils 250 bis 10.000 Zeichen)
