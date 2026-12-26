@@ -34,6 +34,8 @@ for (const file of [source, edgeSource]) {
 
 fs.mkdirSync(path.join(root, '.tmp'), { recursive: true });
 if (fs.existsSync(path.join(work, '.git'))) {
+  // Keep an existing temporary clone pointed at the configured repository.
+  git(['remote', 'set-url', 'origin', remote], work);
   git(['fetch', '--depth', '1', 'origin', 'main'], work);
   git(['reset', '--hard', 'origin/main'], work);
 } else {
