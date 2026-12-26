@@ -68,7 +68,7 @@ English (German is also available)
 
 ## What's new?
 
-Version 1.1.8: The contrast slider ranges from 20 % to 100 % on the options page too, the popup
-saves inputs immediately when closed quickly, and article view and narration keep the feed order.
-Status links with query, photo path or /i/status are recognised. The ZIP is reproducible and the
-docs are updated.
+Version 1.2.0: Narration in the feed keeps the display order, the parser finds legacy and current
+X structures together, and quoted posts no longer interfere with PureFeed's translation offer. The
+observer scans only for relevant changes. Sepia meets WCAG AA with darker text, and a hint at the
+contrast slider explains low values. Popup startup and translator cleanup are steadier.

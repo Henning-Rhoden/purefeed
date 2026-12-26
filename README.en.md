@@ -4,20 +4,22 @@
 
 PureFeed gives X a calmer reading experience: a focused magazine-style column, comfortable typography, and fewer distractions – right in your browser.
 
-**Version 1.1.8** · Chrome and Edge extension · English & German · GPLv3
+**Version 1.2.0** · Chrome and Edge extension · English & German · GPLv3
 
 [Deutsche Dokumentation](README.md) · [Installation](#installation) · [Privacy](#privacy) · [License](#license)
 
 ---
 
-## Version 1.1.8
+## Version 1.2.0
 
-- **Contrast in the options:** The slider now also ranges from 20 % to 100 % on the options page; saved values below 70 % are no longer displayed as 70 %.
-- **Nothing is lost on close:** Text inputs in the popup are saved immediately when you leave, even if the 800 ms delay is still running.
-- **Feed order:** Article view and narration follow the display order in the feed, even when X prepends new posts. Changing the search query clears old results.
-- **Status links:** Links with `?s=20`, `/photo/1` or `/i/status/<id>` are recognised; the thread and author assignment stay correct.
-- **Clean build:** `npm run pack` creates reproducible ZIPs for Chrome and Microsoft Edge plus `dist/SHA256SUMS`. The lockfile uses the official npm registry.
-- **Docs:** README, privacy policy, store texts and release guide are updated for 1.1.8; the demo GIF was removed.
+- **Narration in the feed:** Read-aloud now keeps the display order even for pinned or differently sorted posts.
+- **More robust parser:** Legacy and current X article structures are found together. A “Show original” control in a quoted post no longer suppresses PureFeed's translation offer for the main post.
+- **Fewer unnecessary scans:** The observer now reacts only to changes in articles, timeline cells, `main` and the primary column.
+- **Better readability:** Sepia uses darker text (`#3b2a1a`) and links (`#4a2506`), meeting WCAG AA at the default and full contrast. A hint at the contrast slider explains low values.
+- **Steadier popup and cleanup:** Fast edits are no longer overwritten by a late initial read, and translator instances are released on change.
+- **Docs:** Release status, maintenance notes and store privacy answers are corrected.
+
+The 1.1.8 changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 From 1.1.7:
 
@@ -66,8 +68,8 @@ More views are available in the [`docs/`](docs/) folder.
 
 Download and unzip the matching package from [Releases](https://github.com/Henning-Rhoden/purefeed/releases). The extracted folder should directly contain `manifest.json`.
 
-- Chrome: `purefeed-1.1.8-extension.zip`
-- Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (same content, only a different file name)
+- Chrome: `purefeed-1.2.0-extension.zip`
+- Microsoft Edge: `purefeed-1.2.0-edge-extension.zip` (same content, only a different file name)
 
 ### Chrome
 
@@ -104,7 +106,7 @@ The full policy is available in [docs/privacy.html](docs/privacy.html) and [PRIV
 - The backup file holds all settings in plain text, including the word filter and exceptions. Keep it private.
 - Reposts and suggestions are recognised by their short label. Interface languages other than German and English are not detected.
 - The interface is German and English. Other browser languages see the German interface.
-- The contrast slider ranges from 20 % to 100 %. Lower values make the text lighter; 100 % shows it in the full text colour.
+- The contrast slider ranges from 20 % to 100 %. Lower values make the text lighter and can drop contrast below WCAG AA; 100 % shows it in the full text colour. Sepia meets WCAG AA at the default and full contrast.
 - Counts are visible by default. The “Metrics” option hides likes, reposts and views; the reply count stays visible.
 - Action bars always stay visible. On your own posts only the avatar and the repeated author line are hidden.
 - When X already translated a post, PureFeed shows only X's own “Show original” row.

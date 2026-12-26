@@ -70,6 +70,9 @@
   "contrast": {
     "message": "Kontrast"
   },
+  "contrastHint": {
+    "message": "Niedrige Werte hellen den Text auf und können den Kontrast unter WCAG AA senken."
+  },
   "view": {
     "message": "Ansicht"
   },
@@ -242,7 +245,7 @@
     "message": "Standard:"
   },
   "aboutRelease": {
-    "message": "Version 1.1.8: Kontrast, Sicherung, Feed-Reihenfolge, Status-Links und Doku korrigiert."
+    "message": "Version 1.2.0: Sepia-Kontrast, Parser, Vorlesen, Übersetzer und Scans verbessert."
   },
   "previewLabel": {
     "message": "LESEVORSCHAU"

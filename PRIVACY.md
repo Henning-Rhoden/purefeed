@@ -1,8 +1,8 @@
 # PureFeed – Datenschutzerklärung
 
-**Stand:** 16. Dezember 2026  
+**Stand:** 26. Dezember 2026  
 **Verantwortlich:** Henning Rhoden, rhodenhenning@gmail.com  
-**Gilt für:** PureFeed, Chrome-Erweiterung, Version 1.1.8
+**Gilt für:** PureFeed, Chrome-Erweiterung, Version 1.2.0
 
 ## Kurzfassung
 

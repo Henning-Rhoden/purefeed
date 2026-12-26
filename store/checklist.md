@@ -6,7 +6,7 @@
 - [x] GitHub-Repository öffentlich und `main` gepusht.
 - [x] GitHub Pages aktiviert: `main` / `/docs`.
 - [x] Datenschutz-URL im Browser geöffnet und geprüft.
-- [ ] Version im Manifest ist `1.1.8`.
+- [ ] Version im Manifest ist `1.2.0`.
 - [ ] `npm run format:check`, `npm run lint` und `npm run test:all` grün.
 - [ ] `npm run pack` ausgeführt.
 - [ ] ZIP entpackt und in Chromium geladen.

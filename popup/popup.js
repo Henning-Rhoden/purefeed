@@ -100,9 +100,22 @@ addEventListener('blur', flushDirty);
 addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') flushDirty();
 });
-chrome.storage.sync.get(DEFAULTS).then(render).catch(reportError);
+let stateChanged = false;
+const markTouched = () => {
+  stateChanged = true;
+};
+document.addEventListener('input', markTouched, true);
+document.addEventListener('change', markTouched, true);
+chrome.storage.sync
+  .get(DEFAULTS)
+  .then((stored) => {
+    // A very fast edit or storage event already owns the current state.
+    if (!stateChanged) render(stored);
+  })
+  .catch(reportError);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'sync') return;
+  stateChanged = true;
   const updates = {};
   for (const [key, value] of Object.entries(changes)) {
     if (Object.hasOwn(DEFAULTS, key) && !dirty.has(key)) updates[key] = value.newValue ?? DEFAULTS[key];
@@ -131,6 +144,7 @@ $('reset').onclick = async () => {
   for (const timer of timers.values()) clearTimeout(timer);
   timers.clear();
   dirty.clear();
+  stateChanged = true;
   try {
     await chrome.storage.sync.set(DEFAULTS);
     render(DEFAULTS);

@@ -76,13 +76,15 @@ const PF_PARSER = (() => {
    * Tries primary selectors first, then falls back.
    */
   function findPosts() {
-    // 1. Primary (legacy)
-    let posts = [...document.querySelectorAll(SELECTORS.tweet.join(','))];
-    if (posts.length) return posts.map(normalize);
-
-    // 2. Fallback: any article that contains a /status/ link plus text or media.
-    // Ads may have no status link, so include articles with a promotional label too.
-    posts = [...document.querySelectorAll('article')].filter((a) => {
+    // Collect legacy selectors and current-structure articles in one pass so a
+    // mixed rollout of X's markup does not drop either kind of post.
+    const articles = [...document.querySelectorAll('article')];
+    let posts = articles.filter((a) => {
+      if (
+        a.matches('article[data-testid="tweet"], article[data-testid="tweetDetail"]') ||
+        a.closest('div[data-testid="cellInnerDiv"]')
+      )
+        return true;
       const hasStatus = a.querySelector('a[href*="/status/"]');
       const hasText = a.querySelector('[data-testid="tweetText"], div[lang], div[dir][class*="whitespace-pre-wrap"]');
       const hasMedia = a.querySelector('img[src*="pbs.twimg.com/media"]');
@@ -90,7 +92,7 @@ const PF_PARSER = (() => {
     });
     if (posts.length) return posts.map(normalize);
 
-    // 3. Last resort: divs that look like timeline cells
+    // Last resort: divs that look like timeline cells
     posts = all(document, SELECTORS.cell)
       .map((cell) => cell.querySelector('article') || cell)
       .filter((el) => el.querySelector('a[href*="/status/"]'));
@@ -125,6 +127,11 @@ const PF_PARSER = (() => {
    */
   function hasXTranslation(node) {
     for (const el of node.querySelectorAll('button, [role="button"]')) {
+      // Ignore controls inside quoted posts: their toggle must not suppress
+      // PureFeed's translation offer for the main post.
+      if (el.closest('[role="link"]')) continue;
+      const ownArticle = el.closest('article');
+      if (ownArticle && ownArticle !== node) continue;
       const label = (el.getAttribute('aria-label') || el.textContent || '').trim();
       if (X_TRANSLATION_LABEL.test(label)) return true;
     }

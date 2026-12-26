@@ -1,12 +1,12 @@
-# PureFeed 1.1.8 – Release-Anleitung
+# PureFeed 1.2.0 – Release-Anleitung
 
-**Stand:** 16. Dezember 2026  
-**Status:** GitHub-Release `v1.1.7` ist veröffentlicht; diese Anleitung bereitet Version 1.1.8 vor.
+**Stand:** 26. Dezember 2026  
+**Status:** Version 1.2.0 mit Tag `v1.2.0`; der Release-Workflow erzeugt ZIPs und Prüfsumme.
 
 ## Feste Angaben
 
-- Version: **1.1.8**
-- Git-Tag: **v1.1.8**
+- Version: **1.2.0**
+- Git-Tag: **v1.2.0**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch, Englisch**
 - Sichtbarkeit: **Öffentlich**
@@ -17,8 +17,8 @@
 
 ## Dateien
 
-- `dist/purefeed-1.1.8-extension.zip` – Store- und GitHub-ZIP (Chrome)
-- `dist/purefeed-1.1.8-edge-extension.zip` – gleiches ZIP mit Edge-Dateinamen für die GitHub-Release
+- `dist/purefeed-1.2.0-extension.zip` – Store- und GitHub-ZIP (Chrome)
+- `dist/purefeed-1.2.0-edge-extension.zip` – gleiches ZIP mit Edge-Dateinamen für die GitHub-Release
 - `dist/SHA256SUMS` – Prüfsumme, wird von `npm run pack` erzeugt
 - `store/screenshots/01-lesen.png`, `02-x-mit-zen.png`, `03-lesen.png`, `04-filter.png`, `05-artikel.png` – 1280×800, Nacht-Design
 - `store/listing-de.md`, `store/listing-en.md` – Store-Texte
@@ -64,7 +64,7 @@ cd dist && sha256sum -c SHA256SUMS
 ZIP-Inhalt prüfen:
 
 ```bash
-unzip -l dist/purefeed-1.1.8-extension.zip
+unzip -l dist/purefeed-1.2.0-extension.zip
 ```
 
 Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Dateien enthalten sein.
@@ -74,7 +74,7 @@ Es dürfen keine Tests, Screenshots, `store/`, `node_modules/` oder interne Date
 ```bash
 rm -rf /tmp/purefeed-release
 mkdir -p /tmp/purefeed-release
-unzip -q dist/purefeed-1.1.8-extension.zip -d /tmp/purefeed-release
+unzip -q dist/purefeed-1.2.0-extension.zip -d /tmp/purefeed-release
 PF_EXTENSION_DIR=/tmp/purefeed-release npx playwright test tests/e2e/extension.spec.js tests/e2e/regressions.spec.js
 ```
 
@@ -83,7 +83,8 @@ Danach in `chrome://extensions` als entpackte Erweiterung laden und X öffnen. P
 - Zen-Button ist sichtbar und wechselt grün/rot.
 - „Vorlesen“ und „Artikel“ liegen über X' Chat- und Grok-Buttons.
 - Popup und Optionsseite sind 420 px breit.
-- Der Kontrastregler reicht in Popup und Optionsseite von 20 % bis 100 %.
+- Der Kontrastregler reicht in Popup und Optionsseite von 20 % bis 100 %; der Hinweis erklärt niedrige Werte.
+- Sepia nutzt dunkleren Text und dunklere Links (WCAG AA bei Standard und vollem Kontrast).
 - Eine Texteingabe im Popup bleibt auch beim schnellen Schließen gespeichert.
 - Keine Konsolenfehler.
 
@@ -93,8 +94,8 @@ Das Repository ist öffentlich und `main` ist gepusht. Nach dem lokalen Commit:
 
 ```bash
 git push origin main
-git tag -a v1.1.8 -m "PureFeed 1.1.8"
-git push origin v1.1.8
+git tag -a v1.2.0 -m "PureFeed 1.2.0"
+git push origin v1.2.0
 ```
 
 Der Tag startet `.github/workflows/release.yml`. Der Workflow:
@@ -105,9 +106,9 @@ Der Tag startet `.github/workflows/release.yml`. Der Workflow:
 4. prüft die Prüfsumme und testet das entpackte ZIP,
 5. erstellt das GitHub-Release und hängt ZIP und Prüfsumme an.
 
-Nach dem Lauf prüfen: Release `v1.1.8`, ZIP und `SHA256SUMS` vorhanden, Release-Text korrekt.
+Nach dem Lauf prüfen: Release `v1.2.0`, ZIP und `SHA256SUMS` vorhanden, Release-Text korrekt.
 
-Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.1.8` anhängen und den Inhalt von `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
+Falls der Workflow nicht läuft, das ZIP manuell an ein Release `v1.2.0` anhängen und den Inhalt von `dist/SHA256SUMS` als Text in die Release-Notes aufnehmen.
 
 ## 5. Datenschutzseite
 
@@ -124,7 +125,7 @@ Die Seite muss ohne Login erreichbar sein.
 ## 6. Chrome Web Store
 
 1. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) anmelden.
-2. `dist/purefeed-1.1.8-edge-extension.zip` hochladen.
+2. `dist/purefeed-1.2.0-edge-extension.zip` hochladen.
 3. Store-Listing aus `store/listing-de.md` und `store/listing-en.md` eintragen.
 4. Screenshots aus `store/screenshots/` in dieser Reihenfolge hochladen.
 5. Berechtigungen mit `store/permissions.md` begründen.
@@ -146,7 +147,7 @@ Der Store prüft das ZIP und die Angaben. Es gibt keinen automatischen Upload au
 
 ## 8. Microsoft Edge Add-ons
 
-Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.1.8-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar ist.
+Die Einreichung im Microsoft Edge Add-ons Store ist unter [`store/edge/README.md`](store/edge/README.md) beschrieben. Das ZIP aus `npm run pack` wird auch dort verwendet; `purefeed-1.2.0-edge-extension.zip` ist dieselbe Datei mit Edge-Dateinamen. Vor dem Absenden `npm run privacy:sync` ausführen, damit die Edge-Datenschutzseite unter `https://Henning-Rhoden.github.io/purefeed-privacy/edge.html` erreichbar ist.
 
 ## Bekannte Grenzen
 

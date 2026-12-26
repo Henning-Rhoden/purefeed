@@ -14,9 +14,22 @@ const translator = (from, to) => {
   }));
 };
 
-/** Drop cached translators when the page changes so they do not pile up. */
+/** Drop cached translators when the page changes and release created instances. */
 function clearTranslators() {
-  for (const key of Object.keys(translators)) delete translators[key];
+  for (const key of Object.keys(translators)) {
+    const pending = translators[key];
+    delete translators[key];
+    Promise.resolve(pending).then(
+      (tr) => {
+        try {
+          tr?.destroy?.();
+        } catch (_) {
+          /* ignore release errors */
+        }
+      },
+      () => {}
+    );
+  }
 }
 
 /**

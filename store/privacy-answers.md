@@ -11,7 +11,7 @@ Diese Datei ist eine Vorlage. Prüfe jede Angabe vor dem Absenden.
 
 - `storage`: speichert und synchronisiert die Einstellungen der Erweiterung.
 - Host `https://x.com/*`, `https://twitter.com/*`: liest und gestaltet die sichtbare X-Seite.
-- `thread-worker.js` als Web-Ressource: führt lokale Sortier- und Zählaufgaben auf X-Seiten aus.
+- `thread-worker.js` und `worker-core.js` als Web-Ressourcen: führen lokale Sortier-, Zähl- und Sprachaufgaben auf X-Seiten aus.
 - `commands`: stellt den Shortcut `Alt` + `Z` bereit.
 
 ## Remote-Code

@@ -23,7 +23,7 @@ Alle Adressen stehen in den Listing-Dateien, in `privacy-answers.md` und in der 
 
 ## Feste Angaben
 
-- Version: **1.1.8**
+- Version: **1.2.0**
 - Kategorie: **Tools**
 - Sprachen: **Deutsch und Englisch**
 - Sichtbarkeit: **Öffentlich**

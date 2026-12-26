@@ -11,9 +11,9 @@ html.pf[data-pf-theme='paper'] {
 }
 html.pf[data-pf-theme='sepia'] {
   --pf-bg: #cdb99a;
-  --pf-ink: #7a5332;
-  --pf-link: #6b3a0a;
-  --pf-line: rgba(74, 48, 24, 0.3);
+  --pf-ink: #3b2a1a;
+  --pf-link: #4a2506;
+  --pf-line: rgba(59, 42, 26, 0.4);
   --pf-surface: #dcccb0;
 }
 html.pf[data-pf-theme='night'] {

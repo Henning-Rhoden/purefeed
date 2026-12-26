@@ -90,16 +90,16 @@ const PF_WORKER_CORE = (() => {
 
   const validLang = (lang) => typeof lang === 'string' && /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(lang);
 
-  /** Split post texts in thread order into speakable chunks. */
+  /**
+   * Split post texts into speakable chunks in the order they are passed in.
+   * Callers pass threads sorted by ID and feeds in display order.
+   */
   function chunkSpeech(entries, maxLen = 200) {
     const re = getChunkRegex(maxLen);
-    const sorted = (entries || []).filter((e) => e && e.id != null);
-    const order = sortIds(sorted.map((e) => String(e.id)));
-    const byId = new Map(sorted.map((e) => [String(e.id), e]));
+    const list = (entries || []).filter((e) => e && e.id != null);
     const parts = [];
-    for (let i = 0; i < order.length; i++) {
-      const e = byId.get(order[i]);
-      if (!e) continue;
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
       const text = e.text || '';
       const lang = validLang(e.lang) ? e.lang : '';
       re.lastIndex = 0;

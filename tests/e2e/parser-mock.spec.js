@@ -55,6 +55,37 @@ test.describe('Parser on mock X DOM', () => {
     expect(report.count).toBe(3);
   });
 
+  test('findPosts keeps new-structure articles next to legacy cells', async ({ page }) => {
+    const ids = await page.evaluate(() => {
+      const article = document.createElement('article');
+      article.innerHTML = '<a href="/new/status/2001"><time>t</time></a><div lang="de" dir="auto">Neuer Beitrag</div>';
+      document.body.append(article);
+      return globalThis.PF_PARSER.findPosts().map((p) => p.id);
+    });
+    expect(ids).toContain('2001');
+    expect(ids.length).toBe(4);
+  });
+
+  test('a translation toggle in a quoted post does not mark the main post translated', async ({ page }) => {
+    const flags = await page.evaluate(() => {
+      const post = globalThis.PF_PARSER.findPosts()[0];
+      const quote = document.createElement('div');
+      quote.setAttribute('role', 'link');
+      quote.innerHTML = '<div lang="en">Quoted</div><button type="button">Show original</button>';
+      post.node.append(quote);
+      globalThis.PF_PARSER.invalidate(post.node);
+      const afterQuote = globalThis.PF_PARSER.findPosts().find((p) => p.node === post.node).translated;
+      const own = document.createElement('button');
+      own.type = 'button';
+      own.textContent = 'Original zeigen';
+      post.node.append(own);
+      globalThis.PF_PARSER.invalidate(post.node);
+      const afterOwn = globalThis.PF_PARSER.findPosts().find((p) => p.node === post.node).translated;
+      return { afterQuote, afterOwn };
+    });
+    expect(flags).toEqual({ afterQuote: false, afterOwn: true });
+  });
+
   test('findFollowingTab finds Following', async ({ page }) => {
     const label = await page.evaluate(() => {
       const tab = globalThis.PF_PARSER.findFollowingTab();

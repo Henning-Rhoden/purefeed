@@ -2,10 +2,10 @@
 
 ## Vor dem Einreichen
 
-- [ ] `npm run pack` ausgeführt; `dist/purefeed-1.1.8-extension.zip` und `dist/SHA256SUMS` geprüft.
+- [ ] `npm run pack` ausgeführt; `dist/purefeed-1.2.0-extension.zip` und `dist/SHA256SUMS` geprüft.
 - [ ] `npm run privacy:sync` ausgeführt; `edge.html` ist unter der Datenschutz-URL erreichbar.
 - [ ] Partner-Center-Konto für das Microsoft Edge-Programm ist aktiv.
-- [ ] Manifest-Version ist `1.1.8`; `_locales/de` und `_locales/en` sind im ZIP.
+- [ ] Manifest-Version ist `1.2.0`; `_locales/de` und `_locales/en` sind im ZIP.
 - [ ] ZIP im Partner Center hochgeladen und ohne Validierungsfehler angenommen.
 - [ ] Availability: Öffentlich, alle Märkte.
 - [ ] Properties: Kategorie `Productivity`, Website, Support-Kontakt, Mature Content `Nein`.

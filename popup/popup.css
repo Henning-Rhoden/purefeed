@@ -145,8 +145,8 @@ body:has(#on:not(:checked)) main {
   margin-bottom: 17px;
 }
 body:has([value='sepia']:checked) .preview-card {
-  --paper: #f1e7d3;
-  --ink: #35281a;
+  --paper: #cdb99a;
+  --ink: #3b2a1a;
 }
 body:has([value='night']:checked) .preview-card {
   --paper: #161a20;
@@ -229,8 +229,8 @@ main h3 {
   color: #14181c;
 }
 .paper label:nth-of-type(2) span {
-  background: #f1e7d3;
-  color: #35281a;
+  background: #cdb99a;
+  color: #3b2a1a;
 }
 .paper label:nth-of-type(3) span {
   background: #161a20;
@@ -254,6 +254,9 @@ main h3 {
 .range output {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+.range-hint {
+  margin: -2px 0 8px;
 }
 .range input {
   grid-column: 1/-1;

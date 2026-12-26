@@ -4,7 +4,7 @@
 
 PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, angenehme Typografie und weniger visuelles Rauschen – direkt in deinem Browser.
 
-**Version 1.1.8** · Chrome- und Edge-Erweiterung · Deutsch & Englisch · GPLv3
+**Version 1.2.0** · Chrome- und Edge-Erweiterung · Deutsch & Englisch · GPLv3
 
 > ### ⬇ [PureFeed herunterladen](https://github.com/Henning-Rhoden/purefeed/releases/latest) · [Installation](#installation)
 >
@@ -25,14 +25,16 @@ PureFeed verwandelt X in eine ruhigere Leseumgebung: eine klare Magazinspalte, a
 
 Zen ist standardmäßig aus; der Knopf unten rechts schaltet es ein. Danach ist das Nacht-Design aktiv, und Fokus-Dimming ist aus. Die Oberfläche des Popups folgt automatisch dem hellen oder dunklen Farbschema deines Browsers. Viele Funktionen sind zunächst aktiviert und lassen sich einzeln im Popup ändern. Änderungen erscheinen auch in bereits geöffneten Einstellungsansichten; eine gerade bearbeitete Eingabe wird dabei nicht überschrieben.
 
-## Version 1.1.8
+## Version 1.2.0
 
-- **Kontrast in den Einstellungen:** Der Regler reicht jetzt auch in der Optionsseite von 20 % bis 100 %; gespeicherte Werte unter 70 % werden nicht mehr als 70 % angezeigt.
-- **Nichts geht beim Schließen verloren:** Texteingaben im Popup werden beim Verlassen sofort gespeichert, auch wenn die 800-ms-Verzögerung noch läuft.
-- **Feed-Reihenfolge:** Artikelansicht und Vorlesen folgen der Anzeigereihenfolge im Feed, auch wenn X neue Beiträge oben einfügt. Ein Wechsel der Suchanfrage leert die alten Treffer.
-- **Status-Links:** Links mit `?s=20`, `/photo/1` oder `/i/status/<id>` werden erkannt; der Thread und die Autorenzuordnung bleiben korrekt.
-- **Sauberer Build:** `npm run pack` erzeugt reproduzierbare ZIPs für Chrome und Microsoft Edge sowie `dist/SHA256SUMS`. Das Lockfile nutzt die offizielle npm-Registry.
-- **Doku:** README, Datenschutz, Store-Texte und Release-Anleitung sind auf 1.1.8 aktualisiert; das Demo-GIF wurde entfernt.
+- **Vorlesen im Feed:** Die Sprachausgabe folgt jetzt auch bei angepinnten oder anders sortierten Beiträgen der Anzeigereihenfolge.
+- **Robusterer Parser:** Alte und neue X-Artikelstrukturen werden gemeinsam erkannt. Ein „Original zeigen“ in einem zitierten Beitrag unterdrückt die PureFeed-Übersetzung des Hauptbeitrags nicht mehr.
+- **Weniger unnötige Scans:** Der Beobachter reagiert nur noch auf Änderungen an Artikeln, Timeline-Zellen, `main` und der Hauptspalte.
+- **Bessere Lesbarkeit:** Sepia nutzt dunkleren Text (`#3b2a1a`) und dunklere Links (`#4a2506`) und erreicht damit WCAG AA bei Standard und vollem Kontrast. Ein Hinweis am Kontrastregler erklärt niedrige Werte.
+- **Stabileres Popup und Aufräumen:** Schnelle Eingaben werden nicht mehr von einem verspäteten Startwert überschrieben; Übersetzer-Instanzen werden beim Wechsel freigegeben.
+- **Doku:** Release-Status, Wartungshinweise und Store-Datenschutzantworten sind korrigiert.
+
+Die Änderungen aus 1.1.8 stehen im [`CHANGELOG.md`](CHANGELOG.md).
 
 Aus 1.1.7:
 
@@ -72,8 +74,8 @@ Weitere Ansichten findest du im Ordner [`docs/`](docs/).
 
 Passendes Erweiterungs-ZIP von [Releases](https://github.com/Henning-Rhoden/purefeed/releases) herunterladen und entpacken. Im entpackten Ordner muss `manifest.json` direkt sichtbar sein.
 
-- Chrome: `purefeed-1.1.8-extension.zip`
-- Microsoft Edge: `purefeed-1.1.8-edge-extension.zip` (gleicher Inhalt, nur anderer Dateiname)
+- Chrome: `purefeed-1.2.0-extension.zip`
+- Microsoft Edge: `purefeed-1.2.0-edge-extension.zip` (gleicher Inhalt, nur anderer Dateiname)
 
 ### Chrome
 
@@ -110,7 +112,7 @@ Die vollständige Erklärung steht in [docs/privacy.html](docs/privacy.html) und
 - Die Sicherungsdatei enthält alle Einstellungen im Klartext, auch Wortfilter und Ausnahmen. Sie gehört nicht in fremde Hände.
 - Reposts und Vorschläge werden an ihrer kurzen Beschriftung erkannt. Andere Oberflächensprachen als Deutsch und Englisch werden nicht erkannt.
 - Die Oberfläche gibt es auf Deutsch und Englisch. Andere Browsersprachen sehen die deutsche Oberfläche.
-- Der Kontrastregler reicht von 20 % bis 100 %. Niedrige Werte machen den Text heller; 100 % zeigt ihn in der vollen Textfarbe.
+- Der Kontrastregler reicht von 20 % bis 100 %. Niedrige Werte machen den Text heller und können den Kontrast unter WCAG AA senken; 100 % zeigt ihn in der vollen Textfarbe. Sepia erfüllt WCAG AA bei Standard und vollem Kontrast.
 - Zahlen sind standardmäßig sichtbar. Die Option „Zahlen“ blendet Likes, Reposts und Aufrufe aus; die Zahl der Antworten bleibt sichtbar.
 - Aktionsleisten bleiben immer sichtbar. Bei eigenen Beiträgen verschwinden nur Avatar und doppelte Autorenzeile.
 - Hat X einen Beitrag bereits übersetzt, zeigt PureFeed nur noch X' eigene Zeile „Original zeigen“.

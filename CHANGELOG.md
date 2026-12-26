@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.2.0
+
+- Vorlesen im Feed hält die Anzeigereihenfolge auch bei angepinnten oder anders sortierten Beiträgen ein; nach ID sortiert werden nur noch Threads.
+- Der Parser sammelt alte und neue Artikelstrukturen gemeinsam, damit bei einem gemischten X-Aufbau keine Beiträge fehlen. Ein Übersetzungs-Umschalter in einem zitierten Beitrag unterdrückt die PureFeed-Übersetzung des Hauptbeitrags nicht mehr.
+- Der MutationObserver startet Scans nur noch bei Änderungen an Artikeln, Timeline-Zellen, `main` oder der Hauptspalte. Unabhängige Seitenänderungen lösen keine vollständigen Scans mehr aus.
+- Popup: Sehr schnelle Eingaben oder Storage-Änderungen werden nicht mehr von einem verspäteten initialen Lesevorgang überschrieben.
+- Sepia: Textfarbe `#3b2a1a` und Linkfarbe `#4a2506` verbessern den Kontrast auf mindestens 6:1 bei Standardeinstellung (WCAG AA); die Popup-Vorschau nutzt dieselben Farben.
+- Neuer Hinweis am Kontrastregler in Popup und Optionen: Niedrige Werte hellen den Text auf und können WCAG AA unterschreiten.
+- Übersetzer-Instanzen werden beim Seiten- oder Sprachwechsel per `destroy()` freigegeben.
+- Doku: Release-Status auf 1.2.0 aktualisiert, `background/service-worker.js` in MAINTAINERS korrigiert und `worker-core.js` in den Store-Datenschutzantworten ergänzt.
+
 ## 1.1.8
 
 - Der Kontrastregler in der Optionsseite reicht jetzt wie im Popup von 20 % bis 100 %; gespeicherte Werte unter 70 % werden korrekt angezeigt.

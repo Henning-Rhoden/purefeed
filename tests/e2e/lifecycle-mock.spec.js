@@ -68,6 +68,49 @@ test('speech inside the reader uses its displayed snapshot', async ({ page }) =>
   await page.locator('#pf-host').locator('#pf-reader [data-pf-action="speech"]').click();
   await expect.poll(() => page.evaluate(() => window.__spoken)).toEqual(['Erster Beitrag']);
 });
+test('speech in the feed keeps the display order even when IDs are not sorted', async ({ page }) => {
+  await page.addInitScript(() => {
+    const storage = { on: true, thread: true, translate: false, following: false, keywords: '', exceptions: '' };
+    Object.defineProperty(window, 'chrome', {
+      configurable: true,
+      value: {
+        i18n: { getMessage: (k) => k },
+        runtime: { getURL: () => 'invalid:', onMessage: { addListener() {} } },
+        storage: {
+          sync: { get: async (d) => ({ ...d, ...storage }), set: async () => {} },
+          onChanged: { addListener() {} }
+        }
+      }
+    });
+    window.__spoken = [];
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        speaking: false,
+        pending: false,
+        cancel() {},
+        speak(u) {
+          window.__spoken.push(u.text);
+        }
+      }
+    });
+    window.SpeechSynthesisUtterance = class {
+      constructor(t) {
+        this.text = t;
+      }
+    };
+  });
+  const feed =
+    '<main data-testid="primaryColumn"><div id="timeline">' +
+    '<div data-testid="cellInnerDiv"><article data-testid="tweet"><a href="/alice/status/1002"><time>t</time></a><div data-testid="tweetText" lang="de">Angepinnt</div></article></div>' +
+    '<div data-testid="cellInnerDiv"><article data-testid="tweet"><a href="/alice/status/1001"><time>t</time></a><div data-testid="tweetText" lang="de">Neuer</div></article></div>' +
+    '</div></main>';
+  await page.route('https://x.com/**', (r) => r.fulfill({ contentType: 'text/html', body: feed }));
+  await page.goto('https://x.com/home');
+  await scripts(page);
+  await page.locator('#pf-host').locator('#pf-read').click();
+  await expect.poll(() => page.evaluate(() => window.__spoken)).toEqual(['Angepinnt', 'Neuer']);
+});
+
 test('storage read failure leaves the page unmodified and does not write defaults', async ({ page }) => {
   await page.addInitScript(() => {
     window.__writes = [];

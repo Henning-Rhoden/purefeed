@@ -72,7 +72,7 @@ Deutsch (zusätzlich Englisch)
 
 ## Was ist neu?
 
-Version 1.1.8: Der Kontrastregler reicht auch in den Einstellungen von 20 % bis 100 %, das Popup
-speichert Eingaben beim schnellen Schließen sofort, und Artikelansicht sowie Vorlesen halten die
-Feed-Reihenfolge. Status-Links mit Query, Foto-Pfad oder /i/status werden erkannt. Das ZIP ist
-reproduzierbar und die Doku ist aktualisiert.
+Version 1.2.0: Vorlesen im Feed hält die Anzeigereihenfolge ein, der Parser erkennt alte und neue
+X-Strukturen gemeinsam, und Zitate stören die eigene Übersetzung nicht mehr. Der Beobachter scannt
+nur noch bei relevanten Änderungen. Sepia erreicht mit dunklerem Text WCAG AA; ein Hinweis am
+Kontrastregler erklärt niedrige Werte. Popup-Start und Übersetzer-Aufräumen sind stabiler.

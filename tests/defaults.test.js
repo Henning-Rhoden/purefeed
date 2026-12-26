@@ -243,7 +243,7 @@ test('worker jsWordCount', () => {
   assert.strictEqual(jsWordCount(['one', 'two three']), 3);
 });
 
-test('worker chunkSpeech', () => {
+test('worker chunkSpeech keeps the passed order', () => {
   const { chunkSpeech } = loadWorkerLogic();
   const parts = chunkSpeech(
     [
@@ -254,9 +254,15 @@ test('worker chunkSpeech', () => {
     10
   );
   assert.ok(Array.isArray(parts) && parts.length >= 2);
-  // ordered by id: 1 then 2
-  assert.strictEqual(parts[0].lang, 'de');
-  assert.strictEqual(parts[0].chunk, 'aaaa');
+  // Callers pass threads sorted by id and feeds in display order.
+  assert.deepStrictEqual(
+    parts.map((p) => p.chunk),
+    ['bbbbbbbbbb', 'bb', 'aaaa']
+  );
+  assert.deepStrictEqual(
+    parts.map((p) => p.lang),
+    ['en', 'en', 'de']
+  );
   assert.ok(parts.every((p) => typeof p.chunk === 'string' && p.chunk.length <= 10));
 });
 
@@ -346,6 +352,29 @@ test('settings import keeps only valid values', () => {
   const roundTrip = parse(serialize({ ...defaults }), defaults);
   assert.deepStrictEqual([...roundTrip.rejected], []);
   assert.strictEqual(roundTrip.values.theme, 'night');
+});
+
+test('sepia theme meets WCAG AA contrast at default and full strength', () => {
+  const { THEMES } = loadCommonLogic();
+  const lum = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const f = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const mix = (ink, bg, part) =>
+    '#' +
+    [1, 3, 5]
+      .map((i) =>
+        Math.round(parseInt(ink.slice(i, i + 2), 16) * part + parseInt(bg.slice(i, i + 2), 16) * (1 - part))
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('');
+  const { bg, ink, link } = THEMES.sepia;
+  assert.ok(contrast(ink, bg) >= 4.5, 'sepia text at 100%');
+  assert.ok(contrast(mix(ink, bg, 0.92), bg) >= 4.5, 'sepia text at 92%');
+  assert.ok(contrast(link, bg) >= 4.5, 'sepia link');
 });
 
 test('escapeMarkdown keeps readable text and escapes structure', () => {

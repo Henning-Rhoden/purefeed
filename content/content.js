@@ -449,12 +449,24 @@ chrome.storage.sync.get(DEFAULTS).then(
         pendingVisible = true;
         return;
       }
-      // Ignore our own translation widgets and avoid rescanning for unrelated text/attributes.
+      // Ignore our own widgets and unrelated page noise. Scan only when an
+      // article/timeline region changed or a column/main node was added/removed.
+      const relevantNode = (node) =>
+        node?.nodeType === Node.ELEMENT_NODE &&
+        (node.matches?.('article, main, [data-testid="primaryColumn"], [data-testid="cellInnerDiv"]') ||
+          !!node.querySelector?.('article, main, [data-testid="primaryColumn"], [data-testid="cellInnerDiv"]'));
       if (
         records.some((record) => {
           const el = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
           if (el?.closest?.('.pf-tr, #pf-host')) return false;
-          return record.type === 'childList' || !!el?.closest?.('article, [data-testid="cellInnerDiv"]');
+          if (record.type === 'attributes' || record.type === 'characterData') {
+            return !!el?.closest?.('article, [data-testid="cellInnerDiv"]');
+          }
+          if (record.type !== 'childList') return false;
+          if (el?.closest?.('article, [data-testid="cellInnerDiv"], main, [data-testid="primaryColumn"]')) return true;
+          for (const node of record.addedNodes) if (relevantNode(node)) return true;
+          for (const node of record.removedNodes) if (relevantNode(node)) return true;
+          return false;
         })
       )
         scheduleScan();
